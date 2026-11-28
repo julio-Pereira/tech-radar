@@ -68,3 +68,47 @@ O que isso muda no plano:
 | `assets/icones.svg` | 892 B | 4.000 |
 
 O `diagram-player.js` tem folga para a câmera e o stepper (1,6 KB). O `diagram-zoom.js` tem só 224 B, e o "Ampliar" vai precisar de mais (cabeçalho em uma linha, "Seguir o passo"). O `walkthrough-player.js` tem 84 B, então a câmera na visão do walkthrough (item 7) teria de vir num módulo próprio, como as métricas da 1.8.
+
+## 2. PR 2 — Câmera por passo (§3)
+
+### O que entra
+
+- **`diagram-camera.js`**, um módulo próprio que o `diagram-player.js` importa: 1.728 B gzip, com teto de 2 KB em `diagram-budget.spec.js`. Com a câmera junto, o player passaria dos 4 KB (4.045 B). Como o §7 do plano manda, ela foi para um módulo com teto próprio, que o walkthrough poderá reusar no item 7. O `diagram-player.js` fica em 2.809 B.
+- **Interpolação:** o `viewBox` é interpolado por `requestAnimationFrame` em 280 ms, com *ease-out* cúbico. Uma troca nova cancela a anterior. Com `prefers-reduced-motion` a troca é instantânea. O que muda é um atributo, nunca um `style`.
+- **Foco do passo**, derivado no cliente com `getBBox()` (o layout é do front, §1.2):
+  - `estados`: `atual`, as pontas da `transicao` e a aresta dela, com o rótulo.
+  - `topologia` e `fluxo`: os nós cujo estado mudou em relação ao passo anterior, mais as pontas e as arestas dos `fluxos`.
+  - `sequencia`: as mensagens reveladas no passo e os cabeçalhos dos participantes delas. Para isso o participante ganhou `data-part` no `drawSequence`, sem virar `data-id`, para não entrar nos estados do player.
+  - O campo opcional `foco: [ids]` num passo de `animacao` sobrescreve o foco derivado. O build falha se um id não existir (`TestAnimacaoFoco`, com casos em grafo e em sequência).
+- **Enquadramento:** margem de 24, zoom de no máximo 1:1 e nunca menor que o enquadramento completo, centrado no foco e preso aos limites do desenho.
+- **"Ajustar à tela":** mostra o desenho inteiro e suspende a câmera.
+- **Arrastar:** com o ponteiro, mais de 4 px, move o `viewBox` e suspende a câmera. Em ambos os casos aparece "Seguir o passo", e a próxima troca de passo não move a câmera de volta: o leitor manda.
+
+### Divergência: quando a câmera "cabe" (§3.1)
+
+O plano pede "o menor rótulo com ≥ 12 px" para a câmera ficar parada. Os rótulos de aresta têm 12 px em 1:1, então essa regra só aceitaria o desenho em 100% ou mais. No desktop, a figura inline mostra os diagramas largos entre 80% e 100% do natural (regra C1, em produção desde a Fase 1.5), sem corte. Pela regra de 12 px, a câmera **se moveria no desktop**, o que contradiz o aceite "no desktop, quando o diagrama cabe legível, a câmera não se move".
+
+A regra adotada é a que já vale para o leitor: **cabe quando a figura não rola**.
+- **Inline:** sem a câmera, a área tem rolagem horizontal? Se tem, a câmera liga. Uma primeira versão comparava a largura com 80% do natural e errava por 3 a 4 px nos arredondamentos das classes `diagrama-lN`, cortando a ponta direita de três diagramas a 740 px. A medida direta resolve isso.
+- **"Ampliar":** cabe quando o desenho inteiro aparece a 80% ou mais. Nesse caso ele é mostrado inteiro e escalado à área, nunca em 1:1 com rolagem, que era a causa do corte (§1.3).
+
+### O que a câmera não faz
+
+- **Pinça (*pinch-zoom*):** no celular, o gesto é o zoom da página, do navegador, e não um zoom do diagrama. O leitor tem "Ajustar à tela" e o arrasto. Um zoom próprio por pinça fica fora deste PR.
+- **Visão do walkthrough:** não tem câmera. É o item 7, opcional, com o ok do Julio.
+- **Altura da figura inline:** com a câmera ligada, a figura tem altura fixa de 15rem (240 px), para não pular de altura a cada passo.
+
+### `diagram-camera.spec.js`
+
+O teste percorre os 35 diagramas com `animacao`, todos os passos, nos 4 viewports do plano, inline e no "Ampliar". Ele deriva o foco **por conta própria** a partir do JSON compilado, sem ler de volta o que o player calculou. Cada elemento do foco tem de ficar inteiro dentro do retângulo visível do contêiner, com tolerância de 1 px. São 140 combinações; com a regra de 80% da primeira versão, 3 falhavam a 740 × 360, e com a medida direta passam todas.
+
+Testes adicionais:
+- no desktop, o caso Pix não move a câmera em nenhum dos 6 passos;
+- o arrasto suspende a câmera, o passo seguinte não a move, e "Seguir o passo" a retoma;
+- "Ajustar à tela" mostra `0 0 1100 256` e exibe "Seguir o passo".
+
+### Tempo de CI (decisão do Julio, 28 nov 2026)
+
+Com a matriz completa nos três motores, a câmera somava 432 execuções, e o e2e do #202 passou de 23 minutos, contra 15 a 18 antes. Decisão: o **Chromium roda a matriz completa**; **Firefox e WebKit rodam só 844 × 390**, o cenário do relatório, em todos os 35 diagramas, mais os testes de arrasto, de "Ajustar à tela" e do desktop.
+
+A conta da câmera (`getBBox` e o `viewBox`) é a mesma em todo motor. O que muda é a renderização, e um viewport por motor pega essa diferença. As combinações de fora aparecem como `skipped` com o motivo. Isso reduz a cobertura de motores por tempo, não esconde falha: antes do corte, a matriz completa passou nos três motores (846 de 846).

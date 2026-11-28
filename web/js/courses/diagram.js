@@ -327,7 +327,7 @@ function drawSequence(spec, prefix, links) {
     const cx = (colOf.get(p.id));
     svg.appendChild(hidden(el('line', { x1: cx, y1: MARGIN + head, x2: cx, y2: height - MARGIN / 2, class: 'diagrama-linha-vida' })));
     const box = { x: cx - (SEQ_COL - 24) / 2, y: MARGIN, w: SEQ_COL - 24, h: head, cx, cy: MARGIN + head / 2 };
-    const g = el('g', { class: `diagrama-no${p.papel ? ` diagrama-no--${p.papel}` : ''}` });
+    const g = el('g', { class: `diagrama-no${p.papel ? ` diagrama-no--${p.papel}` : ''}`, 'data-part': p.id });
     g.appendChild(hidden(shape(box, p.forma)));
     if (p.icone) g.appendChild(hidden(icon(p.icone, cx - 8, MARGIN + 6)));
     g.appendChild(hidden(label(cx, box.cy + (p.icone ? 14 : 5), p.rotulo, 'diagrama-no-rotulo')));

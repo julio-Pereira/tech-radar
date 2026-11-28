@@ -41,6 +41,7 @@ type animacaoPassoSpec struct {
 	Atual     string              `yaml:"atual"`
 	Transicao *animacaoFluxoSpec  `yaml:"transicao"`
 	Ate       int                 `yaml:"ate"`
+	Foco      []string            `yaml:"foco"` // Fase 1.9: overrides the camera's derived focus
 }
 
 // DiagramaFluxo is an edge (or transition) traversed during one step.
@@ -61,6 +62,7 @@ type DiagramaPasso struct {
 	Atual     string            `json:"atual,omitempty"`
 	Transicao *DiagramaFluxo    `json:"transicao,omitempty"`
 	Ate       int               `json:"ate,omitempty"`
+	Foco      []string          `json:"foco,omitempty"`
 }
 
 // animacao validates the steps of a spec against the compiled diagram d
@@ -106,6 +108,10 @@ func (v *diagramaValidator) animacao(node *yaml.Node, d Diagrama) []DiagramaPass
 	for _, n := range d.Nos {
 		nodes[n.ID] = true
 	}
+	participantes := map[string]bool{}
+	for _, p := range d.Participantes {
+		participantes[p.ID] = true
+	}
 	edges := map[string]DiagramaAresta{}
 	for _, a := range d.Arestas {
 		edges[a.De+">"+a.Para] = a
@@ -124,7 +130,14 @@ func (v *diagramaValidator) animacao(node *yaml.Node, d Diagrama) []DiagramaPass
 		if n := utf8.RuneCountInString(s.Anotacao); n > animacaoAnotMax {
 			v.fail("%s: anotacao com %d caracteres (máximo %d)", where, n, animacaoAnotMax)
 		}
-		p := DiagramaPasso{Legenda: strings.TrimSpace(s.Legenda), Anotacao: strings.TrimSpace(s.Anotacao)}
+		p := DiagramaPasso{Legenda: strings.TrimSpace(s.Legenda), Anotacao: strings.TrimSpace(s.Anotacao), Foco: s.Foco}
+		// Fase 1.9: what the camera frames in this step, when the derived
+		// focus is not the right one. Nodes, or participants of a sequencia.
+		for _, id := range s.Foco {
+			if !nodes[id] && !participantes[id] {
+				v.fail("%s.foco: %q não existe no diagrama", where, id)
+			}
+		}
 		grafo := d.Tipo == "topologia" || d.Tipo == "fluxo"
 		v.forbid("animacao de "+d.Tipo, "estados", !grafo && len(s.Estados) > 0)
 		v.forbid("animacao de "+d.Tipo, "rotulos", !grafo && len(s.Rotulos) > 0)
