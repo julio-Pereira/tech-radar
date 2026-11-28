@@ -159,6 +159,10 @@ test('"Ajustar à tela" mostra o desenho inteiro e entrega a câmera ao leitor',
   await fig.locator('.diagrama-ampliar').click();
   const dialog = page.locator('dialog.diagrama-dialogo');
   await dialog.locator('.diagrama-ajustar').click();
-  await expect(dialog.locator('.diagrama-dialogo-area > svg')).toHaveAttribute('viewBox', '0 0 1100 256');
   await expect(dialog.locator('.diagrama-seguir')).toBeVisible();
+  // The whole drawing: every state inside the visible area. Not a fixed
+  // viewBox: fitViewBox measures the labels, and fonts differ by engine
+  // (1100 wide in Chromium, 1111 in Firefox and WebKit on CI).
+  const ids = ['validado', 'transito', 'enviado', 'liquidado', 'verificacao', 'revertido'];
+  expect(await outside(dialog.locator('.diagrama-dialogo-area > svg'), '.diagrama-dialogo-area', ids.map((id) => `[data-id="${id}"]`))).toEqual([]);
 });
