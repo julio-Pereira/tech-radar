@@ -24,6 +24,11 @@ const animados = fs.existsSync(diagramDir) ? fs.readdirSync(diagramDir).filter((
 }) : [];
 
 const VIEWPORTS = [[360, 740], [740, 360], [844, 390], [1280, 800]];
+// Chromium runs the whole matrix. The camera's arithmetic (getBBox and the
+// viewBox) is the same in every engine; what differs is rendering, and one
+// viewport per engine catches that. Firefox and WebKit run the report's
+// case, 844x390, on every diagram: CI time, not a failure hidden.
+const CROSS_ENGINE_VIEWPORT = '844x390';
 
 /** Selectors of the focus of step k, derived from the spec (§3.2). */
 function focusOf(d, k) {
@@ -69,7 +74,8 @@ test('the build produced animated diagrams, each cited by a milestone', () => {
 
 for (const [w, h] of VIEWPORTS) {
   for (const { slug, d, marco } of animados) {
-    test(`${slug}/${d.id} a ${w}x${h}: o foco de todo passo fica na área visível, inline e no Ampliar`, async ({ page }) => {
+    test(`${slug}/${d.id} a ${w}x${h}: o foco de todo passo fica na área visível, inline e no Ampliar`, async ({ page, browserName }) => {
+      test.skip(browserName !== 'chromium' && `${w}x${h}` !== CROSS_ENGINE_VIEWPORT, `matriz completa só no Chromium; neste motor, só ${CROSS_ENGINE_VIEWPORT}`);
       // Instant camera: the test checks where it lands, not the easing.
       await page.emulateMedia({ reducedMotion: 'reduce' });
       await page.setViewportSize({ width: w, height: h });

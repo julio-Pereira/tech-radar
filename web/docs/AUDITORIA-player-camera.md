@@ -106,3 +106,9 @@ Testes adicionais:
 - no desktop, o caso Pix não move a câmera em nenhum dos 6 passos;
 - o arrasto suspende a câmera, o passo seguinte não a move, e "Seguir o passo" a retoma;
 - "Ajustar à tela" mostra `0 0 1100 256` e exibe "Seguir o passo".
+
+### Tempo de CI (decisão do Julio, 28 nov 2026)
+
+Com a matriz completa nos três motores, a câmera somava 432 execuções, e o e2e do #202 passou de 23 minutos, contra 15 a 18 antes. Decisão: o **Chromium roda a matriz completa**; **Firefox e WebKit rodam só 844 × 390**, o cenário do relatório, em todos os 35 diagramas, mais os testes de arrasto, de "Ajustar à tela" e do desktop.
+
+A conta da câmera (`getBBox` e o `viewBox`) é a mesma em todo motor. O que muda é a renderização, e um viewport por motor pega essa diferença. As combinações de fora aparecem como `skipped` com o motivo. Isso reduz a cobertura de motores por tempo, não esconde falha: antes do corte, a matriz completa passou nos três motores (846 de 846).
