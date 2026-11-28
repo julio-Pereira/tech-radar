@@ -50,6 +50,8 @@ export function attach(svg, spec, mount, twin) {
     i = Math.max(0, Math.min(last, n));
     const s = steps[i];
     still(svg);
+    // Fase 1.9: while a state is current, the others recede (course.css).
+    svg.classList.toggle('diagrama-com-atual', !!s.atual);
     const moving = [];
     for (const n of nodes) {
       const id = n.g.dataset.id;

@@ -456,6 +456,22 @@ A deep link lands paused on one event: `#/learn/<slug>/<marco>/wt/<id>/<evento>`
 4th segment is `wt`, which is why no concept may have that id); moving inside the player
 replaces the entry instead of adding history.
 
+**The nature of a state** (Fase 1.9). A state of an `estados` diagram can carry `natureza:`, from a closed catalog:
+
+| `natureza` | Means | Glyph |
+| --- | --- | --- |
+| `neutro` | an internal step, no decision pending | none |
+| `externo` | waiting for a third party (SPI, PSP, IdP) | send |
+| `indeterminado` | unknown result, needs a query or a reconciliation | hourglass |
+| `sucesso` | positive outcome | confirmed |
+| `falha` | rejection or reversal | undone |
+
+The glyph comes from the nature, not from the author (the build still refuses `icone` in `estados`). Border, glyph and label take the nature's color, from tokens in `style.css` that a test checks for contrast. The build fails on:
+- a nature outside the catalog;
+- `indeterminado` in `finais`: an unknown result is never an end;
+- `indeterminado` with no path to a final state;
+- a final state whose nature is neither `sucesso` nor `falha`.
+
 **Accumulated metrics** (Fase 1.8). A walkthrough can declare up to 3 `metricas`. Each has:
 - `id`;
 - `rotulo`, at most 18 characters;

@@ -112,3 +112,46 @@ Testes adicionais:
 Com a matriz completa nos três motores, a câmera somava 432 execuções, e o e2e do #202 passou de 23 minutos, contra 15 a 18 antes. Decisão: o **Chromium roda a matriz completa**; **Firefox e WebKit rodam só 844 × 390**, o cenário do relatório, em todos os 35 diagramas, mais os testes de arrasto, de "Ajustar à tela" e do desktop.
 
 A conta da câmera (`getBBox` e o `viewBox`) é a mesma em todo motor. O que muda é a renderização, e um viewport por motor pega essa diferença. As combinações de fora aparecem como `skipped` com o motivo. Isso reduz a cobertura de motores por tempo, não esconde falha: antes do corte, a matriz completa passou nos três motores (846 de 846).
+
+## 3. PR 3 — Natureza, glifos e tokens (§4)
+
+### O que entra
+
+- **Compilador** (`diagrams_natureza.go`):
+  - `natureza` é opcional, só em `estados`, e tem um catálogo fechado: `neutro`, `externo`, `indeterminado`, `sucesso` e `falha`.
+  - O glifo vem da natureza e é gravado no nó compilado como `icone` (`est-enviar`, `est-ampulheta`, `est-confirmado`, `est-desfeito`; `neutro` não tem glifo). Assim o renderer o desenha como os ícones da 1.8, com a mesma largura de +20 px no JS e no espelho em Go, sem caminho novo.
+  - O autor **não** escolhe o glifo: `icone` continua recusado em `estados`.
+- **Regras do §4.2** (falham o build), testadas em `diagrams_natureza_test.go` com um caso válido e um inválido por regra:
+  - natureza fora do catálogo;
+  - natureza fora de `estados`;
+  - `indeterminado` em `finais`, o que a §1.2 traduz da regra do plano sobre `terminal: true`;
+  - `indeterminado` sem caminho até um final, por busca em largura sobre as transições (o caso válido chega ao final por um estado intermediário);
+  - final com natureza diferente de `sucesso` ou `falha` (um final sem natureza continua válido, porque a natureza é opcional).
+- **Glifos** no sprite da 1.8: 4 símbolos `i-est-*` desenhados para o projeto, com as mesmas regras (24 × 24, traço de 1,5, `currentColor`). O sprite foi de 892 para 1.086 B gzip, com teto de 4 KB.
+- **Tokens** (`style.css`): `--sem-neutro`, `--sem-externo`, `--sem-indeterminado`, `--sem-sucesso` e `--sem-falha`.
+  - Em `course.css`, cada `.diagrama-no--nat-*` deriva `--sem-borda`, `--sem-texto` e `--sem-fundo` (14% da cor sobre `--surface2`).
+  - A borda, a borda dupla de terminal, o glifo e o rótulo saem na cor da natureza. O fundo é um tom da superfície, nunca saturado com texto branco.
+- **Estado atual:** mantém a borda mais espessa e ganha um `drop-shadow` estático, na cor da natureza.
+- **Recuo:** enquanto um passo tem `atual`, o player marca o SVG com `diagrama-com-atual`, e os outros estados com natureza recuam só no fundo e na borda (`fill-opacity` e `stroke-opacity` de 0,55). O rótulo não recua.
+
+### Divergência: os valores da paleta
+
+O relatório propõe `#3A4454`, `#5E5A8F`, `#C09B42`, `#367F54` e `#9E453A`. Como o plano antecipou (§2), eles reprovam no tema escuro. Os tokens adotados mantêm a intenção (slate, índigo, âmbar, esmeralda, coral) em tons claros sobre o fundo escuro:
+
+| Natureza | Token | Rótulo sobre o fundo | Rótulo sobre o fundo recuado | Borda sobre a figura | Borda recuada |
+| --- | --- | ---: | ---: | ---: | ---: |
+| neutro | `#a9b1c2` | 5,29 | 6,42 | 7,81 | 3,30 |
+| externo | `#a8a6ff` | 5,17 | 6,25 | 7,66 | 3,25 |
+| indeterminado | `#f2c063` | 6,47 | 8,02 | 10,00 | 3,95 |
+| sucesso | `#5fd49b` | 6,03 | 7,40 | 9,11 | 3,69 |
+| falha | `#ff8f80` | 5,22 | 6,30 | 7,60 | 3,21 |
+
+`diagram-tokens.spec.js` recalcula essa tabela a partir dos próprios CSS (as cores de `style.css`, o tom e a opacidade de `course.css`) e falha se algum valor cair abaixo de 4,5:1 (texto) ou 3:1 (borda). O mesmo arquivo confere no navegador, no fixture de `estados`:
+- a classe, o glifo e a cor resolvida da borda e do rótulo;
+- que `neutro` não tem glifo e que um estado sem natureza fica como antes.
+
+### Fora deste PR
+
+- **Grade de pontos no fundo:** fica de fora (era opcional). O fundo continua liso; a decisão e o motivo ficam registrados aqui.
+- **Conteúdo:** nenhum diagrama real usa `natureza` ainda; os pilotos são o item 6.
+- **O fixture de `estados`:** ganhou `neutro` em `inactive`, `externo` em `firing` e `sucesso` em `resolved`. `pending` ficou sem natureza, para cobrir o caso opcional.
