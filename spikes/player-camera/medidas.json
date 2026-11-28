@@ -1,0 +1,3222 @@
+[
+ {
+  "viewport": "360x740",
+  "diagrama": "arquitetura-eventos/ae-outbox-inbox",
+  "tipo": "sequencia",
+  "inline": {
+   "escala": 0.89,
+   "rola": true
+  },
+  "ampliar": {
+   "natural": [
+    542,
+    530
+   ],
+   "area": [
+    328,
+    492
+   ],
+   "corta": true,
+   "ajuste": 0.61,
+   "alturaDiagrama": 0.71,
+   "menorRotuloAjustado": 7.3
+  }
+ },
+ {
+  "viewport": "360x740",
+  "diagrama": "arquitetura-eventos/ae-read-your-writes",
+  "tipo": "sequencia",
+  "inline": {
+   "escala": 0.9,
+   "rola": true
+  },
+  "ampliar": {
+   "natural": [
+    623,
+    572
+   ],
+   "area": [
+    328,
+    492
+   ],
+   "corta": true,
+   "ajuste": 0.53,
+   "alturaDiagrama": 0.71,
+   "menorRotuloAjustado": 6.3
+  }
+ },
+ {
+  "viewport": "360x740",
+  "diagrama": "arquitetura-eventos/ae-saga-orquestrada",
+  "tipo": "estados",
+  "inline": {
+   "escala": 0.84,
+   "rola": true
+  },
+  "ampliar": {
+   "natural": [
+    1047,
+    364
+   ],
+   "area": [
+    328,
+    492
+   ],
+   "corta": true,
+   "ajuste": 0.31,
+   "alturaDiagrama": 0.71,
+   "menorRotuloAjustado": 3.8
+  }
+ },
+ {
+  "viewport": "360x740",
+  "diagrama": "concorrencia-e-recursos/cr-cas",
+  "tipo": "sequencia",
+  "inline": {
+   "escala": 0.91,
+   "rola": true
+  },
+  "ampliar": {
+   "natural": [
+    530,
+    658
+   ],
+   "area": [
+    328,
+    515
+   ],
+   "corta": true,
+   "ajuste": 0.62,
+   "alturaDiagrama": 0.74,
+   "menorRotuloAjustado": 7.4
+  }
+ },
+ {
+  "viewport": "360x740",
+  "diagrama": "concorrencia-e-recursos/cr-deadlock",
+  "tipo": "topologia",
+  "inline": {
+   "escala": 0.93,
+   "rola": true
+  },
+  "ampliar": {
+   "natural": [
+    429,
+    256
+   ],
+   "area": [
+    328,
+    492
+   ],
+   "corta": true,
+   "ajuste": 0.76,
+   "alturaDiagrama": 0.71,
+   "menorRotuloAjustado": 9.2
+  }
+ },
+ {
+  "viewport": "360x740",
+  "diagrama": "conectividade-multicloud/cm-camadas",
+  "tipo": "sequencia",
+  "inline": {
+   "escala": 0.81,
+   "rola": true
+  },
+  "ampliar": {
+   "natural": [
+    985,
+    598
+   ],
+   "area": [
+    328,
+    492
+   ],
+   "corta": true,
+   "ajuste": 0.33,
+   "alturaDiagrama": 0.71,
+   "menorRotuloAjustado": 4
+  }
+ },
+ {
+  "viewport": "360x740",
+  "diagrama": "conectividade-multicloud/cm-failover",
+  "tipo": "topologia",
+  "inline": {
+   "escala": 0.81,
+   "rola": true
+  },
+  "ampliar": {
+   "natural": [
+    1093,
+    364
+   ],
+   "area": [
+    328,
+    469
+   ],
+   "corta": true,
+   "ajuste": 0.3,
+   "alturaDiagrama": 0.68,
+   "menorRotuloAjustado": 3.6
+  }
+ },
+ {
+  "viewport": "360x740",
+  "diagrama": "dados-distribuidos/dd-2pc",
+  "tipo": "sequencia",
+  "inline": {
+   "escala": 0.82,
+   "rola": true
+  },
+  "ampliar": {
+   "natural": [
+    776,
+    560
+   ],
+   "area": [
+    328,
+    492
+   ],
+   "corta": true,
+   "ajuste": 0.42,
+   "alturaDiagrama": 0.71,
+   "menorRotuloAjustado": 5.1
+  }
+ },
+ {
+  "viewport": "360x740",
+  "diagrama": "dados-distribuidos/dd-expand-contract",
+  "tipo": "fluxo",
+  "inline": {
+   "escala": 0.85,
+   "rola": true
+  },
+  "ampliar": {
+   "natural": [
+    940,
+    256
+   ],
+   "area": [
+    328,
+    492
+   ],
+   "corta": true,
+   "ajuste": 0.35,
+   "alturaDiagrama": 0.71,
+   "menorRotuloAjustado": 4.2
+  }
+ },
+ {
+  "viewport": "360x740",
+  "diagrama": "dados-distribuidos/dd-fencing-token",
+  "tipo": "sequencia",
+  "inline": {
+   "escala": 0.82,
+   "rola": true
+  },
+  "ampliar": {
+   "natural": [
+    680,
+    598
+   ],
+   "area": [
+    328,
+    515
+   ],
+   "corta": true,
+   "ajuste": 0.48,
+   "alturaDiagrama": 0.74,
+   "menorRotuloAjustado": 5.8
+  }
+ },
+ {
+  "viewport": "360x740",
+  "diagrama": "dados-distribuidos/dd-stampede",
+  "tipo": "sequencia",
+  "inline": {
+   "escala": 0.9,
+   "rola": true
+  },
+  "ampliar": {
+   "natural": [
+    533,
+    572
+   ],
+   "area": [
+    328,
+    492
+   ],
+   "corta": true,
+   "ajuste": 0.62,
+   "alturaDiagrama": 0.71,
+   "menorRotuloAjustado": 7.4
+  }
+ },
+ {
+  "viewport": "360x740",
+  "diagrama": "engenharia-de-dados/ed-watermark",
+  "tipo": "estados",
+  "inline": {
+   "escala": 0.89,
+   "rola": true
+  },
+  "ampliar": {
+   "natural": [
+    812,
+    148
+   ],
+   "area": [
+    328,
+    492
+   ],
+   "corta": true,
+   "ajuste": 0.4,
+   "alturaDiagrama": 0.71,
+   "menorRotuloAjustado": 4.8
+  }
+ },
+ {
+  "viewport": "360x740",
+  "diagrama": "entrega-continua-e-devops/ec-canario",
+  "tipo": "estados",
+  "inline": {
+   "escala": 0.87,
+   "rola": true
+  },
+  "ampliar": {
+   "natural": [
+    734,
+    256
+   ],
+   "area": [
+    328,
+    492
+   ],
+   "corta": true,
+   "ajuste": 0.45,
+   "alturaDiagrama": 0.71,
+   "menorRotuloAjustado": 5.4
+  }
+ },
+ {
+  "viewport": "360x740",
+  "diagrama": "entrega-continua-e-devops/ec-canary-vs-ab",
+  "tipo": "topologia",
+  "inline": {
+   "escala": 0.84,
+   "rola": true
+  },
+  "ampliar": {
+   "natural": [
+    1047,
+    472
+   ],
+   "area": [
+    328,
+    454
+   ],
+   "corta": true,
+   "ajuste": 0.31,
+   "alturaDiagrama": 0.66,
+   "menorRotuloAjustado": 3.8
+  }
+ },
+ {
+  "viewport": "360x740",
+  "diagrama": "kafka/kafka-saga-pagamento",
+  "tipo": "fluxo",
+  "inline": {
+   "escala": 0.85,
+   "rola": true
+  },
+  "ampliar": {
+   "natural": [
+    845,
+    256
+   ],
+   "area": [
+    328,
+    492
+   ],
+   "corta": true,
+   "ajuste": 0.39,
+   "alturaDiagrama": 0.71,
+   "menorRotuloAjustado": 4.7
+  }
+ },
+ {
+  "viewport": "360x740",
+  "diagrama": "kafka/kafka-transacao-e-psp",
+  "tipo": "sequencia",
+  "inline": {
+   "escala": 0.87,
+   "rola": true
+  },
+  "ampliar": {
+   "natural": [
+    832,
+    524
+   ],
+   "area": [
+    328,
+    515
+   ],
+   "corta": true,
+   "ajuste": 0.39,
+   "alturaDiagrama": 0.74,
+   "menorRotuloAjustado": 4.7
+  }
+ },
+ {
+  "viewport": "360x740",
+  "diagrama": "kubernetes/k8s-blue-green",
+  "tipo": "topologia",
+  "inline": {
+   "escala": 0.79,
+   "rola": true
+  },
+  "ampliar": {
+   "natural": [
+    504,
+    364
+   ],
+   "area": [
+    328,
+    492
+   ],
+   "corta": true,
+   "ajuste": 0.65,
+   "alturaDiagrama": 0.71,
+   "menorRotuloAjustado": 7.8
+  }
+ },
+ {
+  "viewport": "360x740",
+  "diagrama": "kubernetes/k8s-canary-com-analise",
+  "tipo": "topologia",
+  "inline": {
+   "escala": 0.85,
+   "rola": true
+  },
+  "ampliar": {
+   "natural": [
+    846,
+    364
+   ],
+   "area": [
+    328,
+    492
+   ],
+   "corta": true,
+   "ajuste": 0.39,
+   "alturaDiagrama": 0.71,
+   "menorRotuloAjustado": 4.7
+  }
+ },
+ {
+  "viewport": "360x740",
+  "diagrama": "kubernetes/k8s-escala-por-lag",
+  "tipo": "fluxo",
+  "inline": {
+   "escala": 0.82,
+   "rola": true
+  },
+  "ampliar": {
+   "natural": [
+    779,
+    364
+   ],
+   "area": [
+    328,
+    492
+   ],
+   "corta": true,
+   "ajuste": 0.42,
+   "alturaDiagrama": 0.71,
+   "menorRotuloAjustado": 5.1
+  }
+ },
+ {
+  "viewport": "360x740",
+  "diagrama": "kubernetes/k8s-rolling-update",
+  "tipo": "topologia",
+  "inline": {
+   "escala": 0.85,
+   "rola": true
+  },
+  "ampliar": {
+   "natural": [
+    1039,
+    256
+   ],
+   "area": [
+    328,
+    492
+   ],
+   "corta": true,
+   "ajuste": 0.32,
+   "alturaDiagrama": 0.71,
+   "menorRotuloAjustado": 3.8
+  }
+ },
+ {
+  "viewport": "360x740",
+  "diagrama": "kubernetes/k8s-terminacao-do-pod",
+  "tipo": "sequencia",
+  "inline": {
+   "escala": 0.86,
+   "rola": true
+  },
+  "ampliar": {
+   "natural": [
+    1020,
+    624
+   ],
+   "area": [
+    328,
+    492
+   ],
+   "corta": true,
+   "ajuste": 0.32,
+   "alturaDiagrama": 0.71,
+   "menorRotuloAjustado": 3.9
+  }
+ },
+ {
+  "viewport": "360x740",
+  "diagrama": "ledger-e-contabilidade/lg-holds",
+  "tipo": "estados",
+  "inline": {
+   "escala": 0.81,
+   "rola": true
+  },
+  "ampliar": {
+   "natural": [
+    884,
+    256
+   ],
+   "area": [
+    328,
+    492
+   ],
+   "corta": true,
+   "ajuste": 0.37,
+   "alturaDiagrama": 0.71,
+   "menorRotuloAjustado": 4.5
+  }
+ },
+ {
+  "viewport": "360x740",
+  "diagrama": "observabilidade/obs-ciclo-do-alerta",
+  "tipo": "estados",
+  "inline": {
+   "escala": 0.82,
+   "rola": true
+  },
+  "ampliar": {
+   "natural": [
+    777,
+    256
+   ],
+   "area": [
+    328,
+    492
+   ],
+   "corta": true,
+   "ajuste": 0.42,
+   "alturaDiagrama": 0.71,
+   "menorRotuloAjustado": 5.1
+  }
+ },
+ {
+  "viewport": "360x740",
+  "diagrama": "observabilidade/obs-trace-de-um-pagamento",
+  "tipo": "sequencia",
+  "inline": {
+   "escala": 0.84,
+   "rola": true
+  },
+  "ampliar": {
+   "natural": [
+    950,
+    636
+   ],
+   "area": [
+    328,
+    492
+   ],
+   "corta": true,
+   "ajuste": 0.35,
+   "alturaDiagrama": 0.71,
+   "menorRotuloAjustado": 4.1
+  }
+ },
+ {
+  "viewport": "360x740",
+  "diagrama": "open-finance-brasil/of-consentimento",
+  "tipo": "estados",
+  "inline": {
+   "escala": 0.91,
+   "rola": true
+  },
+  "ampliar": {
+   "natural": [
+    617,
+    256
+   ],
+   "area": [
+    328,
+    492
+   ],
+   "corta": true,
+   "ajuste": 0.53,
+   "alturaDiagrama": 0.71,
+   "menorRotuloAjustado": 6.4
+  }
+ },
+ {
+  "viewport": "360x740",
+  "diagrama": "open-finance-brasil/of-iniciacao",
+  "tipo": "sequencia",
+  "inline": {
+   "escala": 0.87,
+   "rola": true
+  },
+  "ampliar": {
+   "natural": [
+    832,
+    654
+   ],
+   "area": [
+    328,
+    492
+   ],
+   "corta": true,
+   "ajuste": 0.39,
+   "alturaDiagrama": 0.71,
+   "menorRotuloAjustado": 4.7
+  }
+ },
+ {
+  "viewport": "360x740",
+  "diagrama": "pagamentos-e-liquidacao/pg-cartao",
+  "tipo": "sequencia",
+  "inline": {
+   "escala": 0.82,
+   "rola": true
+  },
+  "ampliar": {
+   "natural": [
+    680,
+    644
+   ],
+   "area": [
+    328,
+    515
+   ],
+   "corta": true,
+   "ajuste": 0.48,
+   "alturaDiagrama": 0.74,
+   "menorRotuloAjustado": 5.8
+  }
+ },
+ {
+  "viewport": "360x740",
+  "diagrama": "pagamentos-e-liquidacao/pg-pix",
+  "tipo": "sequencia",
+  "inline": {
+   "escala": 0.89,
+   "rola": true
+  },
+  "ampliar": {
+   "natural": [
+    720,
+    646
+   ],
+   "area": [
+    328,
+    492
+   ],
+   "corta": true,
+   "ajuste": 0.46,
+   "alturaDiagrama": 0.71,
+   "menorRotuloAjustado": 5.5
+  }
+ },
+ {
+  "viewport": "360x740",
+  "diagrama": "seguranca-aplicacao/sa-ciba",
+  "tipo": "sequencia",
+  "inline": {
+   "escala": 0.82,
+   "rola": true
+  },
+  "ampliar": {
+   "natural": [
+    880,
+    548
+   ],
+   "area": [
+    328,
+    515
+   ],
+   "corta": true,
+   "ajuste": 0.37,
+   "alturaDiagrama": 0.74,
+   "menorRotuloAjustado": 4.5
+  }
+ },
+ {
+  "viewport": "360x740",
+  "diagrama": "seguranca-aplicacao/sa-code-pkce-par",
+  "tipo": "sequencia",
+  "inline": {
+   "escala": 0.9,
+   "rola": true
+  },
+  "ampliar": {
+   "natural": [
+    623,
+    636
+   ],
+   "area": [
+    328,
+    492
+   ],
+   "corta": true,
+   "ajuste": 0.53,
+   "alturaDiagrama": 0.71,
+   "menorRotuloAjustado": 6.3
+  }
+ },
+ {
+  "viewport": "360x740",
+  "diagrama": "spring-boot/sb-circuit-breaker",
+  "tipo": "estados",
+  "inline": {
+   "escala": 0.9,
+   "rola": true
+  },
+  "ampliar": {
+   "natural": [
+    531,
+    256
+   ],
+   "area": [
+    328,
+    492
+   ],
+   "corta": true,
+   "ajuste": 0.62,
+   "alturaDiagrama": 0.71,
+   "menorRotuloAjustado": 7.4
+  }
+ },
+ {
+  "viewport": "360x740",
+  "diagrama": "spring-boot/sb-graceful-shutdown",
+  "tipo": "sequencia",
+  "inline": {
+   "escala": 0.82,
+   "rola": true
+  },
+  "ampliar": {
+   "natural": [
+    880,
+    606
+   ],
+   "area": [
+    328,
+    492
+   ],
+   "corta": true,
+   "ajuste": 0.37,
+   "alturaDiagrama": 0.71,
+   "menorRotuloAjustado": 4.5
+  }
+ },
+ {
+  "viewport": "360x740",
+  "diagrama": "spring-boot/sb-idempotency-key",
+  "tipo": "sequencia",
+  "inline": {
+   "escala": 0.82,
+   "rola": true
+  },
+  "ampliar": {
+   "natural": [
+    680,
+    608
+   ],
+   "area": [
+    328,
+    469
+   ],
+   "corta": true,
+   "ajuste": 0.48,
+   "alturaDiagrama": 0.68,
+   "menorRotuloAjustado": 5.8
+  }
+ },
+ {
+  "viewport": "360x740",
+  "diagrama": "system-design/sd-orcamento-de-latencia",
+  "tipo": "sequencia",
+  "inline": {
+   "escala": 0.85,
+   "rola": true
+  },
+  "ampliar": {
+   "natural": [
+    850,
+    574
+   ],
+   "area": [
+    328,
+    492
+   ],
+   "corta": true,
+   "ajuste": 0.39,
+   "alturaDiagrama": 0.71,
+   "menorRotuloAjustado": 4.6
+  }
+ },
+ {
+  "viewport": "360x740",
+  "diagrama": "system-design/sd-pix-estados",
+  "tipo": "estados",
+  "inline": {
+   "escala": 0.8,
+   "rola": true
+  },
+  "ampliar": {
+   "natural": [
+    1100,
+    256
+   ],
+   "area": [
+    328,
+    492
+   ],
+   "corta": true,
+   "ajuste": 0.3,
+   "alturaDiagrama": 0.71,
+   "menorRotuloAjustado": 3.6
+  }
+ },
+ {
+  "viewport": "740x360",
+  "diagrama": "arquitetura-eventos/ae-outbox-inbox",
+  "tipo": "sequencia",
+  "inline": {
+   "escala": 1.11,
+   "rola": false
+  },
+  "ampliar": {
+   "natural": [
+    542,
+    530
+   ],
+   "area": [
+    708,
+    170
+   ],
+   "corta": true,
+   "ajuste": 0.32,
+   "alturaDiagrama": 0.56,
+   "menorRotuloAjustado": 3.8
+  }
+ },
+ {
+  "viewport": "740x360",
+  "diagrama": "arquitetura-eventos/ae-read-your-writes",
+  "tipo": "sequencia",
+  "inline": {
+   "escala": 1.1,
+   "rola": false
+  },
+  "ampliar": {
+   "natural": [
+    623,
+    572
+   ],
+   "area": [
+    708,
+    189
+   ],
+   "corta": true,
+   "ajuste": 0.33,
+   "alturaDiagrama": 0.61,
+   "menorRotuloAjustado": 4
+  }
+ },
+ {
+  "viewport": "740x360",
+  "diagrama": "arquitetura-eventos/ae-saga-orquestrada",
+  "tipo": "estados",
+  "inline": {
+   "escala": 0.84,
+   "rola": true
+  },
+  "ampliar": {
+   "natural": [
+    1047,
+    364
+   ],
+   "area": [
+    708,
+    170
+   ],
+   "corta": true,
+   "ajuste": 0.47,
+   "alturaDiagrama": 0.56,
+   "menorRotuloAjustado": 5.6
+  }
+ },
+ {
+  "viewport": "740x360",
+  "diagrama": "concorrencia-e-recursos/cr-cas",
+  "tipo": "sequencia",
+  "inline": {
+   "escala": 1.13,
+   "rola": false
+  },
+  "ampliar": {
+   "natural": [
+    530,
+    658
+   ],
+   "area": [
+    708,
+    170
+   ],
+   "corta": true,
+   "ajuste": 0.26,
+   "alturaDiagrama": 0.56,
+   "menorRotuloAjustado": 3.1
+  }
+ },
+ {
+  "viewport": "740x360",
+  "diagrama": "concorrencia-e-recursos/cr-deadlock",
+  "tipo": "topologia",
+  "inline": {
+   "escala": 0.93,
+   "rola": true
+  },
+  "ampliar": {
+   "natural": [
+    429,
+    256
+   ],
+   "area": [
+    708,
+    170
+   ],
+   "corta": true,
+   "ajuste": 0.66,
+   "alturaDiagrama": 0.56,
+   "menorRotuloAjustado": 8
+  }
+ },
+ {
+  "viewport": "740x360",
+  "diagrama": "conectividade-multicloud/cm-camadas",
+  "tipo": "sequencia",
+  "inline": {
+   "escala": 0.81,
+   "rola": true
+  },
+  "ampliar": {
+   "natural": [
+    985,
+    598
+   ],
+   "area": [
+    708,
+    170
+   ],
+   "corta": true,
+   "ajuste": 0.28,
+   "alturaDiagrama": 0.56,
+   "menorRotuloAjustado": 3.4
+  }
+ },
+ {
+  "viewport": "740x360",
+  "diagrama": "conectividade-multicloud/cm-failover",
+  "tipo": "topologia",
+  "inline": {
+   "escala": 0.81,
+   "rola": true
+  },
+  "ampliar": {
+   "natural": [
+    1093,
+    364
+   ],
+   "area": [
+    708,
+    170
+   ],
+   "corta": true,
+   "ajuste": 0.47,
+   "alturaDiagrama": 0.56,
+   "menorRotuloAjustado": 5.6
+  }
+ },
+ {
+  "viewport": "740x360",
+  "diagrama": "dados-distribuidos/dd-2pc",
+  "tipo": "sequencia",
+  "inline": {
+   "escala": 0.88,
+   "rola": false
+  },
+  "ampliar": {
+   "natural": [
+    776,
+    560
+   ],
+   "area": [
+    708,
+    170
+   ],
+   "corta": true,
+   "ajuste": 0.3,
+   "alturaDiagrama": 0.56,
+   "menorRotuloAjustado": 3.6
+  }
+ },
+ {
+  "viewport": "740x360",
+  "diagrama": "dados-distribuidos/dd-expand-contract",
+  "tipo": "fluxo",
+  "inline": {
+   "escala": 0.85,
+   "rola": true
+  },
+  "ampliar": {
+   "natural": [
+    940,
+    256
+   ],
+   "area": [
+    708,
+    170
+   ],
+   "corta": true,
+   "ajuste": 0.66,
+   "alturaDiagrama": 0.56,
+   "menorRotuloAjustado": 8
+  }
+ },
+ {
+  "viewport": "740x360",
+  "diagrama": "dados-distribuidos/dd-fencing-token",
+  "tipo": "sequencia",
+  "inline": {
+   "escala": 1,
+   "rola": false
+  },
+  "ampliar": {
+   "natural": [
+    680,
+    598
+   ],
+   "area": [
+    708,
+    170
+   ],
+   "corta": true,
+   "ajuste": 0.28,
+   "alturaDiagrama": 0.56,
+   "menorRotuloAjustado": 3.4
+  }
+ },
+ {
+  "viewport": "740x360",
+  "diagrama": "dados-distribuidos/dd-stampede",
+  "tipo": "sequencia",
+  "inline": {
+   "escala": 1.13,
+   "rola": false
+  },
+  "ampliar": {
+   "natural": [
+    533,
+    572
+   ],
+   "area": [
+    708,
+    170
+   ],
+   "corta": true,
+   "ajuste": 0.3,
+   "alturaDiagrama": 0.56,
+   "menorRotuloAjustado": 3.6
+  }
+ },
+ {
+  "viewport": "740x360",
+  "diagrama": "engenharia-de-dados/ed-watermark",
+  "tipo": "estados",
+  "inline": {
+   "escala": 0.89,
+   "rola": true
+  },
+  "ampliar": {
+   "natural": [
+    812,
+    148
+   ],
+   "area": [
+    708,
+    170
+   ],
+   "corta": true,
+   "ajuste": 0.87,
+   "alturaDiagrama": 0.56,
+   "menorRotuloAjustado": 10.5
+  }
+ },
+ {
+  "viewport": "740x360",
+  "diagrama": "entrega-continua-e-devops/ec-canario",
+  "tipo": "estados",
+  "inline": {
+   "escala": 0.93,
+   "rola": false
+  },
+  "ampliar": {
+   "natural": [
+    734,
+    256
+   ],
+   "area": [
+    708,
+    170
+   ],
+   "corta": true,
+   "ajuste": 0.66,
+   "alturaDiagrama": 0.56,
+   "menorRotuloAjustado": 8
+  }
+ },
+ {
+  "viewport": "740x360",
+  "diagrama": "entrega-continua-e-devops/ec-canary-vs-ab",
+  "tipo": "topologia",
+  "inline": {
+   "escala": 0.84,
+   "rola": true
+  },
+  "ampliar": {
+   "natural": [
+    1047,
+    472
+   ],
+   "area": [
+    708,
+    170
+   ],
+   "corta": true,
+   "ajuste": 0.36,
+   "alturaDiagrama": 0.56,
+   "menorRotuloAjustado": 4.3
+  }
+ },
+ {
+  "viewport": "740x360",
+  "diagrama": "kafka/kafka-saga-pagamento",
+  "tipo": "fluxo",
+  "inline": {
+   "escala": 0.85,
+   "rola": true
+  },
+  "ampliar": {
+   "natural": [
+    845,
+    256
+   ],
+   "area": [
+    708,
+    170
+   ],
+   "corta": true,
+   "ajuste": 0.66,
+   "alturaDiagrama": 0.56,
+   "menorRotuloAjustado": 8
+  }
+ },
+ {
+  "viewport": "740x360",
+  "diagrama": "kafka/kafka-transacao-e-psp",
+  "tipo": "sequencia",
+  "inline": {
+   "escala": 0.87,
+   "rola": true
+  },
+  "ampliar": {
+   "natural": [
+    832,
+    524
+   ],
+   "area": [
+    708,
+    170
+   ],
+   "corta": true,
+   "ajuste": 0.32,
+   "alturaDiagrama": 0.56,
+   "menorRotuloAjustado": 3.9
+  }
+ },
+ {
+  "viewport": "740x360",
+  "diagrama": "kubernetes/k8s-blue-green",
+  "tipo": "topologia",
+  "inline": {
+   "escala": 0.99,
+   "rola": false
+  },
+  "ampliar": {
+   "natural": [
+    504,
+    364
+   ],
+   "area": [
+    708,
+    170
+   ],
+   "corta": true,
+   "ajuste": 0.47,
+   "alturaDiagrama": 0.56,
+   "menorRotuloAjustado": 5.6
+  }
+ },
+ {
+  "viewport": "740x360",
+  "diagrama": "kubernetes/k8s-canary-com-analise",
+  "tipo": "topologia",
+  "inline": {
+   "escala": 0.85,
+   "rola": true
+  },
+  "ampliar": {
+   "natural": [
+    846,
+    364
+   ],
+   "area": [
+    708,
+    170
+   ],
+   "corta": true,
+   "ajuste": 0.47,
+   "alturaDiagrama": 0.56,
+   "menorRotuloAjustado": 5.6
+  }
+ },
+ {
+  "viewport": "740x360",
+  "diagrama": "kubernetes/k8s-escala-por-lag",
+  "tipo": "fluxo",
+  "inline": {
+   "escala": 0.88,
+   "rola": false
+  },
+  "ampliar": {
+   "natural": [
+    779,
+    364
+   ],
+   "area": [
+    708,
+    170
+   ],
+   "corta": true,
+   "ajuste": 0.47,
+   "alturaDiagrama": 0.56,
+   "menorRotuloAjustado": 5.6
+  }
+ },
+ {
+  "viewport": "740x360",
+  "diagrama": "kubernetes/k8s-rolling-update",
+  "tipo": "topologia",
+  "inline": {
+   "escala": 0.85,
+   "rola": true
+  },
+  "ampliar": {
+   "natural": [
+    1039,
+    256
+   ],
+   "area": [
+    708,
+    170
+   ],
+   "corta": true,
+   "ajuste": 0.66,
+   "alturaDiagrama": 0.56,
+   "menorRotuloAjustado": 8
+  }
+ },
+ {
+  "viewport": "740x360",
+  "diagrama": "kubernetes/k8s-terminacao-do-pod",
+  "tipo": "sequencia",
+  "inline": {
+   "escala": 0.86,
+   "rola": true
+  },
+  "ampliar": {
+   "natural": [
+    1020,
+    624
+   ],
+   "area": [
+    708,
+    170
+   ],
+   "corta": true,
+   "ajuste": 0.27,
+   "alturaDiagrama": 0.56,
+   "menorRotuloAjustado": 3.3
+  }
+ },
+ {
+  "viewport": "740x360",
+  "diagrama": "ledger-e-contabilidade/lg-holds",
+  "tipo": "estados",
+  "inline": {
+   "escala": 0.81,
+   "rola": true
+  },
+  "ampliar": {
+   "natural": [
+    884,
+    256
+   ],
+   "area": [
+    708,
+    170
+   ],
+   "corta": true,
+   "ajuste": 0.66,
+   "alturaDiagrama": 0.56,
+   "menorRotuloAjustado": 8
+  }
+ },
+ {
+  "viewport": "740x360",
+  "diagrama": "observabilidade/obs-ciclo-do-alerta",
+  "tipo": "estados",
+  "inline": {
+   "escala": 0.88,
+   "rola": false
+  },
+  "ampliar": {
+   "natural": [
+    777,
+    256
+   ],
+   "area": [
+    708,
+    170
+   ],
+   "corta": true,
+   "ajuste": 0.66,
+   "alturaDiagrama": 0.56,
+   "menorRotuloAjustado": 8
+  }
+ },
+ {
+  "viewport": "740x360",
+  "diagrama": "observabilidade/obs-trace-de-um-pagamento",
+  "tipo": "sequencia",
+  "inline": {
+   "escala": 0.84,
+   "rola": true
+  },
+  "ampliar": {
+   "natural": [
+    950,
+    636
+   ],
+   "area": [
+    708,
+    170
+   ],
+   "corta": true,
+   "ajuste": 0.27,
+   "alturaDiagrama": 0.56,
+   "menorRotuloAjustado": 3.2
+  }
+ },
+ {
+  "viewport": "740x360",
+  "diagrama": "open-finance-brasil/of-consentimento",
+  "tipo": "estados",
+  "inline": {
+   "escala": 1.11,
+   "rola": false
+  },
+  "ampliar": {
+   "natural": [
+    617,
+    256
+   ],
+   "area": [
+    708,
+    170
+   ],
+   "corta": true,
+   "ajuste": 0.66,
+   "alturaDiagrama": 0.56,
+   "menorRotuloAjustado": 8
+  }
+ },
+ {
+  "viewport": "740x360",
+  "diagrama": "open-finance-brasil/of-iniciacao",
+  "tipo": "sequencia",
+  "inline": {
+   "escala": 0.87,
+   "rola": true
+  },
+  "ampliar": {
+   "natural": [
+    832,
+    654
+   ],
+   "area": [
+    708,
+    170
+   ],
+   "corta": true,
+   "ajuste": 0.26,
+   "alturaDiagrama": 0.56,
+   "menorRotuloAjustado": 3.1
+  }
+ },
+ {
+  "viewport": "740x360",
+  "diagrama": "pagamentos-e-liquidacao/pg-cartao",
+  "tipo": "sequencia",
+  "inline": {
+   "escala": 1,
+   "rola": false
+  },
+  "ampliar": {
+   "natural": [
+    680,
+    644
+   ],
+   "area": [
+    708,
+    170
+   ],
+   "corta": true,
+   "ajuste": 0.26,
+   "alturaDiagrama": 0.56,
+   "menorRotuloAjustado": 3.2
+  }
+ },
+ {
+  "viewport": "740x360",
+  "diagrama": "pagamentos-e-liquidacao/pg-pix",
+  "tipo": "sequencia",
+  "inline": {
+   "escala": 0.95,
+   "rola": false
+  },
+  "ampliar": {
+   "natural": [
+    720,
+    646
+   ],
+   "area": [
+    708,
+    170
+   ],
+   "corta": true,
+   "ajuste": 0.26,
+   "alturaDiagrama": 0.56,
+   "menorRotuloAjustado": 3.2
+  }
+ },
+ {
+  "viewport": "740x360",
+  "diagrama": "seguranca-aplicacao/sa-ciba",
+  "tipo": "sequencia",
+  "inline": {
+   "escala": 0.82,
+   "rola": true
+  },
+  "ampliar": {
+   "natural": [
+    880,
+    548
+   ],
+   "area": [
+    708,
+    189
+   ],
+   "corta": true,
+   "ajuste": 0.34,
+   "alturaDiagrama": 0.61,
+   "menorRotuloAjustado": 4.1
+  }
+ },
+ {
+  "viewport": "740x360",
+  "diagrama": "seguranca-aplicacao/sa-code-pkce-par",
+  "tipo": "sequencia",
+  "inline": {
+   "escala": 1.1,
+   "rola": false
+  },
+  "ampliar": {
+   "natural": [
+    623,
+    636
+   ],
+   "area": [
+    708,
+    170
+   ],
+   "corta": true,
+   "ajuste": 0.27,
+   "alturaDiagrama": 0.56,
+   "menorRotuloAjustado": 3.2
+  }
+ },
+ {
+  "viewport": "740x360",
+  "diagrama": "spring-boot/sb-circuit-breaker",
+  "tipo": "estados",
+  "inline": {
+   "escala": 1.13,
+   "rola": false
+  },
+  "ampliar": {
+   "natural": [
+    531,
+    256
+   ],
+   "area": [
+    708,
+    170
+   ],
+   "corta": true,
+   "ajuste": 0.66,
+   "alturaDiagrama": 0.56,
+   "menorRotuloAjustado": 8
+  }
+ },
+ {
+  "viewport": "740x360",
+  "diagrama": "spring-boot/sb-graceful-shutdown",
+  "tipo": "sequencia",
+  "inline": {
+   "escala": 0.82,
+   "rola": true
+  },
+  "ampliar": {
+   "natural": [
+    880,
+    606
+   ],
+   "area": [
+    708,
+    170
+   ],
+   "corta": true,
+   "ajuste": 0.28,
+   "alturaDiagrama": 0.56,
+   "menorRotuloAjustado": 3.4
+  }
+ },
+ {
+  "viewport": "740x360",
+  "diagrama": "spring-boot/sb-idempotency-key",
+  "tipo": "sequencia",
+  "inline": {
+   "escala": 1,
+   "rola": false
+  },
+  "ampliar": {
+   "natural": [
+    680,
+    608
+   ],
+   "area": [
+    708,
+    170
+   ],
+   "corta": true,
+   "ajuste": 0.28,
+   "alturaDiagrama": 0.56,
+   "menorRotuloAjustado": 3.4
+  }
+ },
+ {
+  "viewport": "740x360",
+  "diagrama": "system-design/sd-orcamento-de-latencia",
+  "tipo": "sequencia",
+  "inline": {
+   "escala": 0.85,
+   "rola": true
+  },
+  "ampliar": {
+   "natural": [
+    850,
+    574
+   ],
+   "area": [
+    708,
+    170
+   ],
+   "corta": true,
+   "ajuste": 0.3,
+   "alturaDiagrama": 0.56,
+   "menorRotuloAjustado": 3.6
+  }
+ },
+ {
+  "viewport": "740x360",
+  "diagrama": "system-design/sd-pix-estados",
+  "tipo": "estados",
+  "inline": {
+   "escala": 0.8,
+   "rola": true
+  },
+  "ampliar": {
+   "natural": [
+    1100,
+    256
+   ],
+   "area": [
+    708,
+    170
+   ],
+   "corta": true,
+   "ajuste": 0.64,
+   "alturaDiagrama": 0.56,
+   "menorRotuloAjustado": 7.7
+  }
+ },
+ {
+  "viewport": "844x390",
+  "diagrama": "arquitetura-eventos/ae-outbox-inbox",
+  "tipo": "sequencia",
+  "inline": {
+   "escala": 1.11,
+   "rola": false
+  },
+  "ampliar": {
+   "natural": [
+    542,
+    530
+   ],
+   "area": [
+    812,
+    219
+   ],
+   "corta": true,
+   "ajuste": 0.41,
+   "alturaDiagrama": 0.64,
+   "menorRotuloAjustado": 5
+  }
+ },
+ {
+  "viewport": "844x390",
+  "diagrama": "arquitetura-eventos/ae-read-your-writes",
+  "tipo": "sequencia",
+  "inline": {
+   "escala": 1.12,
+   "rola": false
+  },
+  "ampliar": {
+   "natural": [
+    623,
+    572
+   ],
+   "area": [
+    812,
+    219
+   ],
+   "corta": true,
+   "ajuste": 0.38,
+   "alturaDiagrama": 0.64,
+   "menorRotuloAjustado": 4.6
+  }
+ },
+ {
+  "viewport": "844x390",
+  "diagrama": "arquitetura-eventos/ae-saga-orquestrada",
+  "tipo": "estados",
+  "inline": {
+   "escala": 0.84,
+   "rola": true
+  },
+  "ampliar": {
+   "natural": [
+    1047,
+    364
+   ],
+   "area": [
+    812,
+    200
+   ],
+   "corta": true,
+   "ajuste": 0.55,
+   "alturaDiagrama": 0.59,
+   "menorRotuloAjustado": 6.6
+  }
+ },
+ {
+  "viewport": "844x390",
+  "diagrama": "concorrencia-e-recursos/cr-cas",
+  "tipo": "sequencia",
+  "inline": {
+   "escala": 1.13,
+   "rola": false
+  },
+  "ampliar": {
+   "natural": [
+    530,
+    658
+   ],
+   "area": [
+    812,
+    219
+   ],
+   "corta": true,
+   "ajuste": 0.33,
+   "alturaDiagrama": 0.64,
+   "menorRotuloAjustado": 4
+  }
+ },
+ {
+  "viewport": "844x390",
+  "diagrama": "concorrencia-e-recursos/cr-deadlock",
+  "tipo": "topologia",
+  "inline": {
+   "escala": 0.93,
+   "rola": true
+  },
+  "ampliar": {
+   "natural": [
+    429,
+    256
+   ],
+   "area": [
+    812,
+    219
+   ],
+   "corta": true,
+   "ajuste": 0.86,
+   "alturaDiagrama": 0.64,
+   "menorRotuloAjustado": 10.3
+  }
+ },
+ {
+  "viewport": "844x390",
+  "diagrama": "conectividade-multicloud/cm-camadas",
+  "tipo": "sequencia",
+  "inline": {
+   "escala": 0.81,
+   "rola": true
+  },
+  "ampliar": {
+   "natural": [
+    985,
+    598
+   ],
+   "area": [
+    812,
+    200
+   ],
+   "corta": true,
+   "ajuste": 0.33,
+   "alturaDiagrama": 0.59,
+   "menorRotuloAjustado": 4
+  }
+ },
+ {
+  "viewport": "844x390",
+  "diagrama": "conectividade-multicloud/cm-failover",
+  "tipo": "topologia",
+  "inline": {
+   "escala": 0.81,
+   "rola": true
+  },
+  "ampliar": {
+   "natural": [
+    1093,
+    364
+   ],
+   "area": [
+    812,
+    200
+   ],
+   "corta": true,
+   "ajuste": 0.55,
+   "alturaDiagrama": 0.59,
+   "menorRotuloAjustado": 6.6
+  }
+ },
+ {
+  "viewport": "844x390",
+  "diagrama": "dados-distribuidos/dd-2pc",
+  "tipo": "sequencia",
+  "inline": {
+   "escala": 0.99,
+   "rola": false
+  },
+  "ampliar": {
+   "natural": [
+    776,
+    560
+   ],
+   "area": [
+    812,
+    219
+   ],
+   "corta": true,
+   "ajuste": 0.39,
+   "alturaDiagrama": 0.64,
+   "menorRotuloAjustado": 4.7
+  }
+ },
+ {
+  "viewport": "844x390",
+  "diagrama": "dados-distribuidos/dd-expand-contract",
+  "tipo": "fluxo",
+  "inline": {
+   "escala": 0.85,
+   "rola": true
+  },
+  "ampliar": {
+   "natural": [
+    940,
+    256
+   ],
+   "area": [
+    812,
+    200
+   ],
+   "corta": true,
+   "ajuste": 0.78,
+   "alturaDiagrama": 0.59,
+   "menorRotuloAjustado": 9.4
+  }
+ },
+ {
+  "viewport": "844x390",
+  "diagrama": "dados-distribuidos/dd-fencing-token",
+  "tipo": "sequencia",
+  "inline": {
+   "escala": 1.03,
+   "rola": false
+  },
+  "ampliar": {
+   "natural": [
+    680,
+    598
+   ],
+   "area": [
+    812,
+    219
+   ],
+   "corta": true,
+   "ajuste": 0.37,
+   "alturaDiagrama": 0.64,
+   "menorRotuloAjustado": 4.4
+  }
+ },
+ {
+  "viewport": "844x390",
+  "diagrama": "dados-distribuidos/dd-stampede",
+  "tipo": "sequencia",
+  "inline": {
+   "escala": 1.13,
+   "rola": false
+  },
+  "ampliar": {
+   "natural": [
+    533,
+    572
+   ],
+   "area": [
+    812,
+    200
+   ],
+   "corta": true,
+   "ajuste": 0.35,
+   "alturaDiagrama": 0.59,
+   "menorRotuloAjustado": 4.2
+  }
+ },
+ {
+  "viewport": "844x390",
+  "diagrama": "engenharia-de-dados/ed-watermark",
+  "tipo": "estados",
+  "inline": {
+   "escala": 0.95,
+   "rola": false
+  },
+  "ampliar": {
+   "natural": [
+    812,
+    148
+   ],
+   "area": [
+    812,
+    200
+   ],
+   "corta": false,
+   "ajuste": 1,
+   "alturaDiagrama": 0.59,
+   "menorRotuloAjustado": 12
+  }
+ },
+ {
+  "viewport": "844x390",
+  "diagrama": "entrega-continua-e-devops/ec-canario",
+  "tipo": "estados",
+  "inline": {
+   "escala": 1.05,
+   "rola": false
+  },
+  "ampliar": {
+   "natural": [
+    734,
+    256
+   ],
+   "area": [
+    812,
+    200
+   ],
+   "corta": true,
+   "ajuste": 0.78,
+   "alturaDiagrama": 0.59,
+   "menorRotuloAjustado": 9.4
+  }
+ },
+ {
+  "viewport": "844x390",
+  "diagrama": "entrega-continua-e-devops/ec-canary-vs-ab",
+  "tipo": "topologia",
+  "inline": {
+   "escala": 0.84,
+   "rola": true
+  },
+  "ampliar": {
+   "natural": [
+    1047,
+    472
+   ],
+   "area": [
+    812,
+    219
+   ],
+   "corta": true,
+   "ajuste": 0.46,
+   "alturaDiagrama": 0.64,
+   "menorRotuloAjustado": 5.6
+  }
+ },
+ {
+  "viewport": "844x390",
+  "diagrama": "kafka/kafka-saga-pagamento",
+  "tipo": "fluxo",
+  "inline": {
+   "escala": 0.91,
+   "rola": false
+  },
+  "ampliar": {
+   "natural": [
+    845,
+    256
+   ],
+   "area": [
+    812,
+    219
+   ],
+   "corta": true,
+   "ajuste": 0.86,
+   "alturaDiagrama": 0.64,
+   "menorRotuloAjustado": 10.3
+  }
+ },
+ {
+  "viewport": "844x390",
+  "diagrama": "kafka/kafka-transacao-e-psp",
+  "tipo": "sequencia",
+  "inline": {
+   "escala": 0.93,
+   "rola": false
+  },
+  "ampliar": {
+   "natural": [
+    832,
+    524
+   ],
+   "area": [
+    812,
+    219
+   ],
+   "corta": true,
+   "ajuste": 0.42,
+   "alturaDiagrama": 0.64,
+   "menorRotuloAjustado": 5
+  }
+ },
+ {
+  "viewport": "844x390",
+  "diagrama": "kubernetes/k8s-blue-green",
+  "tipo": "topologia",
+  "inline": {
+   "escala": 0.99,
+   "rola": false
+  },
+  "ampliar": {
+   "natural": [
+    504,
+    364
+   ],
+   "area": [
+    812,
+    200
+   ],
+   "corta": true,
+   "ajuste": 0.55,
+   "alturaDiagrama": 0.59,
+   "menorRotuloAjustado": 6.6
+  }
+ },
+ {
+  "viewport": "844x390",
+  "diagrama": "kubernetes/k8s-canary-com-analise",
+  "tipo": "topologia",
+  "inline": {
+   "escala": 0.91,
+   "rola": false
+  },
+  "ampliar": {
+   "natural": [
+    846,
+    364
+   ],
+   "area": [
+    812,
+    200
+   ],
+   "corta": true,
+   "ajuste": 0.55,
+   "alturaDiagrama": 0.59,
+   "menorRotuloAjustado": 6.6
+  }
+ },
+ {
+  "viewport": "844x390",
+  "diagrama": "kubernetes/k8s-escala-por-lag",
+  "tipo": "fluxo",
+  "inline": {
+   "escala": 0.99,
+   "rola": false
+  },
+  "ampliar": {
+   "natural": [
+    779,
+    364
+   ],
+   "area": [
+    812,
+    200
+   ],
+   "corta": true,
+   "ajuste": 0.55,
+   "alturaDiagrama": 0.59,
+   "menorRotuloAjustado": 6.6
+  }
+ },
+ {
+  "viewport": "844x390",
+  "diagrama": "kubernetes/k8s-rolling-update",
+  "tipo": "topologia",
+  "inline": {
+   "escala": 0.85,
+   "rola": true
+  },
+  "ampliar": {
+   "natural": [
+    1039,
+    256
+   ],
+   "area": [
+    812,
+    200
+   ],
+   "corta": true,
+   "ajuste": 0.78,
+   "alturaDiagrama": 0.59,
+   "menorRotuloAjustado": 9.4
+  }
+ },
+ {
+  "viewport": "844x390",
+  "diagrama": "kubernetes/k8s-terminacao-do-pod",
+  "tipo": "sequencia",
+  "inline": {
+   "escala": 0.86,
+   "rola": true
+  },
+  "ampliar": {
+   "natural": [
+    1020,
+    624
+   ],
+   "area": [
+    812,
+    219
+   ],
+   "corta": true,
+   "ajuste": 0.35,
+   "alturaDiagrama": 0.64,
+   "menorRotuloAjustado": 4.2
+  }
+ },
+ {
+  "viewport": "844x390",
+  "diagrama": "ledger-e-contabilidade/lg-holds",
+  "tipo": "estados",
+  "inline": {
+   "escala": 0.87,
+   "rola": false
+  },
+  "ampliar": {
+   "natural": [
+    884,
+    256
+   ],
+   "area": [
+    812,
+    219
+   ],
+   "corta": true,
+   "ajuste": 0.86,
+   "alturaDiagrama": 0.64,
+   "menorRotuloAjustado": 10.3
+  }
+ },
+ {
+  "viewport": "844x390",
+  "diagrama": "observabilidade/obs-ciclo-do-alerta",
+  "tipo": "estados",
+  "inline": {
+   "escala": 0.99,
+   "rola": false
+  },
+  "ampliar": {
+   "natural": [
+    777,
+    256
+   ],
+   "area": [
+    812,
+    219
+   ],
+   "corta": true,
+   "ajuste": 0.86,
+   "alturaDiagrama": 0.64,
+   "menorRotuloAjustado": 10.3
+  }
+ },
+ {
+  "viewport": "844x390",
+  "diagrama": "observabilidade/obs-trace-de-um-pagamento",
+  "tipo": "sequencia",
+  "inline": {
+   "escala": 0.84,
+   "rola": true
+  },
+  "ampliar": {
+   "natural": [
+    950,
+    636
+   ],
+   "area": [
+    812,
+    219
+   ],
+   "corta": true,
+   "ajuste": 0.34,
+   "alturaDiagrama": 0.64,
+   "menorRotuloAjustado": 4.1
+  }
+ },
+ {
+  "viewport": "844x390",
+  "diagrama": "open-finance-brasil/of-consentimento",
+  "tipo": "estados",
+  "inline": {
+   "escala": 1.13,
+   "rola": false
+  },
+  "ampliar": {
+   "natural": [
+    617,
+    256
+   ],
+   "area": [
+    812,
+    219
+   ],
+   "corta": true,
+   "ajuste": 0.86,
+   "alturaDiagrama": 0.64,
+   "menorRotuloAjustado": 10.3
+  }
+ },
+ {
+  "viewport": "844x390",
+  "diagrama": "open-finance-brasil/of-iniciacao",
+  "tipo": "sequencia",
+  "inline": {
+   "escala": 0.93,
+   "rola": false
+  },
+  "ampliar": {
+   "natural": [
+    832,
+    654
+   ],
+   "area": [
+    812,
+    200
+   ],
+   "corta": true,
+   "ajuste": 0.31,
+   "alturaDiagrama": 0.59,
+   "menorRotuloAjustado": 3.7
+  }
+ },
+ {
+  "viewport": "844x390",
+  "diagrama": "pagamentos-e-liquidacao/pg-cartao",
+  "tipo": "sequencia",
+  "inline": {
+   "escala": 1.03,
+   "rola": false
+  },
+  "ampliar": {
+   "natural": [
+    680,
+    644
+   ],
+   "area": [
+    812,
+    200
+   ],
+   "corta": true,
+   "ajuste": 0.31,
+   "alturaDiagrama": 0.59,
+   "menorRotuloAjustado": 3.7
+  }
+ },
+ {
+  "viewport": "844x390",
+  "diagrama": "pagamentos-e-liquidacao/pg-pix",
+  "tipo": "sequencia",
+  "inline": {
+   "escala": 1.07,
+   "rola": false
+  },
+  "ampliar": {
+   "natural": [
+    720,
+    646
+   ],
+   "area": [
+    812,
+    219
+   ],
+   "corta": true,
+   "ajuste": 0.34,
+   "alturaDiagrama": 0.64,
+   "menorRotuloAjustado": 4.1
+  }
+ },
+ {
+  "viewport": "844x390",
+  "diagrama": "seguranca-aplicacao/sa-ciba",
+  "tipo": "sequencia",
+  "inline": {
+   "escala": 0.88,
+   "rola": false
+  },
+  "ampliar": {
+   "natural": [
+    880,
+    548
+   ],
+   "area": [
+    812,
+    219
+   ],
+   "corta": true,
+   "ajuste": 0.4,
+   "alturaDiagrama": 0.64,
+   "menorRotuloAjustado": 4.8
+  }
+ },
+ {
+  "viewport": "844x390",
+  "diagrama": "seguranca-aplicacao/sa-code-pkce-par",
+  "tipo": "sequencia",
+  "inline": {
+   "escala": 1.12,
+   "rola": false
+  },
+  "ampliar": {
+   "natural": [
+    623,
+    636
+   ],
+   "area": [
+    812,
+    200
+   ],
+   "corta": true,
+   "ajuste": 0.31,
+   "alturaDiagrama": 0.59,
+   "menorRotuloAjustado": 3.8
+  }
+ },
+ {
+  "viewport": "844x390",
+  "diagrama": "spring-boot/sb-circuit-breaker",
+  "tipo": "estados",
+  "inline": {
+   "escala": 1.13,
+   "rola": false
+  },
+  "ampliar": {
+   "natural": [
+    531,
+    256
+   ],
+   "area": [
+    812,
+    219
+   ],
+   "corta": true,
+   "ajuste": 0.86,
+   "alturaDiagrama": 0.64,
+   "menorRotuloAjustado": 10.3
+  }
+ },
+ {
+  "viewport": "844x390",
+  "diagrama": "spring-boot/sb-graceful-shutdown",
+  "tipo": "sequencia",
+  "inline": {
+   "escala": 0.88,
+   "rola": false
+  },
+  "ampliar": {
+   "natural": [
+    880,
+    606
+   ],
+   "area": [
+    812,
+    219
+   ],
+   "corta": true,
+   "ajuste": 0.36,
+   "alturaDiagrama": 0.64,
+   "menorRotuloAjustado": 4.3
+  }
+ },
+ {
+  "viewport": "844x390",
+  "diagrama": "spring-boot/sb-idempotency-key",
+  "tipo": "sequencia",
+  "inline": {
+   "escala": 1.03,
+   "rola": false
+  },
+  "ampliar": {
+   "natural": [
+    680,
+    608
+   ],
+   "area": [
+    812,
+    200
+   ],
+   "corta": true,
+   "ajuste": 0.33,
+   "alturaDiagrama": 0.59,
+   "menorRotuloAjustado": 3.9
+  }
+ },
+ {
+  "viewport": "844x390",
+  "diagrama": "system-design/sd-orcamento-de-latencia",
+  "tipo": "sequencia",
+  "inline": {
+   "escala": 0.91,
+   "rola": false
+  },
+  "ampliar": {
+   "natural": [
+    850,
+    574
+   ],
+   "area": [
+    812,
+    200
+   ],
+   "corta": true,
+   "ajuste": 0.35,
+   "alturaDiagrama": 0.59,
+   "menorRotuloAjustado": 4.2
+  }
+ },
+ {
+  "viewport": "844x390",
+  "diagrama": "system-design/sd-pix-estados",
+  "tipo": "estados",
+  "inline": {
+   "escala": 0.8,
+   "rola": true
+  },
+  "ampliar": {
+   "natural": [
+    1100,
+    256
+   ],
+   "area": [
+    812,
+    200
+   ],
+   "corta": true,
+   "ajuste": 0.74,
+   "alturaDiagrama": 0.59,
+   "menorRotuloAjustado": 8.9
+  }
+ },
+ {
+  "viewport": "1280x800",
+  "diagrama": "arquitetura-eventos/ae-outbox-inbox",
+  "tipo": "sequencia",
+  "inline": {
+   "escala": 1.11,
+   "rola": false
+  },
+  "ampliar": {
+   "natural": [
+    542,
+    530
+   ],
+   "area": [
+    1248,
+    629
+   ],
+   "corta": false,
+   "ajuste": 1.19,
+   "alturaDiagrama": 0.83,
+   "menorRotuloAjustado": 12
+  }
+ },
+ {
+  "viewport": "1280x800",
+  "diagrama": "arquitetura-eventos/ae-read-your-writes",
+  "tipo": "sequencia",
+  "inline": {
+   "escala": 1.12,
+   "rola": false
+  },
+  "ampliar": {
+   "natural": [
+    623,
+    572
+   ],
+   "area": [
+    1248,
+    629
+   ],
+   "corta": false,
+   "ajuste": 1.1,
+   "alturaDiagrama": 0.83,
+   "menorRotuloAjustado": 12
+  }
+ },
+ {
+  "viewport": "1280x800",
+  "diagrama": "arquitetura-eventos/ae-saga-orquestrada",
+  "tipo": "estados",
+  "inline": {
+   "escala": 1.03,
+   "rola": false
+  },
+  "ampliar": {
+   "natural": [
+    1047,
+    364
+   ],
+   "area": [
+    1248,
+    629
+   ],
+   "corta": false,
+   "ajuste": 1.19,
+   "alturaDiagrama": 0.83,
+   "menorRotuloAjustado": 12
+  }
+ },
+ {
+  "viewport": "1280x800",
+  "diagrama": "concorrencia-e-recursos/cr-cas",
+  "tipo": "sequencia",
+  "inline": {
+   "escala": 1.13,
+   "rola": false
+  },
+  "ampliar": {
+   "natural": [
+    530,
+    658
+   ],
+   "area": [
+    1248,
+    629
+   ],
+   "corta": true,
+   "ajuste": 0.96,
+   "alturaDiagrama": 0.83,
+   "menorRotuloAjustado": 11.5
+  }
+ },
+ {
+  "viewport": "1280x800",
+  "diagrama": "concorrencia-e-recursos/cr-deadlock",
+  "tipo": "topologia",
+  "inline": {
+   "escala": 1.17,
+   "rola": false
+  },
+  "ampliar": {
+   "natural": [
+    429,
+    256
+   ],
+   "area": [
+    1248,
+    629
+   ],
+   "corta": false,
+   "ajuste": 2.46,
+   "alturaDiagrama": 0.83,
+   "menorRotuloAjustado": 12
+  }
+ },
+ {
+  "viewport": "1280x800",
+  "diagrama": "conectividade-multicloud/cm-camadas",
+  "tipo": "sequencia",
+  "inline": {
+   "escala": 1.02,
+   "rola": false
+  },
+  "ampliar": {
+   "natural": [
+    985,
+    598
+   ],
+   "area": [
+    1248,
+    629
+   ],
+   "corta": false,
+   "ajuste": 1.05,
+   "alturaDiagrama": 0.83,
+   "menorRotuloAjustado": 12
+  }
+ },
+ {
+  "viewport": "1280x800",
+  "diagrama": "conectividade-multicloud/cm-failover",
+  "tipo": "topologia",
+  "inline": {
+   "escala": 0.98,
+   "rola": false
+  },
+  "ampliar": {
+   "natural": [
+    1093,
+    364
+   ],
+   "area": [
+    1248,
+    629
+   ],
+   "corta": false,
+   "ajuste": 1.14,
+   "alturaDiagrama": 0.83,
+   "menorRotuloAjustado": 12
+  }
+ },
+ {
+  "viewport": "1280x800",
+  "diagrama": "dados-distribuidos/dd-2pc",
+  "tipo": "sequencia",
+  "inline": {
+   "escala": 1.03,
+   "rola": false
+  },
+  "ampliar": {
+   "natural": [
+    776,
+    560
+   ],
+   "area": [
+    1248,
+    629
+   ],
+   "corta": false,
+   "ajuste": 1.12,
+   "alturaDiagrama": 0.83,
+   "menorRotuloAjustado": 12
+  }
+ },
+ {
+  "viewport": "1280x800",
+  "diagrama": "dados-distribuidos/dd-expand-contract",
+  "tipo": "fluxo",
+  "inline": {
+   "escala": 1.06,
+   "rola": false
+  },
+  "ampliar": {
+   "natural": [
+    940,
+    256
+   ],
+   "area": [
+    1248,
+    629
+   ],
+   "corta": false,
+   "ajuste": 1.33,
+   "alturaDiagrama": 0.83,
+   "menorRotuloAjustado": 12
+  }
+ },
+ {
+  "viewport": "1280x800",
+  "diagrama": "dados-distribuidos/dd-fencing-token",
+  "tipo": "sequencia",
+  "inline": {
+   "escala": 1.03,
+   "rola": false
+  },
+  "ampliar": {
+   "natural": [
+    680,
+    598
+   ],
+   "area": [
+    1248,
+    629
+   ],
+   "corta": false,
+   "ajuste": 1.05,
+   "alturaDiagrama": 0.83,
+   "menorRotuloAjustado": 12
+  }
+ },
+ {
+  "viewport": "1280x800",
+  "diagrama": "dados-distribuidos/dd-stampede",
+  "tipo": "sequencia",
+  "inline": {
+   "escala": 1.13,
+   "rola": false
+  },
+  "ampliar": {
+   "natural": [
+    533,
+    572
+   ],
+   "area": [
+    1248,
+    629
+   ],
+   "corta": false,
+   "ajuste": 1.1,
+   "alturaDiagrama": 0.83,
+   "menorRotuloAjustado": 12
+  }
+ },
+ {
+  "viewport": "1280x800",
+  "diagrama": "engenharia-de-dados/ed-watermark",
+  "tipo": "estados",
+  "inline": {
+   "escala": 1.11,
+   "rola": false
+  },
+  "ampliar": {
+   "natural": [
+    812,
+    148
+   ],
+   "area": [
+    1248,
+    629
+   ],
+   "corta": false,
+   "ajuste": 1.54,
+   "alturaDiagrama": 0.83,
+   "menorRotuloAjustado": 12
+  }
+ },
+ {
+  "viewport": "1280x800",
+  "diagrama": "entrega-continua-e-devops/ec-canario",
+  "tipo": "estados",
+  "inline": {
+   "escala": 1.09,
+   "rola": false
+  },
+  "ampliar": {
+   "natural": [
+    734,
+    256
+   ],
+   "area": [
+    1248,
+    629
+   ],
+   "corta": false,
+   "ajuste": 1.7,
+   "alturaDiagrama": 0.83,
+   "menorRotuloAjustado": 12
+  }
+ },
+ {
+  "viewport": "1280x800",
+  "diagrama": "entrega-continua-e-devops/ec-canary-vs-ab",
+  "tipo": "topologia",
+  "inline": {
+   "escala": 1.03,
+   "rola": false
+  },
+  "ampliar": {
+   "natural": [
+    1047,
+    472
+   ],
+   "area": [
+    1248,
+    629
+   ],
+   "corta": false,
+   "ajuste": 1.19,
+   "alturaDiagrama": 0.83,
+   "menorRotuloAjustado": 12
+  }
+ },
+ {
+  "viewport": "1280x800",
+  "diagrama": "kafka/kafka-saga-pagamento",
+  "tipo": "fluxo",
+  "inline": {
+   "escala": 1.07,
+   "rola": false
+  },
+  "ampliar": {
+   "natural": [
+    845,
+    256
+   ],
+   "area": [
+    1248,
+    629
+   ],
+   "corta": false,
+   "ajuste": 1.48,
+   "alturaDiagrama": 0.83,
+   "menorRotuloAjustado": 12
+  }
+ },
+ {
+  "viewport": "1280x800",
+  "diagrama": "kafka/kafka-transacao-e-psp",
+  "tipo": "sequencia",
+  "inline": {
+   "escala": 1.08,
+   "rola": false
+  },
+  "ampliar": {
+   "natural": [
+    832,
+    524
+   ],
+   "area": [
+    1248,
+    629
+   ],
+   "corta": false,
+   "ajuste": 1.2,
+   "alturaDiagrama": 0.83,
+   "menorRotuloAjustado": 12
+  }
+ },
+ {
+  "viewport": "1280x800",
+  "diagrama": "kubernetes/k8s-blue-green",
+  "tipo": "topologia",
+  "inline": {
+   "escala": 0.99,
+   "rola": false
+  },
+  "ampliar": {
+   "natural": [
+    504,
+    364
+   ],
+   "area": [
+    1248,
+    629
+   ],
+   "corta": false,
+   "ajuste": 1.73,
+   "alturaDiagrama": 0.83,
+   "menorRotuloAjustado": 12
+  }
+ },
+ {
+  "viewport": "1280x800",
+  "diagrama": "kubernetes/k8s-canary-com-analise",
+  "tipo": "topologia",
+  "inline": {
+   "escala": 1.06,
+   "rola": false
+  },
+  "ampliar": {
+   "natural": [
+    846,
+    364
+   ],
+   "area": [
+    1248,
+    629
+   ],
+   "corta": false,
+   "ajuste": 1.48,
+   "alturaDiagrama": 0.83,
+   "menorRotuloAjustado": 12
+  }
+ },
+ {
+  "viewport": "1280x800",
+  "diagrama": "kubernetes/k8s-escala-por-lag",
+  "tipo": "fluxo",
+  "inline": {
+   "escala": 1.03,
+   "rola": false
+  },
+  "ampliar": {
+   "natural": [
+    779,
+    364
+   ],
+   "area": [
+    1248,
+    629
+   ],
+   "corta": false,
+   "ajuste": 1.6,
+   "alturaDiagrama": 0.83,
+   "menorRotuloAjustado": 12
+  }
+ },
+ {
+  "viewport": "1280x800",
+  "diagrama": "kubernetes/k8s-rolling-update",
+  "tipo": "topologia",
+  "inline": {
+   "escala": 1.03,
+   "rola": false
+  },
+  "ampliar": {
+   "natural": [
+    1039,
+    256
+   ],
+   "area": [
+    1248,
+    629
+   ],
+   "corta": false,
+   "ajuste": 1.2,
+   "alturaDiagrama": 0.83,
+   "menorRotuloAjustado": 12
+  }
+ },
+ {
+  "viewport": "1280x800",
+  "diagrama": "kubernetes/k8s-terminacao-do-pod",
+  "tipo": "sequencia",
+  "inline": {
+   "escala": 1.05,
+   "rola": false
+  },
+  "ampliar": {
+   "natural": [
+    1020,
+    624
+   ],
+   "area": [
+    1248,
+    629
+   ],
+   "corta": false,
+   "ajuste": 1.01,
+   "alturaDiagrama": 0.83,
+   "menorRotuloAjustado": 12
+  }
+ },
+ {
+  "viewport": "1280x800",
+  "diagrama": "ledger-e-contabilidade/lg-holds",
+  "tipo": "estados",
+  "inline": {
+   "escala": 1.02,
+   "rola": false
+  },
+  "ampliar": {
+   "natural": [
+    884,
+    256
+   ],
+   "area": [
+    1248,
+    629
+   ],
+   "corta": false,
+   "ajuste": 1.41,
+   "alturaDiagrama": 0.83,
+   "menorRotuloAjustado": 12
+  }
+ },
+ {
+  "viewport": "1280x800",
+  "diagrama": "observabilidade/obs-ciclo-do-alerta",
+  "tipo": "estados",
+  "inline": {
+   "escala": 1.03,
+   "rola": false
+  },
+  "ampliar": {
+   "natural": [
+    777,
+    256
+   ],
+   "area": [
+    1248,
+    629
+   ],
+   "corta": false,
+   "ajuste": 1.61,
+   "alturaDiagrama": 0.83,
+   "menorRotuloAjustado": 12
+  }
+ },
+ {
+  "viewport": "1280x800",
+  "diagrama": "observabilidade/obs-trace-de-um-pagamento",
+  "tipo": "sequencia",
+  "inline": {
+   "escala": 1.05,
+   "rola": false
+  },
+  "ampliar": {
+   "natural": [
+    950,
+    636
+   ],
+   "area": [
+    1248,
+    629
+   ],
+   "corta": true,
+   "ajuste": 0.99,
+   "alturaDiagrama": 0.83,
+   "menorRotuloAjustado": 11.9
+  }
+ },
+ {
+  "viewport": "1280x800",
+  "diagrama": "open-finance-brasil/of-consentimento",
+  "tipo": "estados",
+  "inline": {
+   "escala": 1.13,
+   "rola": false
+  },
+  "ampliar": {
+   "natural": [
+    617,
+    256
+   ],
+   "area": [
+    1248,
+    629
+   ],
+   "corta": false,
+   "ajuste": 2.02,
+   "alturaDiagrama": 0.83,
+   "menorRotuloAjustado": 12
+  }
+ },
+ {
+  "viewport": "1280x800",
+  "diagrama": "open-finance-brasil/of-iniciacao",
+  "tipo": "sequencia",
+  "inline": {
+   "escala": 1.08,
+   "rola": false
+  },
+  "ampliar": {
+   "natural": [
+    832,
+    654
+   ],
+   "area": [
+    1248,
+    629
+   ],
+   "corta": true,
+   "ajuste": 0.96,
+   "alturaDiagrama": 0.83,
+   "menorRotuloAjustado": 11.5
+  }
+ },
+ {
+  "viewport": "1280x800",
+  "diagrama": "pagamentos-e-liquidacao/pg-cartao",
+  "tipo": "sequencia",
+  "inline": {
+   "escala": 1.03,
+   "rola": false
+  },
+  "ampliar": {
+   "natural": [
+    680,
+    644
+   ],
+   "area": [
+    1248,
+    629
+   ],
+   "corta": true,
+   "ajuste": 0.98,
+   "alturaDiagrama": 0.83,
+   "menorRotuloAjustado": 11.7
+  }
+ },
+ {
+  "viewport": "1280x800",
+  "diagrama": "pagamentos-e-liquidacao/pg-pix",
+  "tipo": "sequencia",
+  "inline": {
+   "escala": 1.11,
+   "rola": false
+  },
+  "ampliar": {
+   "natural": [
+    720,
+    646
+   ],
+   "area": [
+    1248,
+    629
+   ],
+   "corta": true,
+   "ajuste": 0.97,
+   "alturaDiagrama": 0.83,
+   "menorRotuloAjustado": 11.7
+  }
+ },
+ {
+  "viewport": "1280x800",
+  "diagrama": "seguranca-aplicacao/sa-ciba",
+  "tipo": "sequencia",
+  "inline": {
+   "escala": 1.02,
+   "rola": false
+  },
+  "ampliar": {
+   "natural": [
+    880,
+    548
+   ],
+   "area": [
+    1248,
+    629
+   ],
+   "corta": false,
+   "ajuste": 1.15,
+   "alturaDiagrama": 0.83,
+   "menorRotuloAjustado": 12
+  }
+ },
+ {
+  "viewport": "1280x800",
+  "diagrama": "seguranca-aplicacao/sa-code-pkce-par",
+  "tipo": "sequencia",
+  "inline": {
+   "escala": 1.12,
+   "rola": false
+  },
+  "ampliar": {
+   "natural": [
+    623,
+    636
+   ],
+   "area": [
+    1248,
+    629
+   ],
+   "corta": true,
+   "ajuste": 0.99,
+   "alturaDiagrama": 0.83,
+   "menorRotuloAjustado": 11.9
+  }
+ },
+ {
+  "viewport": "1280x800",
+  "diagrama": "spring-boot/sb-circuit-breaker",
+  "tipo": "estados",
+  "inline": {
+   "escala": 1.13,
+   "rola": false
+  },
+  "ampliar": {
+   "natural": [
+    531,
+    256
+   ],
+   "area": [
+    1248,
+    629
+   ],
+   "corta": false,
+   "ajuste": 2.35,
+   "alturaDiagrama": 0.83,
+   "menorRotuloAjustado": 12
+  }
+ },
+ {
+  "viewport": "1280x800",
+  "diagrama": "spring-boot/sb-graceful-shutdown",
+  "tipo": "sequencia",
+  "inline": {
+   "escala": 1.02,
+   "rola": false
+  },
+  "ampliar": {
+   "natural": [
+    880,
+    606
+   ],
+   "area": [
+    1248,
+    629
+   ],
+   "corta": false,
+   "ajuste": 1.04,
+   "alturaDiagrama": 0.83,
+   "menorRotuloAjustado": 12
+  }
+ },
+ {
+  "viewport": "1280x800",
+  "diagrama": "spring-boot/sb-idempotency-key",
+  "tipo": "sequencia",
+  "inline": {
+   "escala": 1.03,
+   "rola": false
+  },
+  "ampliar": {
+   "natural": [
+    680,
+    608
+   ],
+   "area": [
+    1248,
+    629
+   ],
+   "corta": false,
+   "ajuste": 1.03,
+   "alturaDiagrama": 0.83,
+   "menorRotuloAjustado": 12
+  }
+ },
+ {
+  "viewport": "1280x800",
+  "diagrama": "system-design/sd-orcamento-de-latencia",
+  "tipo": "sequencia",
+  "inline": {
+   "escala": 1.06,
+   "rola": false
+  },
+  "ampliar": {
+   "natural": [
+    850,
+    574
+   ],
+   "area": [
+    1248,
+    629
+   ],
+   "corta": false,
+   "ajuste": 1.1,
+   "alturaDiagrama": 0.83,
+   "menorRotuloAjustado": 12
+  }
+ },
+ {
+  "viewport": "1280x800",
+  "diagrama": "system-design/sd-pix-estados",
+  "tipo": "estados",
+  "inline": {
+   "escala": 0.98,
+   "rola": false
+  },
+  "ampliar": {
+   "natural": [
+    1100,
+    256
+   ],
+   "area": [
+    1248,
+    629
+   ],
+   "corta": false,
+   "ajuste": 1.13,
+   "alturaDiagrama": 0.83,
+   "menorRotuloAjustado": 12
+  }
+ }
+]
