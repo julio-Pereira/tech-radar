@@ -131,3 +131,25 @@ func TestAnimacaoSequencia(t *testing.T) {
 	}
 	mustFail(t, many+"animacao: mensagens\n", "agrupe com ate", nil)
 }
+
+// Fase 1.9, §3.2: foco overrides the camera's derived focus; an unknown id
+// fails the build, in a graph and in a sequence.
+func TestAnimacaoFoco(t *testing.T) {
+	d := mustParse(t, animado(`  - legenda: "O pagamento e o evento ficam no Postgres"
+    foco: [pagamentos, outbox]
+  - legenda: "O relay publica no Kafka"
+    estados: { kafka: ativo }
+`), nil)
+	if strings.Join(d.Animacao[0].Foco, ",") != "pagamentos,outbox" || d.Animacao[1].Foco != nil {
+		t.Fatalf("foco: %+v", d.Animacao)
+	}
+	mustFail(t, animado(`  - legenda: "O pagamento e o evento ficam no Postgres"
+    foco: [postgres]
+`), `animacao[0].foco: "postgres" não existe no diagrama`, nil)
+
+	seq := sequenciaYAML(2, 2) + "animacao:\n  - legenda: \"Primeira chamada\"\n    ate: 1\n    foco: [p1]\n  - legenda: \"Segunda\"\n    ate: 2\n"
+	if got := mustParse(t, seq, nil).Animacao[0].Foco; strings.Join(got, ",") != "p1" {
+		t.Fatalf("sequence foco: %v", got)
+	}
+	mustFail(t, strings.Replace(seq, "foco: [p1]", "foco: [p9]", 1), `"p9" não existe no diagrama`, nil)
+}

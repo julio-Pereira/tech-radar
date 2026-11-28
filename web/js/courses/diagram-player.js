@@ -5,6 +5,7 @@
 // motion, steps still change but nothing moves. Packets run on the Web
 // Animations API, which sets no style attribute (CSP style-src 'self').
 import { nodesOf, setState, still, packet, pauseWhenHidden, button } from './diagram-core.js';
+import { camera } from './diagram-camera.js';
 
 const STEP_MS = 2500;
 const SPEEDS = [1, 2, 0.5];
@@ -70,6 +71,7 @@ export function attach(svg, spec, mount, twin) {
       if (fresh) moving.push(g);
     });
     moving.forEach((g) => packet(svg, g.querySelector('.diagrama-aresta'), speed));
+    cam.frame(focus(s, i), sync);
 
     pos.textContent = `passo ${i + 1} de ${steps.length}`;
     // aria-disabled, not disabled: the focused button keeps the focus.
@@ -123,11 +125,30 @@ export function attach(svg, spec, mount, twin) {
     keys[e.key]();
   });
 
+  // Fase 1.9: the camera. The step's focus, derived from the step itself.
+  function focus(s, k) {
+    const q = (sel) => [...svg.querySelectorAll(sel)];
+    if (s.foco) return s.foco.flatMap((id) => q(`[data-id="${id}"], [data-part="${id}"]`));
+    if (spec.tipo === 'sequencia') {
+      const from = k ? steps[k - 1].ate || 0 : 0;
+      const ms = msgs.slice(from, s.ate || 0);
+      const ids = new Set(ms.flatMap((g) => { const m = spec.mensagens[g.dataset.msg]; return [m.de, m.para]; }));
+      return [...ms, ...q('[data-part]').filter((g) => ids.has(g.dataset.part))];
+    }
+    const t = s.transicao;
+    const ids = s.atual ? [s.atual, t && t.de, t && t.para] : Object.keys(s.estados || {}).filter((id) => !k || (steps[k - 1].estados || {})[id] !== s.estados[id]);
+    const fl = t ? [t] : s.fluxos || [];
+    return [...q('[data-id]').filter((g) => ids.includes(g.dataset.id) || fl.some((f) => f.de === g.dataset.id || f.para === g.dataset.id)),
+      ...edges.filter((e) => fl.some((f) => `${f.de}>${f.para}` === e.g.dataset.aresta)).map((e) => e.g)];
+  }
+  const cam = camera(svg, box);
+
   // Out of sight, out of motion (WCAG 2.2.2).
   const host = mount.closest('figure, dialog');
   pauseWhenHidden(host, pause);
 
   const api = { go, pause, get step() { return i; } };
+  new ResizeObserver(() => cam.frame(focus(steps[i], i), false, true)).observe(svg.parentElement);
   // The figure's player and the Ampliar one stay on the same step.
   const mirror = twin && players.get(twin);
   if (host.tagName === 'FIGURE') players.set(host, api);
@@ -137,3 +158,4 @@ export function attach(svg, spec, mount, twin) {
   legend.setAttribute('aria-live', 'polite');
   return api;
 }
+

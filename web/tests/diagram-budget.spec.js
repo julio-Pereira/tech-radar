@@ -48,3 +48,10 @@ test('walkthrough-metricas.js (metric cards, loaded only when there are metricas
   const size = zlib.gzipSync(fs.readFileSync(path.join(__dirname, '..', 'js', 'courses', 'walkthrough-metricas.js'))).length;
   expect(size).toBeLessThanOrEqual(1_000);
 });
+
+// Fase 1.9, §7: the camera, a module of its own shared by the step players
+// (diagram-player.js stays within its 4 KB).
+test('diagram-camera.js (the camera of the step players) stays within 2 KB gzip', () => {
+  const size = zlib.gzipSync(fs.readFileSync(path.join(__dirname, '..', 'js', 'courses', 'diagram-camera.js'))).length;
+  expect(size).toBeLessThanOrEqual(2_000);
+});

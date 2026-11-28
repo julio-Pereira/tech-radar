@@ -1497,6 +1497,11 @@
 .diagrama-dialogo-area:focus-visible { outline: 2px solid var(--accent-hover); outline-offset: -2px; }
 .diagrama-dialogo .diagrama-svg { width: auto; min-width: 0; max-width: none; margin: 0 auto; }
 .diagrama-dialogo.diagrama-ajustado .diagrama-svg { width: 100%; height: 100%; }
+/* Fase 1.9: with the camera on, the drawing fills its area and the viewBox
+   frames the step; nothing scrolls. Inline, the area has a fixed height so
+   the figure does not jump from step to step. */
+.diagrama-svg.diagrama-camera { width: 100%; min-width: 0; max-width: 100%; height: 15rem; touch-action: none; cursor: grab; }
+.diagrama-dialogo .diagrama-svg.diagrama-camera { height: 100%; max-width: none; }
 /* Width classes set by diagram.js: never wider than the natural size,
    never narrower than 80% of it (then the figure scrolls). */
 .diagrama-svg { display: block; width: 100%; height: auto; margin: 0 auto; }
