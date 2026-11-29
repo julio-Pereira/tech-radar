@@ -95,7 +95,7 @@ A regra adotada é a que já vale para o leitor: **cabe quando a figura não rol
 ### O que a câmera não faz
 
 - **Pinça (*pinch-zoom*):** no celular, o gesto é o zoom da página, do navegador, e não um zoom do diagrama. O leitor tem "Ajustar à tela" e o arrasto. Um zoom próprio por pinça fica fora deste PR.
-- **Visão do walkthrough:** não tem câmera. É o item 7, opcional, com o ok do Julio.
+- **Visão do walkthrough:** não tem câmera. É o item 7, opcional, com o ok do Julio (feito no §7).
 - **Altura da figura inline:** com a câmera ligada, a figura tem altura fixa de 15rem (240 px), para não pular de altura a cada passo.
 
 ### `diagram-camera.spec.js`
@@ -317,3 +317,40 @@ O diagrama não tem `finais`, então nenhuma regra de terminal entra. Não ganho
 - `diagram-tokens.spec.js` garante o contraste das cores usadas.
 
 **Divergência encontrada na validação (Firefox, 844×390).** Com o glifo, o rótulo "janela curta normal" do `obs-ciclo-do-alerta` ficou a 1,4 unidade da borda direita do viewBox. O `fitViewBox` só abria folga quando o desenho *passava* da borda. Como o Firefox mede o texto alguns px mais largo que o Chromium, o rótulo saía 2 px da área visível. Agora a folga (`FIT_PAD`, 8) vale sempre que o desenho chega a menos de 8 da borda (`diagram.js`). Nesse diagrama o viewBox foi de 820 para 827 de largura.
+
+## 7. Item 7 — Câmera na visão do walkthrough (ok do Julio, 29/nov)
+
+**Medição antes (Chromium, escala do desenho inteiro inline = min(largura da área / largura natural, altura máxima / altura natural)):**
+
+| Viewport | Escala dos 7 walkthroughs |
+| --- | --- |
+| 360×740 | 0,28–0,37 |
+| 740×360 | 0,32–0,59 |
+| 844×390 | 0,42–0,56 |
+| 1280×800 | 0,59–0,79 |
+
+**Divergência do plano: o limiar inline é 0,5, não 0,8 (C1).** Na visão do walkthrough o desenho encolhe para caber na coluna, em vez de rolar como a figura do diagrama. Por isso o critério do player ("a figura rolaria") nunca dispara aqui. E pela régua C1 (80% do natural) a câmera ligaria em todos os casos, inclusive no desktop, onde a visão divide a largura com o cartão.
+- A câmera inline liga abaixo de **metade** do tamanho natural (`ENCOLHE` em `walkthrough-visao.js`), onde um rótulo de 13 px cai abaixo de 6,5 px e deixa de ser lido.
+- No desktop o desenho continua inteiro.
+- No celular em retrato a câmera liga em todos os walkthroughs. Deitado, depende do diagrama.
+- No **Ampliar** vale a regra do player: inteiro com ajuste de 0,8 ou mais, enquadrado abaixo disso.
+- **Aguarda confirmação do Julio.**
+
+**Foco de um evento.** A aresta do evento (na Sequência, a mensagem) e as duas pontas (`data-id` na Topologia, `data-part` na Sequência).
+- Cada camada e cada visão têm a sua câmera. Só o "Seguir o passo" da visão mostrada fica na caixa.
+- Arrastar e "Ajustar à tela" suspendem a câmera como no player, e "Seguir o passo" a retoma.
+
+**Módulo.** `walkthrough-visao.js` (1.519 B gzip, teto de 2 KB) recebe a função que acende o evento (`light`, antes no player) e o enquadramento.
+- O `walkthrough-player.js` cai de 5.995 para 5.494 B.
+- O `diagram-camera.js` ganha o modo `encolhe` e expõe o botão `seguir`: 1.728 → 1.824 B, teto de 2 KB.
+- Na visão inline, com a câmera ligada, a altura fica fixa em `min(15rem, 42vh)`, para a figura não pular de evento para evento.
+- O `fitViewBox` volta a rodar pelo `ResizeObserver` da área quando o primeiro ajuste aconteceu antes de a figura ter layout.
+
+**Testes.**
+- `diagram-walkthrough-camera.spec.js`: todo evento de todo walkthrough, nas 4 viewports, inline e no Ampliar, com a aresta e as pontas na área visível. O Firefox e o WebKit rodam só 844×390.
+- Também nele: desktop sem câmera; arrastar e "Seguir o passo"; um único "Seguir o passo" ao trocar de visão.
+- `walkthrough.spec.js` ("rótulos dentro do viewBox"): com a câmera ligada, o viewBox enquadra o evento e não o desenho. A checagem passa a valer só sem a câmera; o desktop continua cobrindo o desenho inteiro.
+
+**Observações fora do escopo:**
+- A 740×360 o cabeçalho fixo do site ocupa cerca de metade da altura e cobre os botões do cartão do walkthrough. Já era assim no `main`, e o teste navega pelo teclado.
+- Em 1:1, a marca "✕ sem resposta" de um timeout fica sobre o rótulo de resposta da aresta (por exemplo, no `sd-pix-resultado-desconhecido`, evento 8). Já existia antes, mas no desenho encolhido não se notava.

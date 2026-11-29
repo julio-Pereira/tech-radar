@@ -10,9 +10,9 @@ const CAM_MS = 280;
  * fit at the scale the figure already accepts (80% of its natural size, C1):
  * then the svg fills its area and the viewBox frames the step's focus, never
  * past 1:1 and never wider than the whole drawing. A drag or "Ajustar à tela"
- * hands it to the reader until "Seguir o passo".
+ * hands it to the reader until "Seguir o passo". encolhe: see fits below.
  */
-export function camera(svg, box) {
+export function camera(svg, box, encolhe) {
   const area = svg.parentElement;
   const dialog = area.closest('dialog');
   const seguir = button('diagrama-seguir', 'Seguir o passo', 'Seguir o passo');
@@ -41,6 +41,7 @@ export function camera(svg, box) {
   });
   addEventListener('pointerup', () => { drag = null; });
   const api = {
+    seguir,
     frame(els, move, resize) {
       alvo = els;
       if (!full) {
@@ -53,7 +54,11 @@ export function camera(svg, box) {
       // whole drawing. In Ampliar the drawing always fills the area, whole
       // when it fits at 80% or more, framed otherwise.
       svg.classList.remove('diagrama-camera');
-      const fits = dialog ? Math.min(area.clientWidth / vw, area.clientHeight / vh) >= 0.8 : area.scrollWidth <= area.clientWidth + 1;
+      // A drawing that shrinks to its column (the walkthrough, encolhe) fits
+      // while it keeps that share of its natural size.
+      const fits = dialog ? Math.min(area.clientWidth / vw, area.clientHeight / vh) >= 0.8
+        : encolhe ? Math.min(area.clientWidth / vw, parseFloat(getComputedStyle(svg).maxHeight) / vh) >= encolhe
+          : area.scrollWidth <= area.clientWidth + 1;
       svg.classList.toggle('diagrama-camera', !!dialog || !fits);
       if (fits) return now === full || set(full);
       if (livre) return;
