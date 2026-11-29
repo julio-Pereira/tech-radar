@@ -14,14 +14,19 @@ nos:
 arestas:
   - { de: svc, para: v1, rotulo: "100%" }
   - { de: svc, para: v2, rotulo: "0%" }
+indicadores:
+  - { id: prontos, rotulo: "Pods prontos" }
+  - { id: trafego, rotulo: "Tráfego no v2" }
 animacao:
   - legenda: "Só o pod v1 atende"
     fluxos: [ { de: svc, para: v1 } ]
   - legenda: "O pod v2 sobe, ainda fora do Service"
+    indicadores: { prontos: { valor: "1 de 2", natureza: neutro }, trafego: { valor: "nenhum", natureza: externo } }
     estados: { v2: novo }
     rotulos: { v2: "v2 · iniciando" }
     fluxos: [ { de: svc, para: v1 } ]
   - legenda: "Readiness ok: o Service divide o tráfego"
+    indicadores: { prontos: { valor: "2 de 2", natureza: sucesso }, trafego: { valor: "50%", natureza: sucesso } }
     estados: { v2: ativo }
     rotulos: { v2: "pod v2" }
     fluxos: [ { de: svc, para: v1, rotulo: "50%" }, { de: svc, para: v2, rotulo: "50%" } ]

@@ -38,7 +38,19 @@ export function attach(svg, spec, mount, twin) {
   pos.className = 'diagrama-player-posicao';
   const legend = document.createElement('p');
   legend.className = 'diagrama-legenda';
-  box.append(first, prev, play, next, pos, speedBtn, legend);
+  const vivo = document.createElement('p');
+  vivo.className = 'sr-only';
+  let ind = null;
+  box.append(first, prev, play, next, pos, speedBtn, legend, vivo);
+  // The indicator cards, in the module the walkthrough metrics already use.
+  if (spec.indicadores) {
+    import('./walkthrough-metricas.js').then((m) => {
+      ind = m.cartoes(spec.indicadores, 'mudou');
+      box.prepend(ind.el);
+      ind.set(steps[i].indicadores, []);
+      vivo.setAttribute('aria-live', 'polite');
+    });
+  }
   mount.after(box);
 
   let i = 0;
@@ -72,7 +84,9 @@ export function attach(svg, spec, mount, twin) {
       g.classList.toggle('diagrama-percorrida', fresh);
       if (fresh) moving.push(g);
     });
-    moving.forEach((g) => packet(svg, g.querySelector('.diagrama-aresta'), speed));
+    moving.forEach((g) => packet(svg, g.querySelector('.diagrama-aresta'), speed, spec.tipo === 'estados'));
+    // Fase 1.9: the indicators, and aria-live with only what changed.
+    if (ind) vivo.textContent = ind.set(s.indicadores, s.indicadores_mudou);
     cam.frame(focus(s, i), sync);
 
     pos.textContent = `passo ${i + 1} de ${steps.length}`;

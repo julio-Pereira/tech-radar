@@ -472,6 +472,12 @@ The glyph comes from the nature, not from the author (the build still refuses `i
 - `indeterminado` with no path to a final state;
 - a final state whose nature is neither `sucesso` nor `falha`.
 
+**What travels, and indicators per step** (Fase 1.9). In an animated diagram of `estados`, what travels along the transition is the **payment's token**: a diamond, the object that changes state. It is not a message, so it is not the round packet of a topologia, and the walkthrough rule "an absence is never a `reply`" does not apply to it. With reduced motion there is no token; the transition is highlighted.
+
+Any animated diagram can declare up to 3 `indicadores` (`id`, `rotulo` ≤ 18). A step of `animacao` sets them with `indicadores: { spi: { valor: "prazo vencido", natureza: indeterminado } }` (`valor` ≤ 24, `natureza` from the catalog above). The value is cumulative, like the states, and shows "—" until the first step that sets it.
+
+Indicators are **authored text, not telemetry**. The cards are the walkthrough metrics' cards, categorical: the nature's color plus the text mark "mudou", never color alone. `aria-live` says only what changed, and the textual description lists the values after each step. The build fails on an unknown id, a value or label too long, a nature outside the catalog, an indicator no step sets, and indicators in a diagram without `animacao`.
+
 **Accumulated metrics** (Fase 1.8). A walkthrough can declare up to 3 `metricas`. Each has:
 - `id`;
 - `rotulo`, at most 18 characters;

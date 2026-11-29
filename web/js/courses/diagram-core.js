@@ -38,7 +38,7 @@ export function still(svg) {
  * laid out yet (a figure still being mounted), and then there is no packet,
  * never a step left half drawn.
  */
-export function packet(svg, geo, speed) {
+export function packet(svg, geo, speed, ficha) {
   if (reduceMotion()) return;
   const frames = [];
   try {
@@ -50,7 +50,9 @@ export function packet(svg, geo, speed) {
   } catch {
     return;
   }
-  const dot = el('circle', { r: 5, class: 'diagrama-pacote' });
+  // Fase 1.9: in a diagram of estados what travels is the payment's token,
+  // the object that changes state, not a message: a diamond, never the dot.
+  const dot = ficha ? el('path', { d: 'M0,-7L7,0L0,7L-7,0Z', class: 'diagrama-pacote diagrama-ficha' }) : el('circle', { r: 5, class: 'diagrama-pacote' });
   svg.appendChild(dot);
   dot.animate(frames, { duration: 1400 / speed, easing: 'ease-in-out', fill: 'forwards' })
     .finished.then(() => dot.remove(), () => dot.remove());

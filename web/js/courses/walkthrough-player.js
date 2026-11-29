@@ -150,9 +150,9 @@ function attach(figure, slug, w, diagramas) {
   if (w.metricas) {
     import('./walkthrough-metricas.js').then((m) => {
       M = m;
-      main.met = m.cartoes(w);
+      main.met = m.cartoes(w.metricas);
       visao.prepend(main.met.el);
-      main.met.set(events[i]);
+      main.met.set(events[i].metricas, events[i].mudou);
     });
   }
 
@@ -278,7 +278,7 @@ function attach(figure, slug, w, diagramas) {
       for (const [b, off] of [[f.first, i === 0], [f.prev, i === 0], [f.prevE, i === 0], [f.next, i === last], [f.nextE, k === w.etapas.length - 1]]) {
         b.setAttribute('aria-disabled', String(off));
       }
-      const mt = f.met ? f.met.set(e) : '';
+      const mt = f.met ? f.met.set(e.metricas, e.mudou) : '';
       f.vivo.textContent = `${novaEtapa ? `Etapa ${k + 1} de ${w.etapas.length}: ${etapa.titulo}. ` : ''}Evento ${e.n} de ${events.length}. ${e.tipo === 'timeout' ? `Sem resposta de ${rotulo[e.para]} para ${rotulo[e.de]}` : `${rotulo[e.de]} para ${rotulo[e.para]}`}. ${e.msg}${mt}`;
     }
     if (user) link();
@@ -351,7 +351,7 @@ function attach(figure, slug, w, diagramas) {
     const bar = make('div', 'diagrama-player wt-zoom');
     bar.append(f.cartao, f.ctl, f.vivo);
     if (M) {
-      f.met = M.cartoes(w);
+      f.met = M.cartoes(w.metricas);
       bar.prepend(f.met.el);
     }
     bar.addEventListener('keydown', onKey);

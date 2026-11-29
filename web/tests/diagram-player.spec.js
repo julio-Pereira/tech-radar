@@ -155,3 +155,66 @@ test('diagram-player.js is not downloaded for a track without animation', async 
   expect(requested).toEqual([]);
   await page.close();
 });
+
+// Fase 1.9, §5.2: indicators per step on the animated fixture.
+test.describe('Indicadores por passo', () => {
+  test('start without value, follow the steps cumulatively and mark what changed', async ({ page }) => {
+    const figure = await open(page);
+    const cards = figure.locator('.diagrama-player .wt-metrica');
+    await expect(cards).toHaveCount(2);
+    const prontos = cards.filter({ hasText: 'Pods prontos' });
+    await expect(prontos.locator('.wt-metrica-valor')).toHaveText('—');
+    await figure.locator('.diagrama-player-proximo').click();
+    await expect(prontos.locator('.wt-metrica-valor')).toHaveText('1 de 2');
+    await expect(prontos).toHaveClass(/wt-metrica-mudou/);
+    await expect(prontos).toHaveClass(/diagrama-no--nat-neutro/);
+    await expect(prontos.locator('.wt-metrica-marca')).toHaveText('mudou');
+    await expect(prontos.locator('.wt-metrica-marca')).toBeVisible();
+    await expect(figure.locator('.diagrama-player .sr-only')).toHaveText('Pods prontos: 1 de 2. Tráfego no v2: nenhum.');
+    await figure.locator('.diagrama-player-proximo').click();
+    await expect(prontos.locator('.wt-metrica-valor')).toHaveText('2 de 2');
+    await expect(prontos).toHaveClass(/diagrama-no--nat-sucesso/);
+    // Step 4 sets nothing: the values stay, unmarked, and aria-live is quiet.
+    await figure.locator('.diagrama-player-proximo').click();
+    await expect(prontos.locator('.wt-metrica-valor')).toHaveText('2 de 2');
+    await expect(prontos).not.toHaveClass(/wt-metrica-mudou/);
+    await expect(figure.locator('.diagrama-player .sr-only')).toHaveText('');
+    expect(await figure.locator('.wt-metricas').evaluate((el) => el.getAnimations({ subtree: true }).length)).toBe(0);
+  });
+
+  test('Ampliar shows the indicators too', async ({ page }) => {
+    const figure = await open(page);
+    await figure.locator('.diagrama-player-proximo').click();
+    await figure.locator('.diagrama-ampliar').click();
+    const dialog = page.locator('dialog.diagrama-dialogo');
+    await expect(dialog.locator('.wt-metrica', { hasText: 'Tráfego no v2' }).locator('.wt-metrica-valor')).toHaveText('nenhum');
+  });
+});
+
+// Fase 1.9, §5.1: in estados the payment's token travels the transition, a
+// diamond, not the dot of a message; with reduced motion nothing moves.
+test.describe('Ficha do pagamento (estados)', () => {
+  const abrirPix = async (page) => {
+    await page.goto('/#/learn/system-design');
+    await page.locator('.timeline-node[data-id="caso-pix-ponta-a-ponta"] .node-toggle').click();
+    const fig = page.locator('figure[data-diagrama="system-design/sd-pix-estados"]');
+    await expect(fig.locator('.diagrama-player')).toBeVisible();
+    return fig;
+  };
+
+  test('a diamond runs along the transition, never the message dot', async ({ page }) => {
+    const fig = await abrirPix(page);
+    await fig.locator('.diagrama-player-proximo').click();
+    await expect(fig.locator('svg path.diagrama-ficha')).toHaveCount(1);
+    await expect(fig.locator('svg circle.diagrama-pacote')).toHaveCount(0);
+  });
+
+  test('with reduced motion there is no token and nothing animates', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    const fig = await abrirPix(page);
+    await fig.locator('.diagrama-player-proximo').click();
+    await expect(fig.locator('.diagrama-player-posicao')).toHaveText('passo 2 de 6');
+    await expect(fig.locator('svg .diagrama-ficha')).toHaveCount(0);
+    expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
+  });
+});
