@@ -155,3 +155,57 @@ O relatório propõe `#3A4454`, `#5E5A8F`, `#C09B42`, `#367F54` e `#9E453A`. Com
 - **Grade de pontos no fundo:** fica de fora (era opcional). O fundo continua liso; a decisão e o motivo ficam registrados aqui.
 - **Conteúdo:** nenhum diagrama real usa `natureza` ainda; os pilotos são o item 6.
 - **O fixture de `estados`:** ganhou `neutro` em `inactive`, `externo` em `firing` e `sucesso` em `resolved`. `pending` ficou sem natureza, para cobrir o caso opcional.
+
+## 4. PR 4 — Ficha do pagamento e indicadores (§5)
+
+### Ficha (§5.1)
+
+- `packet()` (`diagram-core.js`) ganhou o modo **ficha**: um losango (`path.diagrama-pacote.diagrama-ficha`, na cor `--sem-externo`) em vez do círculo.
+- O player usa a ficha em todo diagrama `estados`. A ficha percorre a aresta da `transicao` com o mesmo núcleo dos pacotes (WAAPI + `getPointAtLength`), então respeita play/pause, velocidade e `prefers-reduced-motion`; com movimento reduzido não há ficha, e a aresta fica destacada como antes.
+- A ficha é uma só por passo, porque uma transição é uma aresta.
+- A convenção está no README: o que viaja é o objeto que muda de estado, não uma mensagem. Por isso a regra do walkthrough "não-resposta nunca é `reply`" não se aplica.
+- Teste no caso Pix real: o losango aparece e nenhum círculo; com movimento reduzido, nada aparece e `document.getAnimations()` fica vazio.
+
+### Indicadores (§5.2)
+
+- **Compilador** (`diagrams_indicadores.go`):
+  - `indicadores` no diagrama (até 3, `rotulo` ≤ 18) e, em cada passo de `animacao`, `indicadores: { id: { valor, natureza } }` (`valor` ≤ 24, natureza do catálogo da §4.1).
+  - A semântica é cumulativa: o passo compilado leva os valores vigentes e `indicadores_mudou`.
+  - A descrição textual acrescenta os valores depois de cada passo que os muda.
+- **Erros de build** (`diagrams_indicadores_test.go`):
+  - limite estourado;
+  - rótulo ou valor longos;
+  - id desconhecido;
+  - natureza fora do catálogo;
+  - indicador que nenhum passo define;
+  - indicadores sem `animacao`.
+- **Cartões:** o módulo lazy das métricas da 1.8 (`walkthrough-metricas.js`) virou genérico, com `cartoes(defs, marca)` e `set(valores, mudou)`.
+  - O walkthrough continua com a marca ▲; os indicadores usam "mudou", como pede o plano.
+  - O cartão leva a classe da natureza, com borda e valor na cor do token.
+  - O módulo ficou em 990 B gzip, dentro do teto de 1 KB.
+  - O player de diagramas só o baixa para um diagrama com `indicadores`.
+- **No player:** os cartões ficam no topo da barra do player (na figura e no "Ampliar"), e uma região `aria-live` própria diz só o que mudou ("Pods prontos: 1 de 2."). Nada anima.
+- **Fixture:** `exemplo-animado` ganhou 2 indicadores, e o golden foi regenerado. `diagram-player.spec.js` cobre:
+  - o "—" inicial;
+  - a acumulação;
+  - a marca;
+  - a natureza;
+  - o `aria-live`, inclusive quieto num passo sem mudança;
+  - nenhuma animação;
+  - o "Ampliar".
+
+### Orçamentos
+
+| Arquivo | Antes | Depois | Teto |
+| --- | ---: | ---: | ---: |
+| `diagram-player.js` | 2.867 | 3.067 | 4.000 |
+| `diagram-core.js` | 1.591 | 1.717 | — |
+| `walkthrough-metricas.js` | 838 | 990 | 1.000 |
+| `walkthrough-player.js` | 5.916 | 5.933 | 6.000 |
+
+O módulo de cartões está a 10 B do teto. Uma próxima mudança nele precisa ou de cortar código ou de rever o teto, com data e motivo.
+
+### Fora deste PR
+
+- **Posição dos indicadores:** no cabeçalho do "Ampliar", à direita (§6.2), é o item 5. Aqui eles ficam na barra do player.
+- **Conteúdo do caso Pix:** a natureza e os indicadores reais são o item 6, com a nota "aguarda revisão do Julio".

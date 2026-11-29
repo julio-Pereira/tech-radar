@@ -1,8 +1,9 @@
-// Accumulated metrics of a walkthrough (Fase 1.8, plan §4.3), downloaded
-// only for a walkthrough with metricas. The compiler already computed every
-// value after every event, as text: here there is no arithmetic, and no
-// animation (a count-up would move for nothing). The card an event changed
-// gets a class and a text mark, never color alone.
+// Cards of accumulated values, downloaded only when a figure has them: the
+// metrics of a walkthrough (Fase 1.8, §4.3) and the indicators of an
+// animated diagram (Fase 1.9, §5.2). The compiler already computed every
+// value, as text: here there is no arithmetic and no animation. A card the
+// step changed gets a class and a text mark, never color alone; an
+// indicator also carries its nature's color.
 import { el, icon } from './diagram-svg.js';
 
 const span = (cls, text) => {
@@ -12,11 +13,16 @@ const span = (cls, text) => {
   return s;
 };
 
-/** Builds the cards; set(e) shows event e and returns what changed, for aria-live. */
-export function cartoes(w) {
+/**
+ * Builds the cards for defs ({id, rotulo, icone?}); set(vals, mudou) shows
+ * the values (text, or {valor, natureza}) and returns what changed, for
+ * aria-live. marca is the change mark: "▲" for metrics, "mudou" for
+ * indicators.
+ */
+export function cartoes(defs, marca = '▲') {
   const box = document.createElement('div');
   box.className = 'wt-metricas';
-  const cards = w.metricas.map((m) => {
+  const cards = defs.map((m) => {
     const c = document.createElement('div');
     c.className = 'wt-metrica';
     if (m.icone) {
@@ -25,22 +31,23 @@ export function cartoes(w) {
       c.append(s);
     }
     const v = span('wt-metrica-valor', '—');
-    const marca = span('wt-metrica-marca', '▲');
-    marca.setAttribute('aria-hidden', 'true');
-    c.append(span('wt-metrica-rotulo', m.rotulo), v, marca);
+    const k = span('wt-metrica-marca', marca);
+    k.setAttribute('aria-hidden', 'true');
+    c.append(span('wt-metrica-rotulo', m.rotulo), v, k);
     box.append(c);
     return { m, c, v };
   });
   return {
     el: box,
-    set(e) {
+    set(vals = {}, mudou = []) {
       let fala = '';
       for (const { m, c, v } of cards) {
-        const val = (e.metricas || {})[m.id];
-        const mudou = (e.mudou || []).includes(m.id);
+        const x = vals[m.id];
+        const val = x && (x.valor || x);
+        const mud = mudou.includes(m.id);
         v.textContent = val || '—';
-        c.classList.toggle('wt-metrica-mudou', mudou);
-        if (mudou) fala += ` ${m.rotulo}: ${val}.`;
+        c.className = `wt-metrica${mud ? ' wt-metrica-mudou' : ''}${x && x.natureza ? ` diagrama-no--nat-${x.natureza}` : ''}`;
+        if (mud) fala += ` ${m.rotulo}: ${val}.`;
       }
       return fala;
     },

@@ -42,6 +42,8 @@ type animacaoPassoSpec struct {
 	Transicao *animacaoFluxoSpec  `yaml:"transicao"`
 	Ate       int                 `yaml:"ate"`
 	Foco      []string            `yaml:"foco"` // Fase 1.9: overrides the camera's derived focus
+	// Fase 1.9: indicator values set in this step (diagrams_indicadores.go).
+	Indicadores map[string]indicadorValorSpec `yaml:"indicadores"`
 }
 
 // DiagramaFluxo is an edge (or transition) traversed during one step.
@@ -63,6 +65,9 @@ type DiagramaPasso struct {
 	Transicao *DiagramaFluxo    `json:"transicao,omitempty"`
 	Ate       int               `json:"ate,omitempty"`
 	Foco      []string          `json:"foco,omitempty"`
+	// Indicadores are cumulative; IndicadoresMudou lists the ones this step set.
+	Indicadores      map[string]DiagramaIndicadorValor `json:"indicadores,omitempty"`
+	IndicadoresMudou []string                          `json:"indicadores_mudou,omitempty"`
 }
 
 // animacao validates the steps of a spec against the compiled diagram d
@@ -118,6 +123,7 @@ func (v *diagramaValidator) animacao(node *yaml.Node, d Diagrama) []DiagramaPass
 	}
 	estados := map[string]string{}
 	rotulos := map[string]string{}
+	indicadores := map[string]DiagramaIndicadorValor{}
 	prevAte := 0
 	var out []DiagramaPasso
 	for i, s := range specs {
@@ -203,6 +209,7 @@ func (v *diagramaValidator) animacao(node *yaml.Node, d Diagrama) []DiagramaPass
 			prevAte = s.Ate
 			p.Ate = s.Ate
 		}
+		p.Indicadores, p.IndicadoresMudou = v.indicadoresPasso(where, s.Indicadores, d.Indicadores, indicadores)
 		out = append(out, p)
 	}
 	return out
@@ -232,6 +239,9 @@ func animacaoHTML(d Diagrama) string {
 		b.WriteString(`<li>` + html.EscapeString(p.Legenda))
 		if p.Anotacao != "" {
 			b.WriteString(` (` + html.EscapeString(p.Anotacao) + `)`)
+		}
+		if t := indicadoresTexto(d.Indicadores, p); t != "" {
+			b.WriteString(` — ` + t)
 		}
 		b.WriteString(`</li>`)
 	}

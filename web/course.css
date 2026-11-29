@@ -1663,6 +1663,8 @@ a.diagrama-conceito.conceito-retorno .diagrama-no-caixa { stroke: var(--accent-h
 .diagrama-percorrida .diagrama-aresta { stroke: var(--accent-hover); stroke-width: 2.6; }
 .diagrama-oculto { visibility: hidden; }
 .diagrama-pacote { fill: var(--accent-hover); stroke: var(--surface); stroke-width: 1.5; }
+/* Fase 1.9: in estados the payment's token travels, a diamond (diagram-core.js). */
+.diagrama-ficha { fill: var(--sem-externo); }
 @media (prefers-reduced-motion: no-preference) {
   .diagrama-no, .diagrama-no-caixa, .diagrama-aresta, .diagrama-mensagem { transition: opacity 0.3s, stroke 0.3s, stroke-width 0.3s; }
 }
@@ -2012,6 +2014,10 @@ a.diagrama-conceito.conceito-retorno .diagrama-no-caixa { stroke: var(--accent-h
 .wt-metrica-marca { visibility: hidden; font-size: 0.7rem; color: var(--accent-hover); }
 .wt-metrica-mudou { border-color: var(--accent-hover); }
 .wt-metrica-mudou .wt-metrica-marca { visibility: visible; }
+/* Fase 1.9: an indicator card carries its nature's color (tokens --sem-*). */
+.wt-metrica[class*="diagrama-no--nat-"] { border-color: var(--sem-borda); }
+.wt-metrica[class*="diagrama-no--nat-"] .wt-metrica-valor { color: var(--sem-texto); }
+.diagrama-player .wt-metricas { flex-basis: 100%; margin: 0 0 0.4rem; }
 .wt-controles { display: flex; flex-wrap: wrap; gap: 0.3rem; }
 .wt-etapa-pos { margin: 0; font-size: 0.8rem; color: var(--text-muted); display: flex; gap: 0.6rem; flex-wrap: wrap; }
 .wt-etapa-titulo { margin: 0.3rem 0 0; font-weight: 600; }

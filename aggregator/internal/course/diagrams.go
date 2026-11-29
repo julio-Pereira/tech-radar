@@ -151,6 +151,8 @@ type diagramaSpec struct {
 	Fonte     string                `yaml:"fonte"`
 	// animacao (Fase 1.6): a list of steps, or "mensagens" in a sequencia.
 	Animacao yaml.Node `yaml:"animacao"`
+	// indicadores (Fase 1.9): cards whose values the steps set.
+	Indicadores []indicadorSpec `yaml:"indicadores"`
 }
 
 // Compiled schema (JSON): one normalized graph shape for topologia, fluxo
@@ -229,6 +231,7 @@ type Diagrama struct {
 	Anotacoes     []GraficoAnotacao      `json:"anotacoes,omitempty"`
 	Fonte         string                 `json:"fonte,omitempty"`
 	Animacao      []DiagramaPasso        `json:"animacao,omitempty"`
+	Indicadores   []DiagramaIndicador    `json:"indicadores,omitempty"`
 }
 
 // DiagramasFile is data/diagramas/<slug>.json.
@@ -458,7 +461,22 @@ func parseDiagrama(data []byte, fileID string, conceitos *conceitoSet) (Diagrama
 	}
 
 	if len(v.problems) == 0 {
+		if len(s.Indicadores) > 0 && s.Animacao.IsZero() {
+			v.fail("indicadores só valem num diagrama com animacao")
+		}
+		d.Indicadores = v.indicadoresDef(s.Indicadores)
 		d.Animacao = v.animacao(&s.Animacao, d)
+		usados := map[string]bool{}
+		for _, p := range d.Animacao {
+			for _, id := range p.IndicadoresMudou {
+				usados[id] = true
+			}
+		}
+		for _, ind := range d.Indicadores {
+			if !usados[ind.ID] {
+				v.fail("indicador %q: nenhum passo o define", ind.ID)
+			}
+		}
 	}
 	if err := v.err(); err != nil {
 		return Diagrama{}, err
