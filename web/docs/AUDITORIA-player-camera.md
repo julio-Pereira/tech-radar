@@ -352,5 +352,8 @@ O diagrama não tem `finais`, então nenhuma regra de terminal entra. Não ganho
 - `walkthrough.spec.js` ("rótulos dentro do viewBox"): com a câmera ligada, o viewBox enquadra o evento e não o desenho. A checagem passa a valer só sem a câmera; o desktop continua cobrindo o desenho inteiro.
 
 **Observações fora do escopo:**
-- A 740×360 o cabeçalho fixo do site ocupa cerca de metade da altura e cobre os botões do cartão do walkthrough. Já era assim no `main`, e o teste navega pelo teclado.
+- A 740×360 o cabeçalho fixo do site ocupava cerca de metade da altura e cobria os botões do cartão do walkthrough. Já era assim no `main`. **Corrigido em seguida:**
+  - abaixo de 480 px de altura o cabeçalho rola com a página;
+  - numa coluna só, a visão do walkthrough, mais alta que a tela, também deixa de ser fixa;
+  - `cabecalho.spec.js` cobre o caso.
 - Em 1:1, a marca "✕ sem resposta" de um timeout fica sobre o rótulo de resposta da aresta (por exemplo, no `sd-pix-resultado-desconhecido`, evento 8). Já existia antes, mas no desenho encolhido não se notava.

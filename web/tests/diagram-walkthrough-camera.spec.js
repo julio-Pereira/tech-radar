@@ -58,8 +58,7 @@ for (const [vw, vh] of VIEWPORTS) {
       const fig = page.locator(`figure[data-walkthrough="${slug}/${w.id}"]`);
       await expect(fig.locator('.wt-area svg')).toBeVisible();
       const problems = [];
-      // Inline by keyboard: at 740x360 the site's sticky header covers the
-      // card's buttons (a layout matter outside the camera).
+      // Inline by keyboard, the walkthrough's own shortcut.
       await fig.locator('.wt-area').focus();
       for (let n = 0; n < eventos.length; n++) {
         if (n) await page.keyboard.press('ArrowRight');
