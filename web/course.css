@@ -1645,6 +1645,21 @@ a.diagrama-conceito.conceito-retorno .diagrama-no-caixa { stroke: var(--accent-h
 .diagrama-est-destaque .diagrama-no-caixa,
 .diagrama-est-atual .diagrama-no-caixa { stroke: var(--accent-hover); stroke-width: 3.5; }
 .diagrama-est-atual .diagrama-no-rotulo { font-weight: 700; }
+/* Fase 1.9: the nature of a state. Border, glyph and label in the nature's
+   color, the fill a light tint of the surface (never a saturated fill with
+   white text). The current state keeps its thicker border and gets a static
+   glow; while a step is shown, the other states recede in fill and border
+   only, never in the label. */
+.diagrama-no--nat-neutro { --sem-borda: var(--sem-neutro); --sem-texto: var(--sem-neutro); --sem-fundo: color-mix(in srgb, var(--sem-neutro) 14%, var(--surface2)); }
+.diagrama-no--nat-externo { --sem-borda: var(--sem-externo); --sem-texto: var(--sem-externo); --sem-fundo: color-mix(in srgb, var(--sem-externo) 14%, var(--surface2)); }
+.diagrama-no--nat-indeterminado { --sem-borda: var(--sem-indeterminado); --sem-texto: var(--sem-indeterminado); --sem-fundo: color-mix(in srgb, var(--sem-indeterminado) 14%, var(--surface2)); }
+.diagrama-no--nat-sucesso { --sem-borda: var(--sem-sucesso); --sem-texto: var(--sem-sucesso); --sem-fundo: color-mix(in srgb, var(--sem-sucesso) 14%, var(--surface2)); }
+.diagrama-no--nat-falha { --sem-borda: var(--sem-falha); --sem-texto: var(--sem-falha); --sem-fundo: color-mix(in srgb, var(--sem-falha) 14%, var(--surface2)); }
+[class*="diagrama-no--nat-"] .diagrama-no-caixa { stroke: var(--sem-borda); fill: var(--sem-fundo); }
+[class*="diagrama-no--nat-"] .diagrama-no-rotulo, [class*="diagrama-no--nat-"] .diagrama-no-icone { fill: var(--sem-texto); color: var(--sem-texto); }
+[class*="diagrama-no--nat-"].diagrama-est-atual .diagrama-no-caixa { filter: drop-shadow(0 0 5px var(--sem-borda)); }
+[class*="diagrama-no--nat-"] .diagrama-no-final { stroke: var(--sem-borda); }
+.diagrama-com-atual [class*="diagrama-no--nat-"]:not(.diagrama-est-atual) .diagrama-no-caixa { stroke-opacity: 0.55; fill-opacity: 0.55; }
 .diagrama-percorrida .diagrama-aresta { stroke: var(--accent-hover); stroke-width: 2.6; }
 .diagrama-oculto { visibility: hidden; }
 .diagrama-pacote { fill: var(--accent-hover); stroke: var(--surface); stroke-width: 1.5; }

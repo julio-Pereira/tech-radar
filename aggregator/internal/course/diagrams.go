@@ -83,7 +83,8 @@ type diagramaNo struct {
 	Row      int    `yaml:"row"`
 	Papel    string `yaml:"papel"`
 	Conceito string `yaml:"conceito"`
-	Icone    string `yaml:"icone"` // Fase 1.8: topologia only
+	Icone    string `yaml:"icone"`    // Fase 1.8: topologia only
+	Natureza string `yaml:"natureza"` // Fase 1.9: estados only
 }
 
 type diagramaAresta struct {
@@ -176,6 +177,8 @@ type DiagramaNo struct {
 	// Icone and the shape the catalog gives it (diagrams_icones.go).
 	Icone string `json:"icone,omitempty"`
 	Forma string `json:"forma,omitempty"`
+	// Natureza of a state (Fase 1.9, diagrams_natureza.go); its glyph is Icone.
+	Natureza string `json:"natureza,omitempty"`
 }
 
 type DiagramaAresta struct {
@@ -374,6 +377,7 @@ func parseDiagrama(data []byte, fileID string, conceitos *conceitoSet) (Diagrama
 				v.via(fmt.Sprintf("transicoes[%d]", i), t.Via, d.Nos)
 				d.Arestas = append(d.Arestas, DiagramaAresta{De: t.De, Para: t.Para, Rotulo: rotulo, Via: t.Via})
 			}
+			v.naturezasDoCiclo(d)
 		} else {
 			estilos := diagramaEstilos[s.Tipo]
 			for i, a := range s.Arestas {
@@ -611,12 +615,19 @@ func (v *diagramaValidator) grid(grupos []diagramaGrupo, nos []diagramaNo, field
 		// Icons only where a node is a component (plan §2): the nodes of a
 		// fluxo are activities, the ones of estados are states.
 		var forma string
+		icone := n.Icone
 		if field == "nos" {
 			forma = v.icone(fmt.Sprintf("%q", n.ID), n.Icone)
 		} else if n.Icone != "" {
 			v.fail("%q: icone só vale em topologia e sequencia (em %s, os nós não são componentes)", n.ID, field)
 		}
-		out = append(out, DiagramaNo{ID: n.ID, Rotulo: n.Rotulo, Col: n.Col, Row: n.Row, Papel: n.Papel, Conceito: n.Conceito, Href: href, Icone: n.Icone, Forma: forma})
+		// Fase 1.9: a state's nature, and the glyph that comes with it.
+		if field == "estados" && n.Natureza != "" {
+			icone = v.natureza(fmt.Sprintf("%q", n.ID), n.Natureza)
+		} else if n.Natureza != "" {
+			v.fail("%q: natureza só vale em estados", n.ID)
+		}
+		out = append(out, DiagramaNo{ID: n.ID, Rotulo: n.Rotulo, Col: n.Col, Row: n.Row, Papel: n.Papel, Conceito: n.Conceito, Href: href, Icone: icone, Forma: forma, Natureza: n.Natureza})
 	}
 	for id := range ids {
 		if groupIDs[id] {

@@ -8,10 +8,10 @@ descricao: >
   inativo sem notificar ninguém. Disparado, ele é resolvido quando a expressão
   deixa de ser verdadeira, e a regra volta a ficar inativa.
 estados:
-  - { id: inactive, rotulo: "inactive", col: 0, row: 0 }
+  - { id: inactive, rotulo: "inactive", col: 0, row: 0, natureza: neutro }
   - { id: pending, rotulo: "pending", col: 1, row: 0 }
-  - { id: firing, rotulo: "firing", col: 2, row: 0, papel: destaque }
-  - { id: resolved, rotulo: "resolved", col: 2, row: 1 }
+  - { id: firing, rotulo: "firing", col: 2, row: 0, papel: destaque, natureza: externo }
+  - { id: resolved, rotulo: "resolved", col: 2, row: 1, natureza: sucesso }
 inicial: inactive
 finais: [resolved]
 transicoes:

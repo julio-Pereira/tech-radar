@@ -17,6 +17,16 @@
   --java: #f89820;
   --arch: #4fc3f7;
   --eng: #a5d6a7;
+  /* Fase 1.9: the nature of a state (diagrams of type estados). One color
+     per nature, for border, glyph and label; the node's fill is a tint of
+     --surface2 (course.css). Contrast is tested in diagram-tokens.spec.js:
+     label >= 4.5:1 on the tinted fill, border >= 3:1 on the figure, also
+     receded. */
+  --sem-neutro: #a9b1c2;
+  --sem-externo: #a8a6ff;
+  --sem-indeterminado: #f2c063;
+  --sem-sucesso: #5fd49b;
+  --sem-falha: #ff8f80;
   --radius: 10px;
   --sidebar-width: 240px;
 }

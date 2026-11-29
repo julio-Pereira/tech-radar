@@ -282,7 +282,7 @@ function edgeText(a) {
 
 function drawNode(no, p, tipo, final, links) {
   const radius = tipo === 'estados' ? 22 : tipo === 'fluxo' ? 14 : 6;
-  const cls = `diagrama-no${no.papel ? ` diagrama-no--${no.papel}` : ''}`;
+  const cls = `diagrama-no${no.papel ? ` diagrama-no--${no.papel}` : ''}${no.natureza ? ` diagrama-no--nat-${no.natureza}` : ''}`;
   const g = el('g', { class: cls, 'data-id': no.id });
   g.appendChild(hidden(shape(p, no.forma, radius)));
   if (final) g.appendChild(hidden(rect({ x: p.x + 4, y: p.y + 4, w: p.w - 8, h: p.h - 8 }, 'diagrama-no-final', radius - 4)));

@@ -117,7 +117,8 @@
             "id": "inactive",
             "rotulo": "inactive",
             "col": 0,
-            "row": 0
+            "row": 0,
+            "natureza": "neutro"
           },
           {
             "id": "pending",
@@ -130,13 +131,17 @@
             "rotulo": "firing",
             "col": 2,
             "row": 0,
-            "papel": "destaque"
+            "papel": "destaque",
+            "icone": "est-enviar",
+            "natureza": "externo"
           },
           {
             "id": "resolved",
             "rotulo": "resolved",
             "col": 2,
-            "row": 1
+            "row": 1,
+            "icone": "est-confirmado",
+            "natureza": "sucesso"
           }
         ],
         "arestas": [
