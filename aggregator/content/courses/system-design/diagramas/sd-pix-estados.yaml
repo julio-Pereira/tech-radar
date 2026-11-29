@@ -43,7 +43,7 @@ animacao:
     transicao: { de: enviado, para: verificacao }
     indicadores:
       spi: { valor: "prazo vencido", natureza: indeterminado }
-      reenvio: { valor: "bloqueado", natureza: falha }
+      reenvio: { valor: "bloqueado", natureza: neutro }
   - legenda: "A consulta de status mostra que liquidou: o débito vira definitivo"
     atual: liquidado
     transicao: { de: verificacao, para: liquidado }
