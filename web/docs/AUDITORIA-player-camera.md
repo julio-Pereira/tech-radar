@@ -315,3 +315,5 @@ O diagrama não tem `finais`, então nenhuma regra de terminal entra. Não ganho
 - Os 3 diagramas passam nas regras do §4.2.
 - `diagram-camera.spec.js` percorre os 3 (o caso Pix no desktop continua sem mover a câmera).
 - `diagram-tokens.spec.js` garante o contraste das cores usadas.
+
+**Divergência encontrada na validação (Firefox, 844×390).** Com o glifo, o rótulo "janela curta normal" do `obs-ciclo-do-alerta` ficou a 1,4 unidade da borda direita do viewBox. O `fitViewBox` só abria folga quando o desenho *passava* da borda. Como o Firefox mede o texto alguns px mais largo que o Chromium, o rótulo saía 2 px da área visível. Agora a folga (`FIT_PAD`, 8) vale sempre que o desenho chega a menos de 8 da borda (`diagram.js`). Nesse diagrama o viewBox foi de 820 para 827 de largura.
