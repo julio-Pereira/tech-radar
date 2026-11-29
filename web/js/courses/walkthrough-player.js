@@ -6,8 +6,8 @@
 // reduced motion nothing moves, not even the change of layer. CSS classes
 // only, and the Web Animations API, which sets no style attribute.
 import { draw, fitViewBox, openZoom } from './diagram.js';
-import { nodesOf, setState, still, packet, pauseWhenHidden, button, reduceMotion } from './diagram-core.js';
-import { label } from './diagram-svg.js';
+import { pauseWhenHidden, button, reduceMotion } from './diagram-core.js';
+import { light } from './walkthrough-visao.js';
 import { setBuildHTML } from '../trusted-html.js';
 
 const EVENT_MS = 2500;
@@ -166,7 +166,7 @@ function attach(figure, slug, w, diagramas) {
   let k = -1;
   let showSeq = false;
   let timer = 0;
-  let zoomed = null; // { svg, spec } while Ampliar is open
+  let zoomed = null; // { svg, spec, bar } while Ampliar is open
   let playing = false;
 
   function view(e) {
@@ -178,36 +178,6 @@ function attach(figure, slug, w, diagramas) {
       views.set(key, { svg, spec });
     }
     return views.get(key);
-  }
-
-  // Lights the event on one drawing: cumulative states, the edge (or the
-  // messages so far, in a sequence) and, when `move`, the packet. A timeout
-  // lights its request's edge dashed, never moves, and says "sem resposta".
-  function light(svg, e, move) {
-    still(svg);
-    const t = e.tipo === 'timeout';
-    svg.querySelectorAll('.wt-marca-timeout').forEach((x) => x.remove());
-    for (const node of nodesOf(svg)) setState(node, (e.estados || {})[node.g.dataset.id] || '', node.base);
-    let path = null;
-    for (const g of svg.querySelectorAll('[data-aresta]')) {
-      const on = g.dataset.aresta === `${e.de}>${e.para}`;
-      g.classList.toggle('diagrama-percorrida', on);
-      g.classList.toggle('wt-sem-resposta', on && t);
-      if (on) path = g;
-    }
-    if (t && path && !svg.querySelector('[data-msg]')) {
-      // Near the end that never answered: a text mark, not only a dash.
-      const geo = path.querySelector('.diagrama-aresta');
-      const p = geo.getPointAtLength(geo.getTotalLength() * 0.75);
-      path.appendChild(label(p.x, p.y - 10, '✕ sem resposta', 'wt-marca-timeout'));
-    }
-    for (const g of svg.querySelectorAll('[data-msg]')) {
-      const m = Number(g.dataset.msg);
-      g.classList.toggle('diagrama-oculto', m > e.j);
-      g.classList.toggle('diagrama-percorrida', m === e.j);
-      if (m === e.j) path = g;
-    }
-    if (move && path && !t) packet(svg, path.querySelector('.diagrama-aresta'), speed);
   }
 
   function go(to, user = true) {
@@ -227,7 +197,7 @@ function attach(figure, slug, w, diagramas) {
         area.classList.add('wt-entra');
       }
     }
-    light(v.svg, e, user);
+    light(v.svg, e, user, speed, visao);
     // Ampliar follows the walkthrough, layer and view included.
     if (zoomed) {
       if (zoomed.spec !== v.spec) {
@@ -236,9 +206,9 @@ function attach(figure, slug, w, diagramas) {
         zoomed.svg.replaceWith(z);
         fitViewBox(z);
         z.closest('dialog').querySelector('h2').textContent = v.spec.titulo;
-        zoomed = { svg: z, spec: v.spec };
+        zoomed = { ...zoomed, svg: z, spec: v.spec };
       }
-      light(zoomed.svg, e, user);
+      light(zoomed.svg, e, user, speed, zoomed.bar);
     }
 
     const c = camadas[etapa.camada];
@@ -362,7 +332,7 @@ function attach(figure, slug, w, diagramas) {
     }
     bar.addEventListener('keydown', onKey);
     dlg.append(bar);
-    zoomed = { svg, spec: v.spec };
+    zoomed = { svg, spec: v.spec, bar };
     dlg.addEventListener('close', () => {
       pause();
       faces.splice(faces.indexOf(f), 1);

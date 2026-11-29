@@ -55,3 +55,10 @@ test('diagram-camera.js (the camera of the step players) stays within 2 KB gzip'
   const size = zlib.gzipSync(fs.readFileSync(path.join(__dirname, '..', 'js', 'courses', 'diagram-camera.js'))).length;
   expect(size).toBeLessThanOrEqual(2_000);
 });
+
+// Fase 1.9, item 7: the walkthrough's drawing (light + camera), out of
+// walkthrough-player.js, which had 5 B left.
+test('walkthrough-visao.js (the walkthrough lit and framed) stays within 2 KB gzip', () => {
+  const size = zlib.gzipSync(fs.readFileSync(path.join(__dirname, '..', 'js', 'courses', 'walkthrough-visao.js'))).length;
+  expect(size).toBeLessThanOrEqual(2_000);
+});

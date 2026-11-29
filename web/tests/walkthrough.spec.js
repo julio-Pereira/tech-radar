@@ -316,7 +316,10 @@ for (const { slug, w, marco } of all) {
             const out = [];
             const svg = /** @type {SVGSVGElement} */ (fig.querySelector('.wt-area svg'));
             const box = svg.getBoundingClientRect();
-            for (const t of svg.querySelectorAll('text')) {
+            // With the camera on (Fase 1.9, item 7) the viewBox frames the
+            // event, not the drawing: diagram-walkthrough-camera.spec.js
+            // checks what must be in sight then.
+            for (const t of svg.classList.contains('diagrama-camera') ? [] : svg.querySelectorAll('text')) {
               if (t.closest('.diagrama-oculto')) continue;
               const r = t.getBoundingClientRect();
               if (r.left < box.left - 1 || r.right > box.right + 1 || r.top < box.top - 1 || r.bottom > box.bottom + 1) {
