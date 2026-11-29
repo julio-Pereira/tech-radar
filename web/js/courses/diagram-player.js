@@ -41,12 +41,31 @@ export function attach(svg, spec, mount, twin) {
   const vivo = document.createElement('p');
   vivo.className = 'sr-only';
   let ind = null;
-  box.append(first, prev, play, next, pos, speedBtn, legend, vivo);
+  // Fase 1.9, §6.1: the stepper, one real button per step.
+  const stepper = document.createElement('ol');
+  stepper.className = `diagrama-stepper${steps.length > 8 ? ' diagrama-stepper-longo' : ''}`;
+  stepper.setAttribute('aria-label', 'Passos');
+  const dots = steps.map((st, k) => {
+    const li = document.createElement('li');
+    const b = button('diagrama-passo', String(k + 1), `Ir ao passo ${k + 1}: ${st.legenda}`);
+    b.addEventListener('click', () => stepTo(k));
+    li.append(b);
+    stepper.append(li);
+    return b;
+  });
+  // The legend shows two lines at most when space is short; a touch opens it.
+  legend.addEventListener('click', () => legend.classList.toggle('diagrama-legenda-aberta'));
+  box.append(first, prev, play, next, pos, stepper, speedBtn, legend, vivo);
   // The indicator cards, in the module the walkthrough metrics already use.
   if (spec.indicadores) {
     import('./walkthrough-metricas.js').then((m) => {
       ind = m.cartoes(spec.indicadores, 'mudou');
-      box.prepend(ind.el);
+      // In Ampliar the indicators sit in the header, before its buttons.
+      const topo = host.tagName === 'DIALOG' && host.querySelector('.diagrama-dialogo-topo');
+      if (topo) {
+        topo.insertBefore(ind.el, topo.querySelector('.diagrama-ajustar'));
+        host.addEventListener('close', () => ind.el.remove(), { once: true });
+      } else box.prepend(ind.el);
       ind.set(steps[i].indicadores, []);
       vivo.setAttribute('aria-live', 'polite');
     });
@@ -90,6 +109,14 @@ export function attach(svg, spec, mount, twin) {
     cam.frame(focus(s, i), sync);
 
     pos.textContent = `passo ${i + 1} de ${steps.length}`;
+    // The current dot: aria-current, the bold number, and the nature of the
+    // current state when there is one (never color alone).
+    const nat = s.atual && ((spec.nos || []).find((n) => n.id === s.atual) || {}).natureza;
+    dots.forEach((b, k) => {
+      b.className = `diagrama-passo${k === i && nat ? ` diagrama-no--nat-${nat}` : ''}`;
+      if (k === i) b.setAttribute('aria-current', 'step');
+      else b.removeAttribute('aria-current');
+    });
     // aria-disabled, not disabled: the focused button keeps the focus.
     for (const [b, off] of [[first, i === 0], [prev, i === 0], [next, i === last]]) b.setAttribute('aria-disabled', String(off));
     // aria-live announces each change (the figure behind an open Ampliar

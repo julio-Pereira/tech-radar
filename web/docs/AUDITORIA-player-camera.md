@@ -209,3 +209,46 @@ O módulo de cartões está a 10 B do teto. Uma próxima mudança nele precisa o
 
 - **Posição dos indicadores:** no cabeçalho do "Ampliar", à direita (§6.2), é o item 5. Aqui eles ficam na barra do player.
 - **Conteúdo do caso Pix:** a natureza e os indicadores reais são o item 6, com a nota "aguarda revisão do Julio".
+
+## 5. PR 5 — Stepper e layout com altura < 480 px (§6)
+
+### Stepper (§6.1)
+
+- O player de diagramas ganha `ol.diagrama-stepper`, com um `<button>` real por passo:
+  - `aria-label="Ir ao passo N: {legenda}"` e `aria-current="step"` no atual;
+  - no atual, o número em negrito e, quando o passo tem `atual` com natureza, a cor da natureza (nunca só a cor).
+- Clicar pausa e posiciona, pelo mesmo `stepTo` das setas; o teclado (Tab e Enter) também funciona.
+- Os alvos têm no mínimo 24 × 24 px (WCAG 2.5.8). Com mais de 8 passos em telas de até 420 px, o número some e o alvo fica, porque o nome está no `aria-label`. O diagrama com mais passos tem 10 (`entrega-continua-e-devops/ec-canary-vs-ab`), e o teste mede os 10 alvos a 360 px, sem rolagem lateral.
+- No walkthrough, os pontos de progresso das etapas viraram botões (`Ir à etapa N: {título}`, `aria-current`) que levam ao início da etapa.
+
+### Layout com altura < 480 px (§6.2)
+
+Só no "Ampliar":
+- **Cabeçalho em uma linha:** o título é truncado com reticências, e o completo continua sendo o nome acessível do diálogo, porque o `aria-labelledby` aponta para o `h2`.
+- **Indicadores à direita:** com `indicadores`, o player do "Ampliar" coloca os cartões no cabeçalho, antes de "Ajustar à tela", e os remove ao fechar.
+- **Faixa única embaixo:** controles, stepper, velocidade e legenda. A legenda tem 2 linhas no máximo (`line-clamp`), e um toque a abre.
+
+| Viewport | Altura do diagrama antes (§1.4) | Depois |
+| --- | ---: | ---: |
+| 844 × 390 | 59% | **78%** |
+| 740 × 360 | 56% | **76%** |
+| 360 × 740 (não muda: altura ≥ 480) | 71% | 66% |
+
+Em retrato o número caiu de 71% para 66% porque o stepper ganhou uma linha. Continua acima de 65%, mas a meta do plano é para os celulares deitados.
+
+### Orçamento
+
+| Arquivo | Antes | Depois | Teto |
+| --- | ---: | ---: | ---: |
+| `diagram-player.js` | 3.067 | 3.562 | 4.000 |
+| `walkthrough-player.js` | 5.933 | **5.995** | 6.000 |
+
+Os botões das etapas levaram o walkthrough a 6.018 B, e cortar comentários (servidos sem minificação) o trouxe de volta a 5.995. Sobram 5 B: a câmera na visão do walkthrough (item 7) não cabe neste arquivo e terá de vir num módulo próprio ou num teto revisto com data e motivo.
+
+### Testes (`diagram-stepper.spec.js`)
+
+- O stepper do caso Pix: 6 botões, nomes, `aria-current`; o clique pausa; o teclado funciona.
+- Os alvos de 24 px com 10 passos a 360 px.
+- O diagrama com ≥ 65% da altura e o título em uma linha a 844 × 390 e a 740 × 360, com o nome acessível completo.
+- Os indicadores no cabeçalho, que saem ao fechar.
+- Os pontos do walkthrough como botões.

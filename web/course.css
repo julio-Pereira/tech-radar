@@ -1635,6 +1635,42 @@ a.diagrama-conceito.conceito-retorno .diagrama-no-caixa { stroke: var(--accent-h
 .diagrama-player button[aria-disabled="true"] { opacity: 0.45; cursor: default; }
 .diagrama-player-posicao { font-size: 0.8rem; color: var(--text-muted); font-variant-numeric: tabular-nums; margin: 0 0.3rem; }
 .diagrama-legenda { flex-basis: 100%; margin: 0.2rem 0 0; font-size: 0.9rem; min-height: 1.5em; }
+/* Fase 1.9, §6.1: the stepper. Real buttons, targets of at least 24x24 px
+   (WCAG 2.5.8); the current dot is bold, with aria-current, and takes the
+   nature of the current state when there is one. With many steps on a
+   narrow screen the numbers go and the targets stay (the name is in
+   aria-label). */
+.diagrama-stepper, .wt-pontos { display: inline-flex; flex-wrap: wrap; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.diagrama-player .diagrama-passo, .wt-pontos .wt-ponto {
+  min-width: 24px; min-height: 24px; padding: 0 4px; border-radius: 12px;
+  border: 1px solid var(--border); background: var(--surface2); color: var(--text-muted);
+  font: inherit; font-size: 0.75rem; font-weight: 400; font-variant-numeric: tabular-nums; line-height: 1; cursor: pointer;
+}
+.wt-pontos .wt-ponto:focus-visible { outline: 2px solid var(--accent-hover); outline-offset: 2px; }
+.diagrama-passo[aria-current="step"], .wt-ponto[aria-current="step"] { font-weight: 700; border-color: var(--accent-hover); color: var(--text); }
+.diagrama-passo[class*="diagrama-no--nat-"][aria-current="step"] { border-color: var(--sem-borda); color: var(--sem-texto); }
+@media (max-width: 420px) {
+  .diagrama-stepper-longo .diagrama-passo { color: transparent; padding: 0; width: 24px; }
+  .diagrama-stepper-longo .diagrama-passo[aria-current="step"] { color: var(--text); }
+}
+/* Fase 1.9, §6.2: with less than 480 px of height, Ampliar keeps the
+   drawing: the header on one line (the title truncated; the full one stays
+   the dialog's name), indicators to the right, and the controls, stepper
+   and a legend of two lines at most in one strip below. */
+@media (max-height: 479px) {
+  .diagrama-dialogo-topo { flex-wrap: nowrap; padding: 0.3rem 0.8rem; }
+  .diagrama-dialogo-topo h2 { flex: 1 1 0; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 0.9rem; flex-basis: 0; }
+  .diagrama-dialogo-topo .wt-metricas { flex: 0 1 auto; flex-wrap: nowrap; margin: 0; }
+  .diagrama-dialogo-topo .wt-metrica { padding: 0.1rem 0.4rem; }
+  .diagrama-dialogo .diagrama-player { flex-wrap: nowrap; padding: 0.3rem 0.8rem; gap: 0.3rem; }
+  .diagrama-dialogo .diagrama-player button { padding: 0.25rem 0.5rem; }
+  .diagrama-dialogo .diagrama-legenda {
+    flex: 1 1 0; min-width: 0; margin: 0; font-size: 0.8rem; line-height: 1.3;
+    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; cursor: pointer;
+  }
+  .diagrama-dialogo .diagrama-legenda.diagrama-legenda-aberta { -webkit-line-clamp: unset; line-clamp: none; }
+  .diagrama-dialogo-area { padding: 0.4rem; }
+}
 .diagrama-est-ativo .diagrama-no-caixa { stroke: var(--eng); stroke-width: 2.5; }
 .diagrama-est-novo .diagrama-no-caixa { stroke: var(--arch); stroke-width: 2; stroke-dasharray: 5 3; }
 .diagrama-est-saindo { opacity: 0.75; }

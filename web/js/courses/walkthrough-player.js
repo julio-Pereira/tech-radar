@@ -126,8 +126,14 @@ function attach(figure, slug, w, diagramas) {
   // The figure's face, then the step's prose and panel.
   const lado = make('div', 'wt-lado');
   const etapaPos = make('p', 'wt-etapa-pos');
+  // Fase 1.9: step dots are buttons.
   const pontos = make('span', 'wt-pontos');
-  pontos.setAttribute('aria-hidden', 'true');
+  const pts = w.etapas.map((e, x) => {
+    const b = button('wt-ponto', String(x + 1), `Ir à etapa ${x + 1}: ${e.titulo}`);
+    b.addEventListener('click', () => toEtapa(x));
+    pontos.append(b);
+    return b;
+  });
   const etapaTxt = make('span');
   etapaPos.append(etapaTxt, pontos);
   const titulo = make('p', 'wt-etapa-titulo');
@@ -249,7 +255,7 @@ function attach(figure, slug, w, diagramas) {
 
     if (novaEtapa) {
       etapaTxt.textContent = `Etapa ${k + 1} de ${w.etapas.length} · ${etapa.titulo}`;
-      pontos.textContent = w.etapas.map((_, x) => (x === k ? '●' : '○')).join(' ');
+      pts.forEach((b, x) => (x === k ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current')));
       titulo.textContent = etapa.titulo;
       sub.textContent = etapa.subtitulo || '';
       sub.hidden = !etapa.subtitulo;
