@@ -9,10 +9,10 @@ descricao: >
   que faz o alerta silenciar logo depois que o incidente passa, em vez de continuar
   tocando.
 estados:
-  - { id: inactive, rotulo: "inactive", col: 0, row: 0 }
-  - { id: pending, rotulo: "pending", col: 1, row: 0 }
-  - { id: firing, rotulo: "firing", col: 2, row: 0, papel: destaque }
-  - { id: resolved, rotulo: "resolved", col: 2, row: 1 }
+  - { id: inactive, rotulo: "inactive", col: 0, row: 0, natureza: neutro }
+  - { id: pending, rotulo: "pending", col: 1, row: 0, natureza: neutro }
+  - { id: firing, rotulo: "firing", col: 2, row: 0, papel: destaque, natureza: externo }
+  - { id: resolved, rotulo: "resolved", col: 2, row: 1, natureza: sucesso }
 inicial: inactive
 transicoes:
   - { de: inactive, para: pending, evento: "expr verdadeira" }

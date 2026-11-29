@@ -252,3 +252,66 @@ Os botões das etapas levaram o walkthrough a 6.018 B, e cortar comentários (se
 - O diagrama com ≥ 65% da altura e o título em uma linha a 844 × 390 e a 740 × 360, com o nome acessível completo.
 - Os indicadores no cabeçalho, que saem ao fechar.
 - Os pontos do walkthrough como botões.
+
+## 6. PR 6 — Pilotos (§8, item 6)
+
+### Caso Pix: `system-design/sd-pix-estados` (marco 09)
+
+**Natureza:**
+
+| Estado | Natureza | Por quê |
+| --- | --- | --- |
+| `VALIDADO` | neutro | etapa interna e síncrona (limite e antifraude), sem decisão pendente |
+| `EM_TRANSITO` | neutro | reserva local no ledger, ainda dentro do sistema |
+| `ENVIADO_AO_SPI` | externo | aguarda um terceiro, o SPI |
+| `EM_VERIFICACAO` | indeterminado | resultado desconhecido; sai por consulta ou pela conciliação D+1. Não é final, e as regras do §4.2 conferem que chega a `LIQUIDADO` e a `REVERTIDO` |
+| `LIQUIDADO` | sucesso | final |
+| `REVERTIDO` | falha | final |
+
+**Indicadores** (`spi` "Resposta do SPI", `reenvio` "Reenvio"), cumulativos:
+
+| Passo | Resposta do SPI | Reenvio |
+| --- | --- | --- |
+| 1 — validado | — | — |
+| 2 — em trânsito | — | — |
+| 3 — enviado ao SPI | aguardando (externo) | — |
+| 4 — timeout | prazo vencido (indeterminado) | bloqueado (falha) |
+| 5 — consulta: liquidou | liquidou (consulta) (sucesso) | bloqueado |
+| 6 — D+1: não liquidou | não liquidou (D+1) (falha) | bloqueado |
+
+> **Aguarda revisão do Julio — domínio regulado.** Os textos dos indicadores acima, e a escolha de `falha` para "Reenvio: bloqueado", são semente do plano (§5.2), não texto revisado. Pontos para a revisão:
+> - "bloqueado" é o comportamento **correto** (não se reenvia depois de um timeout), e a cor coral pode ler como erro; `neutro` seria a alternativa.
+> - "não liquidou (D+1)" descreve o resultado da conciliação, não o mecanismo de devolução do valor. "Reversão em D+1", "estorno automático" e "devolução" têm significados distintos no arranjo Pix, e nenhum deles foi usado de propósito.
+>
+> Fonte normativa: o Regulamento do Pix (Resolução BCB nº 1/2020 e alterações), em https://www.bcb.gov.br/estabilidadefinanceira/pix. As legendas dos passos não mudaram neste PR.
+
+**Layout.** O glifo põe +20 px em cada coluna, e o diagrama passaria de 1.100 para 1.180 px de largura natural, acima do aviso de 1.100 (C1). Nesse caso a figura rolaria no desktop e a câmera se moveria lá, contra o aceite do §9.
+- Os rótulos dos estados são os nomes do protocolo e não encolhem. A largura vinha do vão entre colunas, puxado pelo rótulo horizontal "D+1: não liquidou" da segunda linha.
+- `REVERTIDO` desceu para a linha 3, abaixo de `EM_VERIFICACAO` (col 3). Esse rótulo ficou vertical, e a largura natural caiu para 997 px.
+- As 7 transições e os rótulos não mudaram, e o compilador não acusa aresta atravessando caixa.
+
+### `observabilidade/obs-ciclo-do-alerta` (prova de que é genérico)
+
+| Estado | Natureza | Por quê |
+| --- | --- | --- |
+| `inactive` | neutro | regra avaliada, nada pendente |
+| `pending` | **neutro** | **não** é `indeterminado`: a saída é determinística, pelo `for` (dura → `firing`; volta a falsa → `inactive`). Não há resultado desconhecido a consultar, como o plano antecipou (§8, item 6). |
+| `firing` | externo | notificou e aguarda o plantão, um terceiro |
+| `resolved` | sucesso | desfecho positivo; não é final (esfria e volta a `inactive`), e a regra de finais não se aplica |
+
+O diagrama não tem `finais`, então nenhuma regra de terminal entra. Não ganhou indicadores: o piloto prova a natureza, não o conteúdo de indicadores.
+
+### `open-finance-brasil/of-consentimento`
+
+| Estado | Natureza | Por quê |
+| --- | --- | --- |
+| `AWAITING_AUTHORISATION` | externo | aguarda o cliente autorizar, na detentora |
+| `AUTHORISED` | sucesso | desfecho positivo; não é final (pode ser revogado ou expirar) |
+| `REJECTED` | falha | final (negado, prazo, revogado ou expirado); a regra "final é sucesso ou falha" vale |
+
+### Validação
+
+- Build sem aviso de largura.
+- Os 3 diagramas passam nas regras do §4.2.
+- `diagram-camera.spec.js` percorre os 3 (o caso Pix no desktop continua sem mover a câmera).
+- `diagram-tokens.spec.js` garante o contraste das cores usadas.
