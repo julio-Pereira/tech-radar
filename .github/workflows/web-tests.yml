@@ -9,10 +9,19 @@ on:
 permissions: {}
 
 jobs:
-  e2e:
+  # One job per engine, in parallel: Chromium runs the whole suite, Firefox
+  # and WebKit only the cross-engine files (CROSS_ENGINE in
+  # playwright.config.js). The checks that don't need a browser run once, in
+  # the Chromium job.
+  e2e-engine:
+    name: e2e (${{ matrix.engine }})
     runs-on: ubuntu-latest
     permissions:
       contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, firefox, webkit]
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -33,6 +42,7 @@ jobs:
       # copied into the reader's own fin-platform repo — verified here so a
       # broken allowlist or check runner never reaches main unnoticed.
       - name: Test fin-check CLI
+        if: matrix.engine == 'chromium'
         working-directory: tools/fin-check
         run: |
           go vet ./...
@@ -49,6 +59,7 @@ jobs:
       # Visual coverage per track (diagram plan, Fase 5): informs, never
       # gates — the compiler is what refuses an ASCII diagram.
       - name: Diagram coverage report
+        if: matrix.engine == 'chromium'
         working-directory: aggregator
         run: |
           go run ./cmd/cobertura > ../cobertura-diagramas.md
@@ -58,6 +69,7 @@ jobs:
       # interpreter (PLANO jornada de entrevistas §5.3): no dynamic code
       # evaluation anywhere in the front end, ever.
       - name: No eval / new Function in the front end
+        if: matrix.engine == 'chromium'
         run: |
           if grep -rnE '\beval[[:space:]]*\(|new[[:space:]]+Function[[:space:]]*\(|set(Timeout|Interval)[[:space:]]*\([[:space:]]*["'"'"'`]' \
                web/js web/index.html; then
@@ -66,6 +78,7 @@ jobs:
           fi
 
       - name: Upload diagram coverage report
+        if: matrix.engine == 'chromium'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: cobertura-diagramas
@@ -87,23 +100,41 @@ jobs:
       # dependency, runs in milliseconds; fails the build independently of
       # the Playwright suite below.
       - name: Run unit tests (node --test)
+        if: matrix.engine == 'chromium'
         working-directory: web
         run: npm run test:unit
 
-      # Chromium runs the whole suite; Firefox and WebKit run only the
-      # cross-engine files listed in playwright.config.js (CROSS_ENGINE).
-      - name: Install Playwright's browsers
+      - name: Install Playwright's browser
         working-directory: web
-        run: npx playwright install --with-deps chromium firefox webkit
+        run: npx playwright install --with-deps "$ENGINE"
+        env:
+          ENGINE: ${{ matrix.engine }}
 
       - name: Run Playwright + axe-core
         working-directory: web
-        run: npx playwright test
+        run: npx playwright test --project="$ENGINE"
+        env:
+          ENGINE: ${{ matrix.engine }}
 
       - name: Upload Playwright report
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: playwright-report
+          name: playwright-report-${{ matrix.engine }}
           path: web/playwright-report/
           retention-days: 14
+
+  # The single check that branch protection and Build & Deploy wait on: green
+  # only when every engine is.
+  e2e:
+    needs: e2e-engine
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - name: Every engine passed
+        env:
+          RESULT: ${{ needs.e2e-engine.result }}
+        run: |
+          echo "e2e por motor: $RESULT"
+          test "$RESULT" = success
