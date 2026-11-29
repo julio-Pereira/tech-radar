@@ -9,12 +9,12 @@ descricao: >
   com consulta ativa de status e, no pior caso, a conciliação D+1 contra o arquivo do SPI
   decide. Nunca os dois destinos, e nunca nenhum para sempre.
 estados:
-  - { id: validado, rotulo: "VALIDADO", col: 0, row: 0 }
-  - { id: transito, rotulo: "EM_TRANSITO", col: 1, row: 0 }
-  - { id: enviado, rotulo: "ENVIADO_AO_SPI", col: 2, row: 0, papel: destaque }
-  - { id: liquidado, rotulo: "LIQUIDADO", col: 3, row: 0 }
-  - { id: verificacao, rotulo: "EM_VERIFICACAO", col: 3, row: 1 }
-  - { id: revertido, rotulo: "REVERTIDO", col: 2, row: 1 }
+  - { id: validado, rotulo: "VALIDADO", col: 0, row: 0, natureza: neutro }
+  - { id: transito, rotulo: "EM_TRANSITO", col: 1, row: 0, natureza: neutro }
+  - { id: enviado, rotulo: "ENVIADO_AO_SPI", col: 2, row: 0, papel: destaque, natureza: externo }
+  - { id: liquidado, rotulo: "LIQUIDADO", col: 3, row: 0, natureza: sucesso }
+  - { id: verificacao, rotulo: "EM_VERIFICACAO", col: 3, row: 1, natureza: indeterminado }
+  - { id: revertido, rotulo: "REVERTIDO", col: 3, row: 2, natureza: falha }
 inicial: validado
 finais: [liquidado, revertido]
 transicoes:
@@ -25,6 +25,9 @@ transicoes:
   - { de: enviado, para: verificacao, evento: "timeout" }
   - { de: verificacao, para: liquidado, evento: "consulta: liquidou" }
   - { de: verificacao, para: revertido, evento: "D+1: não liquidou" }
+indicadores:
+  - { id: spi, rotulo: "Resposta do SPI" }
+  - { id: reenvio, rotulo: "Reenvio" }
 animacao:
   - legenda: "Validado: limite e antifraude passaram, de forma síncrona"
     atual: validado
@@ -34,12 +37,18 @@ animacao:
   - legenda: "O envio ao SPI sai do controle do sistema"
     atual: enviado
     transicao: { de: transito, para: enviado }
+    indicadores: { spi: { valor: "aguardando", natureza: externo } }
   - legenda: "O SPI não responde no prazo: o resultado é desconhecido, e não se reenvia"
     atual: verificacao
     transicao: { de: enviado, para: verificacao }
+    indicadores:
+      spi: { valor: "prazo vencido", natureza: indeterminado }
+      reenvio: { valor: "bloqueado", natureza: falha }
   - legenda: "A consulta de status mostra que liquidou: o débito vira definitivo"
     atual: liquidado
     transicao: { de: verificacao, para: liquidado }
+    indicadores: { spi: { valor: "liquidou (consulta)", natureza: sucesso } }
   - legenda: "Outro desfecho: a conciliação D+1 mostra que não liquidou, e o valor volta"
     atual: revertido
     transicao: { de: verificacao, para: revertido }
+    indicadores: { spi: { valor: "não liquidou (D+1)", natureza: falha } }

@@ -118,10 +118,12 @@ export function fitViewBox(svg) {
   if (!b.width || !b.height) return false;
   svg.dataset.ajustado = '1';
   const [vx, vy, vw, vh] = (svg.getAttribute('viewBox') || '0 0 0 0').split(' ').map(Number);
-  const x0 = b.x < vx ? Math.floor(b.x - FIT_PAD) : vx;
-  const y0 = b.y < vy ? Math.floor(b.y - FIT_PAD) : vy;
-  const x1 = b.x + b.width > vx + vw ? Math.ceil(b.x + b.width + FIT_PAD) : vx + vw;
-  const y1 = b.y + b.height > vy + vh ? Math.ceil(b.y + b.height + FIT_PAD) : vy + vh;
+  // A label closer than FIT_PAD to an edge also widens it: engines measure
+  // text a few px apart, and one flush with the edge is cut in Firefox.
+  const x0 = Math.min(vx, Math.floor(b.x - FIT_PAD));
+  const y0 = Math.min(vy, Math.floor(b.y - FIT_PAD));
+  const x1 = Math.max(vx + vw, Math.ceil(b.x + b.width + FIT_PAD));
+  const y1 = Math.max(vy + vh, Math.ceil(b.y + b.height + FIT_PAD));
   svg.setAttribute('viewBox', `${x0} ${y0} ${x1 - x0} ${y1 - y0}`);
   svg.setAttribute('width', String(x1 - x0));
   svg.setAttribute('height', String(y1 - y0));

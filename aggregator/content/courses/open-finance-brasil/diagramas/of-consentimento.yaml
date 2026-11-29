@@ -9,9 +9,9 @@ descricao: >
   quando expira. Rejeitado é final: nenhum ator o reativa. Nomes de status como na especificação
   de consentimentos do Open Finance Brasil; confira a versão vigente.
 estados:
-  - { id: aguardando, rotulo: "AWAITING_AUTHORISATION", col: 0, row: 0 }
-  - { id: autorizado, rotulo: "AUTHORISED", col: 1, row: 0, papel: destaque }
-  - { id: rejeitado, rotulo: "REJECTED", col: 1, row: 1 }
+  - { id: aguardando, rotulo: "AWAITING_AUTHORISATION", col: 0, row: 0, natureza: externo }
+  - { id: autorizado, rotulo: "AUTHORISED", col: 1, row: 0, papel: destaque, natureza: sucesso }
+  - { id: rejeitado, rotulo: "REJECTED", col: 1, row: 1, natureza: falha }
 inicial: aguardando
 finais: [rejeitado]
 transicoes:
