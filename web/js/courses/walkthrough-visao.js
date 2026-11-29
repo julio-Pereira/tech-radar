@@ -33,10 +33,8 @@ export function light(svg, e, move, speed, box) {
     if (on) path = g;
   }
   if (t && path && !svg.querySelector('[data-msg]')) {
-    // Near the end that never answered: a text mark, not only a dash.
-    const geo = path.querySelector('.diagrama-aresta');
-    const p = geo.getPointAtLength(geo.getTotalLength() * 0.75);
-    path.appendChild(label(p.x, p.y - 10, '✕ sem resposta', 'wt-marca-timeout'));
+    path.appendChild(label(0, 0, '✕ sem resposta', 'wt-marca-timeout'));
+    marca(svg);
   }
   for (const g of svg.querySelectorAll('[data-msg]')) {
     const m = Number(g.dataset.msg);
@@ -59,9 +57,35 @@ export function light(svg, e, move, speed, box) {
     new ResizeObserver(() => {
       // The first fit may have run before the figure had layout.
       const [s, f] = vistas.get(area);
-      if (s.isConnected && (fitViewBox(s), 1)) cams.get(s).frame(f, false, true);
+      if (!s.isConnected) return;
+      fitViewBox(s);
+      marca(s);
+      cams.get(s).frame(f, false, true);
     }).observe(area);
   }
   vistas.set(area, [svg, foco]);
   c.frame(foco, move);
+}
+
+// A text mark, not only a dash, on the first spot that covers no label and
+// no box: near the end that never answered first, then along the edge; on
+// it, beside it (a vertical edge), or past the labels of both directions (a
+// short edge, narrower than the mark). None free, the first. In drawing units (getBBox),
+// and again once the area has layout: before it, every box can be empty.
+function marca(svg) {
+  const m = svg.querySelector('.wt-marca-timeout');
+  if (!m) return;
+  const geo = m.parentNode.querySelector('.diagrama-aresta');
+  const len = geo.getTotalLength();
+  const outros = [...svg.querySelectorAll('text:not(.wt-marca-timeout), .diagrama-no-caixa')].map((x) => x.getBBox());
+  const half = m.getBBox().width / 2 + 8;
+  const at = ([f, dx, dy]) => {
+    const p = geo.getPointAtLength(len * f);
+    m.setAttribute('x', p.x + dx * half);
+    m.setAttribute('y', p.y + dy);
+    const r = m.getBBox();
+    return !outros.some((o) => r.x < o.x + o.width + 1 && o.x < r.x + r.width + 1 && r.y < o.y + o.height + 1 && o.y < r.y + r.height + 1);
+  };
+  const spots = [0.75, 0.5, 0.25].flatMap((f) => [[0, -10], [0, 18], [-1, 4], [1, 4], [0, -24], [0, 32], [0, -38], [0, 46]].map(([dx, dy]) => [f, dx, dy]));
+  if (!spots.some(at)) at(spots[0]);
 }

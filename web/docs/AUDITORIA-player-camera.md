@@ -356,4 +356,7 @@ O diagrama não tem `finais`, então nenhuma regra de terminal entra. Não ganho
   - abaixo de 480 px de altura o cabeçalho rola com a página;
   - numa coluna só, a visão do walkthrough, mais alta que a tela, também deixa de ser fixa;
   - `cabecalho.spec.js` cobre o caso.
-- Em 1:1, a marca "✕ sem resposta" de um timeout fica sobre o rótulo de resposta da aresta (por exemplo, no `sd-pix-resultado-desconhecido`, evento 8). Já existia antes, mas no desenho encolhido não se notava.
+- Em 1:1, a marca "✕ sem resposta" de um timeout ficava sobre o rótulo de resposta da aresta (por exemplo, no `sd-pix-resultado-desconhecido`, evento 8). Já existia antes, mas no desenho encolhido não se notava. Sem a correção, 5 dos 6 timeouts sobrepunham. **Corrigido em seguida:**
+  - a marca vai para o primeiro de 24 pontos que não cobre rótulo nem caixa: três posições ao longo da aresta, perto da ponta que não respondeu primeiro, e oito deslocamentos (sobre a aresta, ao lado dela ou além dos rótulos das duas mãos);
+  - mede em unidades do desenho (`getBBox`) e repete quando a área ganha layout;
+  - o teste de timeout do `walkthrough.spec.js` confere, nos 3 motores, que a marca não cobre nenhum outro rótulo nem caixa.

@@ -394,6 +394,15 @@ for (const { slug, w, marco, ev } of timeouts) {
     const edge = figure.locator(`.wt-area [data-aresta="${ev.de}>${ev.para}"]`);
     await expect(edge).toHaveClass(/wt-sem-resposta/);
     await expect(edge.locator('.wt-marca-timeout')).toHaveText('✕ sem resposta');
+    // The mark covers no other label and no box (in drawing units: a text's
+    // layout box differs by a few px between engines).
+    expect(await figure.locator('.wt-area svg').evaluate((svg) => {
+      const m = /** @type {SVGGraphicsElement} */ (svg.querySelector('.wt-marca-timeout')).getBBox();
+      return [.../** @type {NodeListOf<SVGGraphicsElement>} */ (svg.querySelectorAll('text:not(.wt-marca-timeout), .diagrama-no-caixa'))].filter((o) => {
+        const r = o.getBBox();
+        return m.x < r.x + r.width && r.x < m.x + m.width && m.y < r.y + r.height && r.y < m.y + m.height;
+      }).map((o) => o.textContent || o.getAttribute('class'));
+    })).toEqual([]);
 
     await figure.locator('.wt-aba', { hasText: 'Sequência' }).click();
     const msg = figure.locator('.wt-area .diagrama-mensagem--timeout');
