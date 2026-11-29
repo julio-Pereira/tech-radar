@@ -180,6 +180,14 @@ h1 {
   .meta { display: none; }
 }
 
+/* A short viewport (a phone on its side): the header wraps to three lines
+   and, sticky, would cover half the screen and the buttons beneath it. It
+   scrolls away with the page instead; the same cut as Ampliar's short-height
+   layout (course.css). */
+@media (max-height: 479px) {
+  header { position: static; }
+}
+
 /* Layout */
 main {
   max-width: 1280px;
