@@ -277,7 +277,9 @@ with `conceito: <id>` (from `conceitos.yaml`) is a link to the concept's owner m
 with the same detour and return as a concept in the prose. An edge that would cut
 through another box is a **build error**: move a node, or bend the edge with
 `via: [{ col: 0, row: 0.5 }, { col: 2, row: 0.5 }]` (half steps are the lanes between rows
-and columns).
+and columns). A straight edge's label sits at its middle; when it meets another label
+there, `rotulo_em: 0.7` moves it along the edge (a fraction of the way, 0.2 to 0.8, not
+with `via`).
 
 ```yaml
 id: exemplo-topologia

@@ -94,6 +94,9 @@ type diagramaAresta struct {
 	Estilo string          `yaml:"estilo"` // topologia
 	Tipo   string          `yaml:"tipo"`   // fluxo
 	Via    []diagramaPonto `yaml:"via"`
+	// RotuloEm moves a straight edge's label along it (topologia): the
+	// fraction of the way, 0.2 to 0.8; 0 or absent is the middle.
+	RotuloEm float64 `yaml:"rotulo_em"`
 }
 
 // diagramaPonto is a bend of an edge on the author's grid. Half steps are
@@ -184,11 +187,12 @@ type DiagramaNo struct {
 }
 
 type DiagramaAresta struct {
-	De     string          `json:"de"`
-	Para   string          `json:"para"`
-	Rotulo string          `json:"rotulo,omitempty"`
-	Estilo string          `json:"estilo,omitempty"`
-	Via    []diagramaPonto `json:"via,omitempty"`
+	De       string          `json:"de"`
+	Para     string          `json:"para"`
+	Rotulo   string          `json:"rotulo,omitempty"`
+	Estilo   string          `json:"estilo,omitempty"`
+	Via      []diagramaPonto `json:"via,omitempty"`
+	RotuloEm float64         `json:"rotulo_em,omitempty"`
 }
 
 type DiagramaParticipante struct {
@@ -405,7 +409,8 @@ func parseDiagrama(data []byte, fileID string, conceitos *conceitoSet) (Diagrama
 					v.rotulo(fmt.Sprintf("arestas[%d]", i), a.Rotulo)
 				}
 				v.via(fmt.Sprintf("arestas[%d]", i), a.Via, d.Nos)
-				d.Arestas = append(d.Arestas, DiagramaAresta{De: a.De, Para: a.Para, Rotulo: a.Rotulo, Estilo: estilo, Via: a.Via})
+				v.rotuloEm(fmt.Sprintf("arestas[%d]", i), a)
+				d.Arestas = append(d.Arestas, DiagramaAresta{De: a.De, Para: a.Para, Rotulo: a.Rotulo, Estilo: estilo, Via: a.Via, RotuloEm: a.RotuloEm})
 			}
 		}
 		if len(v.problems) == 0 {
@@ -528,6 +533,21 @@ func (v *diagramaValidator) rotulo(where, s string) {
 	}
 	if n := utf8.RuneCountInString(s); n > diagramaRotuloMax {
 		v.fail("%s: rotulo %q com %d caracteres (máximo %d)", where, s, n, diagramaRotuloMax)
+	}
+}
+
+// rotuloEm validates where a straight edge's label goes along it: between
+// 0.2 and 0.8 of the way, so it stays clear of both boxes, and only on an
+// edge that has a label and no bends (a bent edge labels its middle leg).
+func (v *diagramaValidator) rotuloEm(where string, a diagramaAresta) {
+	switch {
+	case a.RotuloEm == 0:
+	case a.Rotulo == "":
+		v.fail("%s: rotulo_em sem rotulo", where)
+	case len(a.Via) > 0:
+		v.fail("%s: rotulo_em não se aplica a uma aresta com via", where)
+	case a.RotuloEm < 0.2 || a.RotuloEm > 0.8:
+		v.fail("%s: rotulo_em %g fora de 0,2 a 0,8", where, a.RotuloEm)
 	}
 }
 
