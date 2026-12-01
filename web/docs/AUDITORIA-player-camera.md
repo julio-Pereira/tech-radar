@@ -279,9 +279,9 @@ Os botões das etapas levaram o walkthrough a 6.018 B, e cortar comentários (se
 | 5 — consulta: liquidou | liquidou (consulta) (sucesso) | bloqueado |
 | 6 — D+1: não liquidou | não liquidou (D+1) (falha) | bloqueado |
 
-> **Aguarda revisão do Julio — domínio regulado.** Os textos dos indicadores acima são semente do plano (§5.2), não texto revisado. Pontos para a revisão:
+> **Revisado pelo Julio — domínio regulado.** Os textos dos indicadores acima partiram da semente do plano (§5.2). Pontos da revisão:
 > - **Revisado (Julio, 29/nov):** "Reenvio: bloqueado" passou de `falha` (semente do plano) para `neutro`. Não reenviar depois de um timeout é o comportamento **correto**, e o coral lia como erro.
-> - "não liquidou (D+1)" descreve o resultado da conciliação, não o mecanismo de devolução do valor. "Reversão em D+1", "estorno automático" e "devolução" têm significados distintos no arranjo Pix, e nenhum deles foi usado de propósito.
+> - **Revisado (Julio, 01/dez): mantido.** "não liquidou (D+1)" descreve o resultado da conciliação, não o mecanismo de devolução do valor. "Reversão em D+1", "estorno automático" e "devolução" têm significados distintos no arranjo Pix, e nenhum deles foi usado de propósito.
 >
 > Fonte normativa: o Regulamento do Pix (Resolução BCB nº 1/2020 e alterações), em https://www.bcb.gov.br/estabilidadefinanceira/pix. As legendas dos passos não mudaram neste PR.
 
