@@ -300,7 +300,7 @@ test('every compiled walkthrough is cited by a milestone', () => {
 
 for (const { slug, w, marco } of all) {
   for (const [label, vp] of [['desktop', { width: 1280, height: 900 }], ['360px', { width: 360, height: 760 }]]) {
-    test(`${slug}/${w.id} (${label}): every view keeps its labels inside the viewBox`, async ({ page }) => {
+    test(`${slug}/${w.id} (${label}): every view keeps its labels inside the viewBox and apart`, async ({ page }) => {
       await page.setViewportSize(vp);
       await watchCsp(page);
       await page.goto(`/#/learn/${slug}/${marco}/wt/${w.id}/1`);
@@ -324,6 +324,29 @@ for (const { slug, w, marco } of all) {
               const r = t.getBoundingClientRect();
               if (r.left < box.left - 1 || r.right > box.right + 1 || r.top < box.top - 1 || r.bottom > box.bottom + 1) {
                 out.push(`${where}: "${t.textContent}" sai do viewBox`);
+              }
+            }
+            // No two labels on top of each other, as diagram-real.spec.js
+            // checks for the figures (it leaves walkthrough layers to this
+            // test). Same band per engine: the advance width by 1.2em,
+            // centred, since a <text>'s box differs between engines.
+            const band = (/** @type {SVGTextElement} */ t) => {
+              const b = t.getBoundingClientRect();
+              const m = t.getScreenCTM();
+              const k = m ? Math.hypot(m.a, m.b) : 1;
+              const em = parseFloat(getComputedStyle(t).fontSize) * k;
+              const w = t.getComputedTextLength() * k;
+              const cx = (b.left + b.right) / 2; const cy = (b.top + b.bottom) / 2;
+              return new DOMRect(cx - w / 2, cy - 0.6 * em, w, 1.2 * em);
+            };
+            const texts = [...svg.querySelectorAll('text')].filter((t) => !t.closest('.diagrama-oculto'))
+              .map((t) => ({ t: t.textContent, r: band(/** @type {SVGTextElement} */ (t)) }));
+            for (let i = 0; i < texts.length; i++) {
+              for (let j = i + 1; j < texts.length; j++) {
+                const a = texts[i].r; const b = texts[j].r;
+                const w = Math.min(a.right, b.right) - Math.max(a.left, b.left);
+                const h = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+                if (w > 2 && h > 3) out.push(`${where}: "${texts[i].t}" sobrepõe "${texts[j].t}"`);
               }
             }
             // A node carries at most one state mark, however many events

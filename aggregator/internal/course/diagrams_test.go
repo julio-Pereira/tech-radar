@@ -83,6 +83,21 @@ func TestDiagramaSchemaRules(t *testing.T) {
 	}
 }
 
+// A straight edge's label can move along it (rotulo_em), within bounds.
+func TestDiagramaRotuloEm(t *testing.T) {
+	d := mustParse(t, strings.Replace(topologiaYAML(""), "estilo: tracejada }", "estilo: tracejada, rotulo_em: 0.7 }", 1), nil)
+	if d.Arestas[0].RotuloEm != 0.7 {
+		t.Fatalf("rotulo_em not kept: %+v", d.Arestas[0])
+	}
+	if b, _ := json.Marshal(mustParse(t, topologiaYAML(""), nil).Arestas[0]); strings.Contains(string(b), "rotulo_em") {
+		t.Errorf("rotulo_em absent must not reach the JSON: %s", b)
+	}
+	mustFail(t, strings.Replace(topologiaYAML(""), "estilo: tracejada }", "estilo: tracejada, rotulo_em: 0.9 }", 1), "rotulo_em 0.9 fora de 0,2 a 0,8", nil)
+	mustFail(t, strings.Replace(topologiaYAML(""), "estilo: tracejada }", "estilo: tracejada, rotulo_em: 0.1 }", 1), "fora de 0,2 a 0,8", nil)
+	mustFail(t, strings.Replace(topologiaYAML(""), `rotulo: "relay", estilo: tracejada }`, "estilo: tracejada, rotulo_em: 0.5 }", 1), "rotulo_em sem rotulo", nil)
+	mustFail(t, strings.Replace(topologiaYAML(""), "estilo: tracejada }", "estilo: tracejada, rotulo_em: 0.5, via: [{ col: 0, row: 1 }] }", 1), "não se aplica a uma aresta com via", nil)
+}
+
 // ── D5 2: every reference points at something declared ─────────────────────
 
 func TestDiagramaReferencesExist(t *testing.T) {

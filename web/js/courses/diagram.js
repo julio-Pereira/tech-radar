@@ -260,8 +260,10 @@ function drawEdge(from, to, a, prefix, hasReverse, via) {
     g.appendChild(el('line', { x1: s.x1, y1: s.y1, x2: s.x2, y2: s.y2, ...arrow }));
   }
   if (a.rotulo) {
-    const mx = (s.x1 + s.x2) / 2;
-    const my = (s.y1 + s.y2) / 2;
+    // Along the edge: the middle, or where the author moved it (rotulo_em).
+    const f = a.rotulo_em || 0.5;
+    const mx = s.x1 + (s.x2 - s.x1) * f;
+    const my = s.y1 + (s.y2 - s.y1) * f;
     const vertical = Math.abs(s.x2 - s.x1) < Math.abs(s.y2 - s.y1);
     // Beside a vertical edge, above a horizontal one, on its own side.
     const side = vertical ? Math.sign(-(s.y2 - s.y1)) : Math.sign(s.x2 - s.x1);

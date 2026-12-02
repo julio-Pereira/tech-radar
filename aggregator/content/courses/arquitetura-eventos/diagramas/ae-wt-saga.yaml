@@ -25,7 +25,9 @@ arestas:
   - { de: ledger, para: orq, rotulo: "ok" }
   - { de: orq, para: risco, rotulo: "decidir" }
   - { de: risco, para: orq, rotulo: "aprovado" }
-  - { de: orq, para: psp, rotulo: "ordem / consulta" }
+  # Toward the PSP: at the middle, under the diagonal, it met "ok" of the
+  # orq-ledger pair below.
+  - { de: orq, para: psp, rotulo: "ordem / consulta", rotulo_em: 0.7 }
   - { de: psp, para: orq, rotulo: "resposta" }
   - { de: timer, para: sagadb, rotulo: "busca vencidas" }
   - { de: timer, para: orq, rotulo: "prazo vencido" }
