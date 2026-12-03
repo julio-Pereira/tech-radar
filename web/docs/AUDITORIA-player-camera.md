@@ -468,12 +468,14 @@ Medido em 03 dez 2026, gzip em bytes:
 
 | Rota | Código (js + svg) | dos quais o player | Dados (json) |
 | --- | ---: | ---: | ---: |
-| início (`#/`) | 79.165 | 2.053 | 2.416 |
+| início (`#/`) | 79.165 | 2.053 | 175 |
 | trilha sem diagrama (`kotlin-backend`) | 79.165 | 2.053 | 70.800 |
 | marco com diagrama estático (`arquitetura-de-software/01`) | 85.330 | 8.218 | 53.619 |
 | marco com diagrama animado com indicadores e walkthrough com métricas (caso Pix, `system-design/09`) | 101.756 | 24.644 | 101.228 |
 | marco com walkthrough e métricas (`dados-distribuidos/08`) | 101.756 | 24.644 | 159.386 |
 | marco com gráfico (`credito-e-risco/02`) | 88.462 | 11.350 | 80.259 |
+
+**O `feed.json` fica fora dos dados.** Ele é o feed de notícias buscado de fora no build, e o tamanho dele segue as fontes do dia: 2,2 KB numa máquina sem rede, 31,7 KB na CI. Isso não tem a ver nem com o código nem com o conteúdo do site, e por isso ele não conta. A primeira versão do teste o contava e falhou na CI do #215, porque o teto tinha sido medido localmente.
 
 O que a medida mostra:
 - **Um marco com walkthrough baixa 24,6 KB gzip de player**, e não os cerca de 20 KB que a task estimou:

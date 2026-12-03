@@ -23,7 +23,7 @@ const WEB = path.join(__dirname, '..');
 // Ceiling = measured + 10%. Measured on main + this PR, 03 dez 2026
 // (AUDITORIA-player-camera.md, §8.3). Raise one only with a date and a reason.
 const ROTAS = [
-  { nome: 'início', url: '/#/', medido: { codigo: 79165, player: 2053, dados: 2416 } },
+  { nome: 'início', url: '/#/', medido: { codigo: 79165, player: 2053, dados: 175 } },
   { nome: 'trilha sem diagrama', url: '/#/learn/kotlin-backend', medido: { codigo: 79165, player: 2053, dados: 70800 } },
   { nome: 'marco com diagrama estático', url: '/#/learn/arquitetura-de-software', marco: 'estilos-arquiteturais', medido: { codigo: 85330, player: 8218, dados: 53619 } },
   { nome: 'marco com diagrama animado com indicadores e walkthrough com métricas (caso Pix)', url: '/#/learn/system-design', marco: 'caso-pix-ponta-a-ponta', medido: { codigo: 101756, player: 24644, dados: 101228 } },
@@ -62,7 +62,10 @@ for (const r of ROTAS) {
     const soma = (/** @type {RegExp} */ re) => lista.filter((x) => re.test(x.p)).reduce((a, x) => a + x.b, 0);
     const codigo = soma(/\.(js|svg)$/);
     const player = soma(/^\/(js\/courses\/(diagram|walkthrough)[^/]*\.js|assets\/icones\.svg)$/);
-    const dados = soma(/\.json$/);
+    // The news feed is fetched from outside at build time: its size follows
+    // the day's sources (2 KB on a box without network, 32 KB on CI), not
+    // the site's code or content, so it stays out of the route's data.
+    const dados = soma(/\.json$/) - lista.filter((x) => x.p === '/data/feed.json').reduce((a, x) => a + x.b, 0);
     console.log(`${r.nome}: código ${codigo} B (player ${player} B), dados ${dados} B\n${lista.map((x) => `  ${x.b}\t${x.p}`).join('\n')}`);
     expect(codigo, `código (js + svg) de "${r.nome}"`).toBeLessThanOrEqual(teto(r.medido.codigo));
     expect(player, `player (diagram*, walkthrough*, sprite) de "${r.nome}"`).toBeLessThanOrEqual(teto(r.medido.player));
