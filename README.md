@@ -445,7 +445,8 @@ layers and the sequences with the same renderer. On a phone the view is sticky o
 (at most 45vh) with the breadcrumb and a `Topologia | Sequência` tablist, then the event
 card (`origem → destino`, the `msg`, the annotation), the controls (⏮ « ◀ ▶ ▶| » and
 0,5× / 1× / 2×), "Etapa 6 de 7", the step's prose and, when the event has one, the panel
-with its lines highlighted (closed by default); on a desktop the view sits on the left.
+with its lines highlighted (closed by default); on a desktop the view takes the whole
+column, at most half the screen high, with the event card and the rest under it.
 It never autoplays: play runs the current step and stops at its end, so the reader gets
 to the prose before going on. Space, ←/→, PageUp/PageDown and Home/End drive it; each
 event is announced ("Evento 16 de 19. kubelet (worker2) para kube-apiserver. …"), and a new step's
@@ -539,6 +540,31 @@ the accessible name).
 - **Choosing between two icons:** the icon describes the component's role **in that figure**. In a diagram about storage the ledger is `banco`; in a diagram of services it is `servico`.
 - **Width:** a diagram with icons is 20 px wider per cell. If that crosses the 1,100 px warning, shorten a label; never raise the ceiling.
 - **Convention:** every **new** `topologia` and `sequencia` has an icon on every node. The older diagrams get them track by track, when the track is revisited; the "Ícones" column of `go run ./cmd/cobertura` shows how far each track is.
+
+**The camera** (Fase 1.9). A step player (an animated diagram, a walkthrough, inline or in
+Ampliar) shows the whole drawing while it reads: its smallest label, at its font size times
+the scale the figure shows it at, renders at **10 px or more** (`LEGIVEL_PX` in
+`diagram-camera.js`, the one criterion in every mode), and nothing scrolls. Below that the
+camera frames each step's focus, never past 1:1; a drag or "Ajustar à tela" hands it to the
+reader until "Seguir o passo". `diagram-camera.spec.js` and `diagram-walkthrough-camera.spec.js`
+check, on every step and event in four viewports, that the focus is on screen and that the
+drawing reads whenever the camera is off.
+
+**Budgets: per file and per route.** Each module of the front has a gzip ceiling of its own
+(`web/tests/diagram-budget.spec.js`), and each kind of route has one for everything it
+downloads (`web/tests/route-budget.spec.js`: code, the player's share of it, and data apart,
+each the measure of its date plus 10%). **A module may be extracted only if it loads on
+demand**: it must stay off some route where the file it came from loads. Extracting code
+just to fit a per-file ceiling does not count; the route ceiling decides. Raise a ceiling
+only with a date and a reason.
+
+**Player frozen since 01/dez/2026.** `diagram*.js`, `walkthrough*.js` and the sprite only
+take: defect fixes, accessibility, performance, and what new content needs **within the
+existing schema**. A new player feature (an event type, a camera mode, a visual component)
+needs a plan approved by Julio first. Out until then: nodes that appear progressively,
+labels anchored to nodes, a deadline ring, and semantic tokens on the step states of a
+`topologia`. The focus is the content: icons and `natureza` on the diagrams of the most
+used tracks, guided by `go run ./cmd/cobertura`.
 
 **Illustrations** (what isn't a graph — the anatomy of a log record, say) are authored
 images in `content/courses/<trilha>/assets/` (`svg`, `png` or `webp`, at most 200 KB),

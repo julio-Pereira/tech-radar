@@ -360,3 +360,151 @@ O diagrama não tem `finais`, então nenhuma regra de terminal entra. Não ganho
   - a marca vai para o primeiro de 24 pontos que não cobre rótulo nem caixa: três posições ao longo da aresta, perto da ponta que não respondeu primeiro, e oito deslocamentos (sobre a aresta, ao lado dela ou além dos rótulos das duas mãos);
   - mede em unidades do desenho (`getBBox`) e repete quando a área ganha layout;
   - o teste de timeout do `walkthrough.spec.js` confere, nos 3 motores, que a marca não cobre nenhum outro rótulo nem caixa.
+
+## 8. Fechamento das Fases 1.8 e 1.9 (revisão do Julio, 01 dez 2026)
+
+Base: `main` em `582218f`. Os pontos da task foram re-auditados no código antes da mudança. Onde a task e o código divergiam, vale o código, e a divergência fica registrada abaixo.
+
+### 8.1 Decisões registradas
+
+1. **Spike 2.5D: A (plana), definitiva.** Registrada em `AUDITORIA-icones-e-metricas.md` §5 e no README do spike. `spikes/icones-25d/` fica como registro, fora do build.
+2. **Critério da câmera em px:** `LEGIVEL_PX = 10` substitui o `ENCOLHE = 0.5` do §7, que aguardava confirmação, e o 0,8 da C1 (§8.2).
+3. **Risco no `fin-flow` (evento × pedido e resposta): segue aberto, com o Julio.** Nada mudou no `PROJETO.md` nem no roteiro `ae-saga-sem-resposta`.
+
+### 8.2 Câmera: um critério só, em px
+
+**Re-auditoria.** A task descreve dois números, 0,8 no player e no "Ampliar" e 0,5 no walkthrough inline. No código eram três regras:
+
+| Modo | Regra antes |
+| --- | --- |
+| Player inline | **rolagem**: a câmera ligava se a figura rolava. Os 80% da C1 só entravam pelo `min-width` das classes `diagrama-lN` (§2). |
+| "Ampliar" (player e walkthrough) | ajuste ≥ 0,8 |
+| Walkthrough inline | ajuste ≥ 0,5 (`ENCOLHE`) |
+
+**Agora.** Há uma constante só, `LEGIVEL_PX = 10`, em `diagram-camera.js`, e uma medida só:
+- A câmera mede o desenho **inteiro no layout da própria figura** (no "Ampliar", ajustado à área). Para isso ela põe o `viewBox` completo e tira a classe, e restaura os dois antes da pintura, sem piscar.
+- A escala é a do `preserveAspectRatio` (`min(largura / vw, altura / vh)`), sobre a caixa fracionária (`getBoundingClientRect`).
+- A fonte é a **menor `font-size` efetiva** entre os `text` da figura, lida uma vez. Hoje são 13 px no nó, 12 px na aresta, no grupo e na mensagem, e 11 px na nota de uma `sequencia`. Nada é fixado em 13.
+- A câmera fica desligada quando nada rola **e** `fonte × escala ≥ 10`. Senão, ela enquadra o foco. Saem o `ENCOLHE`, o parâmetro `encolhe` e o 0,8.
+- A classe `diagrama-camera` passa a significar "câmera ligada" em todos os modos. No "Ampliar", um desenho legível ganha `diagrama-inteiro`: ele ocupa a área, ajustado e inteiro. Antes, ele levava `diagrama-camera` mesmo parado.
+
+**Equivalência com a regra antiga.** Para um rótulo de 13 px, 10 px equivalem a uma escala de 10/13 ≈ **0,77**, perto do 0,8 da C1. Mas a menor fonte de quase todo diagrama é a de 12 px (aresta, grupo ou mensagem), e aí o limiar fica em 10/12 ≈ **0,83**. Com uma nota de 11 px, fica em 0,91. Nesses casos a regra nova é **mais exigente** que a C1, porque mede o rótulo que de fato existe.
+
+**Player inline, câmera ligada antes e agora (Chromium).** A medida alcançou 32 dos 35 diagramas com `animacao`. Os outros 3 têm a figura visível só em outra cópia do marco, mas o teste de câmera cobre os 35.
+
+| Viewport | Antes (rolagem) | Agora (rolagem ou < 10 px) | Menor rótulo sem câmera |
+| --- | ---: | ---: | ---: |
+| 360×740 | 32 | 32 | — |
+| 740×360 | 17 | 18 | 10,4 px |
+| 844×390 | 8 | 10 | 10,2 px |
+| 1280×800 | 0 | 0 | 11,2 px |
+
+- A regra nova liga a câmera em mais 3 casos:
+  - `dd-2pc` a 740×360 (escala 0,88, rótulo de 9,7 px);
+  - `sb-graceful-shutdown` a 844×390 (0,88, 9,6 px);
+  - `sd-orcamento-de-latencia` a 844×390 (0,91, 9,99 px).
+- Nos três a figura não rolava e mostrava rótulos abaixo de 10 px sem reagir.
+- No desktop nada muda: nenhum dos diagramas liga a câmera a 1280×800.
+- No "Ampliar", a mesma regra substitui o 0,8. O teste confere os 35 diagramas, passo a passo.
+
+**Testes.** `diagram-camera.spec.js` e `diagram-walkthrough-camera.spec.js` passam a conferir também que, com a câmera desligada, o menor rótulo renderizado (`font-size` × `getScreenCTM().a`) fica ≥ 10 px. A conferência cobre todos os passos e eventos, inline e no "Ampliar", nas 4 viewports, com tolerância de 0,01 px para ruído de ponto flutuante. A medida é compartilhada em `tests/helpers/legivel.js`.
+- Os testes de foco na área visível não mudaram e continuam verdes.
+- O aceite "no desktop, quando o diagrama cabe legível, a câmera não se move" continua valendo: no caso Pix a 1280×800, o desenho aparece a 1:1 e o menor rótulo fica com 12 px.
+- Como nos PRs anteriores, o Firefox e o WebKit rodam a matriz só a 844×390.
+
+### 8.2.1 Desktop do walkthrough: largura total ou colunas
+
+Escala e menor rótulo do desenho inteiro, sem câmera, nas duas visões de cada walkthrough. Medido no Chromium com a regra nova. A tabela vale para 1280×800 e 1440×900, porque a coluna de leitura tem a mesma largura nas duas. Onde difere, o valor de 1440×900 vem entre parênteses.
+
+| Walkthrough | Visão | (b) `3fr / 2fr`: escala / rótulo | (a) largura total: escala / rótulo |
+| --- | --- | ---: | ---: |
+| `ae-saga-sem-resposta` | Topologia | 0,63 / 7,5 px | 1,06 / 12,7 px |
+| | Sequência | 0,93 / 11,2 px | 1,58 / 18,9 px |
+| `dd-2pc-em-duvida` | Topologia | 0,78 / 9,3 px | 1,10 / 13,2 px (1,24 / 14,8) |
+| | Sequência | 0,59 / 7,1 px | 1,00 / 12,0 px |
+| `k8s-do-apply-ao-pod-ready` | Topologia | 0,67 / 8,0 px | 0,85 / 10,2 px (0,95 / 11,4) |
+| | Sequência | 1,20 / 14,4 px | 1,38 / 16,6 px (1,55 / 18,6) |
+| `of-iniciacao-ponta-a-ponta` | Topologia | 0,69 / 8,3 px | 1,17 / 14,0 px |
+| | Sequência | 1,68 / 20,1 px | 1,64 / 19,7 px (1,84 / 22,1) |
+| `pg-um-pix-por-dentro` | Topologia | 0,59 / 7,0 px | 0,99 / 11,9 px |
+| | Sequência | 1,14 / 13,7 px | 1,38 / 16,6 px (1,55 / 18,6) |
+| `sa-code-pkce-ponta-a-ponta` | Topologia | 0,79 / 9,5 px | 1,10 / 13,2 px (1,24 / 14,8) |
+| | Sequência | 0,62 / 7,5 px | 1,05 / 12,6 px |
+| `sd-pix-resultado-desconhecido` | Topologia | 0,66 / 7,9 px | 1,11 / 13,3 px |
+| | Sequência | 1,20 / 14,4 px | 1,64 / 19,7 px (1,84 / 22,1) |
+| **Inteiros e legíveis sem câmera** | | **5 de 14** | **14 de 14** |
+
+**Escolha: (a), visão em largura total.** O cartão, os controles, as métricas e a prosa vêm abaixo dela.
+- A altura continua limitada: a área tem no máximo 54vh, e o desenho, 50vh.
+- Sem o limite, o desenho do `k8s` (Topologia) chegaria a 528 px de altura, e o cartão terminaria abaixo da dobra a 1280×800.
+- Com 50vh, o pior caso é esse mesmo `k8s` (Topologia): ele fica com escala 0,85 e rótulo de 10,2 px, ainda acima de 10.
+- Um teste novo em `diagram-walkthrough-camera.spec.js` confere, nos 7 walkthroughs e nas duas visões a 1280×800, três coisas:
+  - a visão ocupa a largura da coluna;
+  - o cartão do evento termina dentro da tela, com a figura no topo, logo abaixo do cabeçalho fixo;
+  - a câmera fica desligada.
+
+**Efeito colateral, aceito.** Numa coluna só, a visão fixa (`sticky`) cobre o alto da tela enquanto o leitor rola a prosa da etapa, como já acontecia no celular em retrato. Com as colunas, a prosa corria ao lado da visão.
+
+### 8.3 Orçamento por rota
+
+`web/tests/route-budget.spec.js` funciona assim:
+- Para cada rota, ele captura no Playwright os `.js`, `.svg` e `.json` same-origin baixados até todas as figuras estarem prontas.
+- Cada arquivo é comprimido com `zlib` no nível padrão, a partir do arquivo servido, como nos testes por arquivo.
+- Roda só no Chromium.
+- O teto de cada rota é o valor medido + 10%, com a data no comentário do teste.
+
+**Divergência: o que é uma rota.** No código, abrir uma trilha desenha **todas** as figuras dela, não só as do marco aberto (`sections.js` desenha o artigo inteiro).
+- O marco da task para "diagrama estático", "kafka", baixava o player e a câmera por causa de outros marcos da mesma trilha.
+- Por isso cada rota é uma trilha cujos diagramas são só daquele tipo, e o teste abre o marco indicado. O estático virou `arquitetura-de-software/01` e o gráfico, `credito-e-risco/02`, que não têm diagrama animado.
+- O caso Pix (`system-design/09`) cobre ao mesmo tempo o "diagrama animado com indicadores" e o "walkthrough com métricas". `dados-distribuidos/08` é a segunda rota de walkthrough.
+
+**Acréscimo à task: um teto para a parte do player.** O código da rota inclui a casca do app, cerca de 79 KB que toda rota baixa, porque as views são importadas estaticamente. Com isso, 10% do total dariam cerca de 10 KB de folga, o bastante para um módulo novo de player passar sem ninguém ver, que é o problema que a task quer resolver. Por isso a soma de `diagram*.js`, `walkthrough*.js` e `icones.svg` tem um teto próprio, também de medido + 10%.
+
+Medido em 03 dez 2026, gzip em bytes:
+
+| Rota | Código (js + svg) | dos quais o player | Dados (json) |
+| --- | ---: | ---: | ---: |
+| início (`#/`) | 79.165 | 2.053 | 2.416 |
+| trilha sem diagrama (`kotlin-backend`) | 79.165 | 2.053 | 70.800 |
+| marco com diagrama estático (`arquitetura-de-software/01`) | 85.330 | 8.218 | 53.619 |
+| marco com diagrama animado com indicadores e walkthrough com métricas (caso Pix, `system-design/09`) | 101.756 | 24.644 | 101.228 |
+| marco com walkthrough e métricas (`dados-distribuidos/08`) | 101.756 | 24.644 | 159.386 |
+| marco com gráfico (`credito-e-risco/02`) | 88.462 | 11.350 | 80.259 |
+
+O que a medida mostra:
+- **Um marco com walkthrough baixa 24,6 KB gzip de player**, e não os cerca de 20 KB que a task estimou:
+
+  | Arquivo | Bytes |
+  | --- | ---: |
+  | `diagram.js` | 6.165 |
+  | `walkthrough-player.js` | 5.494 |
+  | `diagram-player.js` | 3.530 |
+  | `diagram-svg.js` | 2.053 |
+  | `diagram-camera.js` | 1.848 |
+  | `walkthrough-visao.js` | 1.793 |
+  | `diagram-core.js` | 1.698 |
+  | `icones.svg` | 1.088 |
+  | `walkthrough-metricas.js` | 975 |
+
+  A diferença está no sprite e no `diagram-svg.js`, que a estimativa provavelmente não contou.
+- **`diagram-svg.js` desce em toda rota, até no início.** O minimapa "você está aqui" (`minimap.js`) o importa estaticamente.
+- **`walkthrough-visao.js` desce em toda rota com walkthrough**, sempre junto do `walkthrough-player.js`, que o importa estaticamente. Como módulo separado, ele não ganhou nada: só tirou o `walkthrough-player.js` do teto por arquivo. Ele não foi revertido. Juntar os dois não reduziria o total da rota (seriam os mesmos bytes num arquivo só) e estouraria o teto de 6 KB do player.
+- **`diagram-camera.js` desce junto do `diagram-player.js` em toda rota com diagrama animado.** Ele também é estático, e o mesmo vale para ele.
+- **`walkthrough-metricas.js` é lazy de fato:** não desce nas rotas estática nem de gráfico.
+
+**Regra nova**, no README e no topo de `diagram-budget.spec.js`: um módulo só pode ser extraído se for carregado sob demanda, ou seja, se ficar fora de alguma rota em que o arquivo de origem desce. Extrair só para caber no teto por arquivo não vale. O teto por rota é o que decide.
+
+**Orçamentos por arquivo, depois desta task:**
+
+| Arquivo | Antes | Depois | Teto |
+| --- | ---: | ---: | ---: |
+| `diagram-camera.js` | 1.824 | 1.848 | 2.000 |
+| `walkthrough-visao.js` | 1.970 | 1.793 | 2.000 |
+
+O critério em px custou 24 B, compensados com comentários mais curtos. O `walkthrough-visao.js` perdeu o `ENCOLHE` e o comentário que o explicava. Nenhum módulo foi extraído.
+
+### 8.4 Congelamento do player
+
+> **Player congelado desde 01/dez/2026.** `diagram*.js`, `walkthrough*.js` e o sprite só recebem: correção de defeito, acessibilidade, desempenho e o que um conteúdo novo exigir **dentro do esquema existente**. Recurso novo de player (tipo de evento, modo de câmera, componente visual) só entra com plano aprovado pelo Julio. Ficam fora até lá: nós que aparecem progressivamente, etiquetas ancoradas a nós, anel de prazo e tokens semânticos nos estados de passo da `topologia`.
+
+O foco volta para o **conteúdo**: o retrofit de ícones e `natureza` nos diagramas das trilhas mais usadas, guiado pelo `cmd/cobertura`. Isso é uma task própria, fora desta.

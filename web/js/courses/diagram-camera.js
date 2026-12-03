@@ -1,18 +1,20 @@
 // The camera of the step players (Fase 1.9, plan §3), shared by the diagram
-// player and, later, the walkthrough. Interpolates the viewBox attribute with
+// player and the walkthrough. Interpolates the viewBox attribute with
 // requestAnimationFrame: an attribute, never a style (CSP style-src 'self').
 import { button, reduceMotion } from './diagram-core.js';
 
 const PAD = 24; // room around the step's focus, in drawing units
 const CAM_MS = 280;
+// One criterion in every mode (fechamento 1.8/1.9): the drawing stays whole
+// while its smallest label, as shown, reads at LEGIVEL_PX CSS px or more.
+export const LEGIVEL_PX = 10;
 /**
- * The camera (Fase 1.9, §3). It moves only when the whole drawing does not
- * fit at the scale the figure already accepts (80% of its natural size, C1):
- * then the svg fills its area and the viewBox frames the step's focus, never
- * past 1:1 and never wider than the whole drawing. A drag or "Ajustar à tela"
- * hands it to the reader until "Seguir o passo". encolhe: see fits below.
+ * The camera (Fase 1.9, §3). Otherwise, or when the figure would scroll,
+ * the svg fills its area and the viewBox frames the step's focus, never
+ * past 1:1. A drag or "Ajustar à tela" hands it to the reader until
+ * "Seguir o passo".
  */
-export function camera(svg, box, encolhe) {
+export function camera(svg, box) {
   const area = svg.parentElement;
   const dialog = area.closest('dialog');
   const seguir = button('diagrama-seguir', 'Seguir o passo', 'Seguir o passo');
@@ -23,6 +25,7 @@ export function camera(svg, box, encolhe) {
   let raf = 0;
   let livre = false;
   let alvo = [];
+  let fonte = 0; // smallest label font, drawing units
   const set = (v) => { now = v; svg.setAttribute('viewBox', v.map((x) => Math.round(x * 10) / 10).join(' ')); };
   const solta = () => { livre = true; seguir.hidden = false; };
   seguir.addEventListener('click', () => { livre = false; seguir.hidden = true; api.frame(alvo, true); });
@@ -48,19 +51,21 @@ export function camera(svg, box, encolhe) {
         if (!svg.dataset.ajustado) return;
         full = svg.getAttribute('viewBox').split(' ').map(Number);
         now = full;
+        fonte = Math.min(...[...svg.querySelectorAll('text')].map((t) => parseFloat(getComputedStyle(t).fontSize)));
       }
       const [x0, y0, vw, vh] = full;
-      // Fits as the figure already shows it (no scroll, C1): no camera, the
-      // whole drawing. In Ampliar the drawing always fills the area, whole
-      // when it fits at 80% or more, framed otherwise.
-      svg.classList.remove('diagrama-camera');
-      // A drawing that shrinks to its column (the walkthrough, encolhe) fits
-      // while it keeps that share of its natural size.
-      const fits = dialog ? Math.min(area.clientWidth / vw, area.clientHeight / vh) >= 0.8
-        : encolhe ? Math.min(area.clientWidth / vw, parseFloat(getComputedStyle(svg).maxHeight) / vh) >= encolhe
-          : area.scrollWidth <= area.clientWidth + 1;
-      svg.classList.toggle('diagrama-camera', !!dialog || !fits);
-      if (fits) return now === full || set(full);
+      // Measured whole, in the figure's own layout (Ampliar: fitted), then
+      // set back before paint. diagrama-camera: the camera is on.
+      const prev = now;
+      set(full);
+      svg.classList.toggle('diagrama-camera', !!dialog);
+      const caixa = svg.getBoundingClientRect();
+      const fits = area.scrollWidth <= area.clientWidth + 1
+        && fonte * Math.min(caixa.width / vw, caixa.height / vh) >= LEGIVEL_PX;
+      svg.classList.toggle('diagrama-camera', !fits);
+      svg.classList.toggle('diagrama-inteiro', !!dialog && fits);
+      if (fits) return;
+      set(prev);
       if (livre) return;
       const W = svg.clientWidth;
       const H = svg.clientHeight;

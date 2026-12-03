@@ -133,7 +133,7 @@ A regra do §6 do plano aparece na tabela:
 
 Cobertura depois deste PR: as 7 trilhas com walkthrough têm entre 16% e 48% dos nós com ícone (`go run ./cmd/cobertura`).
 
-## 5. PR 4 — Spike "2.5D leve" (§3.4): **aguarda decisão do Julio**
+## 5. PR 4 — Spike "2.5D leve" (§3.4)
 
 Tudo do spike está em `spikes/icones-25d/`, fora do build e do CI: o README com as medidas, as capturas lado a lado em desktop e 360 px, `resultados.json` e o código que mede. O resumo:
 
@@ -146,9 +146,9 @@ Tudo do spike está em `spikes/icones-25d/`, fora do build e do CI: o README com
 
 **Recomendação: A.** A B esconde a direção de setas, que é informação. Consertar exigiria mexer nas âncoras das arestas, o que a §3.3 do plano proíbe, e a profundidade quase não aparece no tema escuro. Sem decisão, fica a A, já em produção.
 
-Decisão do Julio: _pendente_.
+Decisão do Julio: **A**, decidido em 01/dez/2026: a face da B cobre a ponta das setas que chegam pela direita ou por baixo, e a direção é informação.
 
-Merge do #197 em 27 nov 2026, sem uma escolha registrada entre A e B. Pelo plano, vale a **A**; a decisão continua aberta para o Julio.
+Merge do #197 em 27 nov 2026, sem uma escolha registrada entre A e B; a decisão veio em 01/dez/2026 (acima) e é definitiva. `spikes/icones-25d/` fica como registro (README, medidas e capturas), fora do build.
 
 ## 6. PR 5 — Ícones nos diagramas dos marcos com walkthrough e convenção no README (§3.5, itens 2 e 3)
 

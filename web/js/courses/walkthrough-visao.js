@@ -6,11 +6,6 @@ import { label } from './diagram-svg.js';
 import { camera } from './diagram-camera.js';
 import { fitViewBox } from './diagram.js';
 
-// Inline, the drawing shrinks to its column instead of scrolling, and it is
-// always under 80% of its natural size, the desktop's two columns included
-// (AUDITORIA-player-camera.md, §7). The camera starts below half of it,
-// where a label stops being read; Ampliar keeps the player's rule.
-const ENCOLHE = 0.5;
 const cams = new WeakMap();
 const vistas = new WeakMap(); // area → [svg, focus]
 
@@ -47,7 +42,7 @@ export function light(svg, e, move, speed, box) {
   // One camera per drawing, and only the shown drawing's "Seguir o passo"
   // in the box: each layer and view keeps its own.
   let c = cams.get(svg);
-  if (!c) cams.set(svg, (c = camera(svg, box, ENCOLHE)));
+  if (!c) cams.set(svg, (c = camera(svg, box)));
   box.querySelectorAll('.diagrama-seguir').forEach((b) => b !== c.seguir && b.remove());
   if (!c.seguir.isConnected) box.insertBefore(c.seguir, box.lastChild);
   const ends = [e.de, e.para].map((id) => `[data-id="${id}"], [data-part="${id}"]`).join(', ');

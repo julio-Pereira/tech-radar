@@ -1502,6 +1502,7 @@
    the figure does not jump from step to step. */
 .diagrama-svg.diagrama-camera { width: 100%; min-width: 0; max-width: 100%; height: 15rem; touch-action: none; cursor: grab; }
 .diagrama-dialogo .diagrama-svg.diagrama-camera { height: 100%; max-width: none; }
+.diagrama-dialogo .diagrama-svg.diagrama-inteiro { width: 100%; height: 100%; max-width: none; }
 /* Width classes set by diagram.js: never wider than the natural size,
    never narrower than 80% of it (then the figure scrolls). */
 .diagrama-svg { display: block; width: 100%; height: auto; margin: 0 auto; }
@@ -2081,10 +2082,14 @@ a.diagrama-conceito.conceito-retorno .diagrama-no-caixa { stroke: var(--accent-h
 .wt-linha-on::before { content: "▸ "; }
 .wt-linha:not(.wt-linha-on)::before { content: "  "; }
 
+/* Fechamento 1.8/1.9: on the desktop the view takes the whole column, with
+   the card, controls, metrics and prose under it. Measured against the
+   3fr/2fr columns it replaced, all 7 walkthroughs (both views) read whole
+   without the camera, against 5 of 14 (AUDITORIA-player-camera.md, §8).
+   The height keeps the event card on screen at 1280x800. */
 @media (min-width: 769px) {
-  .wt { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: start; }
-  .wt-area { max-height: 70vh; }
-  .wt-area .diagrama-svg { max-height: 66vh; }
+  .wt-area { max-height: 54vh; }
+  .wt-area .diagrama-svg { max-height: 50vh; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .wt-entra { animation: wt-entra 0.35s ease-out; }

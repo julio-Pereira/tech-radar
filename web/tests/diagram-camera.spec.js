@@ -5,10 +5,12 @@
 // animacao, in the plan's four viewports, inline and in Ampliar, every
 // element of the step's focus must lie inside the visible area. The focus
 // is derived here on its own, from the compiled spec, not read back from
-// the player.
+// the player. And where the camera is off, the whole drawing reads: its
+// smallest label renders at 10 px or more (helpers/legivel.js).
 const { test, expect } = require('@playwright/test');
 const fs = require('fs');
 const path = require('path');
+const { legivel } = require('./helpers/legivel');
 
 const dataDir = path.join(__dirname, '..', 'data');
 const diagramDir = path.join(dataDir, 'diagramas');
@@ -74,7 +76,7 @@ test('the build produced animated diagrams, each cited by a milestone', () => {
 
 for (const [w, h] of VIEWPORTS) {
   for (const { slug, d, marco } of animados) {
-    test(`${slug}/${d.id} a ${w}x${h}: o foco de todo passo fica na área visível, inline e no Ampliar`, async ({ page, browserName }) => {
+    test(`${slug}/${d.id} a ${w}x${h}: o foco de todo passo fica na área visível e, sem câmera, o desenho é legível, inline e no Ampliar`, async ({ page, browserName }) => {
       test.skip(browserName !== 'chromium' && `${w}x${h}` !== CROSS_ENGINE_VIEWPORT, `matriz completa só no Chromium; neste motor, só ${CROSS_ENGINE_VIEWPORT}`);
       // Instant camera: the test checks where it lands, not the easing.
       await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -89,6 +91,7 @@ for (const [w, h] of VIEWPORTS) {
         if (k) await fig.locator('.diagrama-player-proximo').click();
         await expect(fig.locator('.diagrama-player-posicao')).toHaveText(`passo ${k + 1} de ${d.animacao.length}`);
         problems.push(...(await outside(svg, '.diagrama-area', focusOf(d, k))).map((p) => `inline passo ${k + 1}: ${p}`));
+        problems.push(...(await legivel(svg, `inline passo ${k + 1}`)));
       }
       await fig.locator('.diagrama-ampliar').click();
       const dialog = page.locator('dialog.diagrama-dialogo');
@@ -99,6 +102,7 @@ for (const [w, h] of VIEWPORTS) {
         if (k) await dialog.locator('.diagrama-player-proximo').click();
         await expect(dialog.locator('.diagrama-player-posicao')).toHaveText(`passo ${k + 1} de ${d.animacao.length}`);
         problems.push(...(await outside(zsvg, '.diagrama-dialogo-area', focusOf(d, k))).map((p) => `Ampliar passo ${k + 1}: ${p}`));
+        problems.push(...(await legivel(zsvg, `Ampliar passo ${k + 1}`)));
       }
       expect(problems).toEqual([]);
     });
