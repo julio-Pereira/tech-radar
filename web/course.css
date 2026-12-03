@@ -1994,14 +1994,12 @@ a.diagrama-conceito.conceito-retorno .diagrama-no-caixa { stroke: var(--accent-h
   gap: 0.4rem;
 }
 /* A short viewport: the site header is not sticky there (style.css), so
-   what stuck below it sticks to the top. On one column the view is taller
-   than the screen and, sticky, covered the card: it scrolls instead. */
+   what stuck below it sticks to the top. The walkthrough is one column at
+   every width now, and its view, taller than the screen, covered the card
+   when sticky: it scrolls instead. */
 @media (max-height: 479px) {
-  .wt-visao { top: 0; }
-  .desvio-banner { top: 0.5rem; }
-}
-@media (max-height: 479px) and (max-width: 768px) {
   .wt-visao { position: static; }
+  .desvio-banner { top: 0.5rem; }
 }
 .wt-trilha ol { display: flex; flex-wrap: wrap; gap: 0.3rem; list-style: none; margin: 0; padding: 0; font-size: 0.8rem; color: var(--text-muted); }
 .wt-trilha li + li::before { content: "/ "; }

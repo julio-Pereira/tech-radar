@@ -443,6 +443,10 @@ Escala e menor rótulo do desenho inteiro, sem câmera, nas duas visões de cada
   - o cartão do evento termina dentro da tela, com a figura no topo, logo abaixo do cabeçalho fixo;
   - a câmera fica desligada.
 
+**Dois ajustes que a largura total pediu, achados pela suíte completa:**
+- **Altura < 480 px.** A 844×390 a visão fixa ficava em cima do cartão, porque a regra do §7 que a tirava do `sticky` só valia até 768 px de largura, quando havia colunas acima disso. Agora o walkthrough tem uma coluna em toda largura, e abaixo de 480 px de altura a visão rola com a página em qualquer largura. `cabecalho.spec.js` cobre o caso.
+- **`dd-wt-2pc`.** Desenhado a 1,1× no desktop, o rótulo "voto / decisão?" (banco → coordenador) passou a encostar em "decide à mão" (plantonistas → banco), acima do limiar de sobreposição de `walkthrough.spec.js`. Com a escala de 0,78 das colunas, o encontro ficava abaixo do limiar. O rótulo foi para `rotulo_em: 0.7`, como no `ae-saga` (#214). Isso é conteúdo dentro do esquema existente.
+
 **Efeito colateral, aceito.** Numa coluna só, a visão fixa (`sticky`) cobre o alto da tela enquanto o leitor rola a prosa da etapa, como já acontecia no celular em retrato. Com as colunas, a prosa corria ao lado da visão.
 
 ### 8.3 Orçamento por rota

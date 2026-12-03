@@ -18,7 +18,9 @@ nos:
 arestas:
   - { de: coord, para: banco, rotulo: "prepare" }
   - { de: coord, para: fila, rotulo: "prepare" }
-  - { de: banco, para: coord, rotulo: "voto / decisão?" }
+  # rotulo_em: off the middle, where "decide à mão" (plantao → banco) sits
+  # under it once the view is drawn at 1:1 or more (desktop, full width).
+  - { de: banco, para: coord, rotulo: "voto / decisão?", rotulo_em: 0.7 }
   - { de: fila, para: coord, rotulo: "voto" }
   - { de: outro, para: banco, rotulo: "débito" }
   - { de: plantao, para: banco, rotulo: "decide à mão" }
