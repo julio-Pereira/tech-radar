@@ -13,12 +13,12 @@ grupos:
   - { id: red, rotulo: "RED · o que o cliente sente", col: 0, row: 0, cols: 3, rows: 1 }
   - { id: use, rotulo: "USE · o que está limitando", col: 0, row: 1, cols: 3, rows: 1 }
 nos:
-  - { id: gateway, rotulo: "pix-gateway", grupo: red, col: 0, row: 0, papel: destaque }
-  - { id: ledger, rotulo: "ledger-core", grupo: red, col: 1, row: 0 }
-  - { id: consumidor, rotulo: "consumidor de pagamentos", grupo: red, col: 2, row: 0 }
-  - { id: cpu, rotulo: "CPU do pod", grupo: use, col: 0, row: 1 }
-  - { id: pool, rotulo: "pool Hikari", grupo: use, col: 1, row: 1 }
-  - { id: lag, rotulo: "lag por partição", grupo: use, col: 2, row: 1 }
+  - { id: gateway, rotulo: "pix-gateway", grupo: red, col: 0, row: 0, papel: destaque, icone: servico }
+  - { id: ledger, rotulo: "ledger-core", grupo: red, col: 1, row: 0, icone: servico }
+  - { id: consumidor, rotulo: "consumidor de pagamentos", grupo: red, col: 2, row: 0, icone: servico }
+  - { id: cpu, rotulo: "CPU do pod", grupo: use, col: 0, row: 1, icone: plataforma }
+  - { id: pool, rotulo: "pool Hikari", grupo: use, col: 1, row: 1, icone: banco }
+  - { id: lag, rotulo: "lag por partição", grupo: use, col: 2, row: 1, icone: fila }
 arestas:
   - { de: gateway, para: ledger, rotulo: "débito" }
   - { de: gateway, para: cpu }

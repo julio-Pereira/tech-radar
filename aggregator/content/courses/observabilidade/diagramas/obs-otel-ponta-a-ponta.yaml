@@ -11,19 +11,19 @@ descricao: >
 grupos:
   - { id: backends, rotulo: "backends", col: 2, row: 0, cols: 1, rows: 3 }
 nos:
-  - { id: gateway, rotulo: "pix-gateway (SDK)", col: 0, row: 0 }
-  - { id: ledger, rotulo: "ledger-core (SDK)", col: 0, row: 2 }
-  - { id: collector, rotulo: "Collector", col: 1, row: 1, papel: destaque }
-  - { id: tempo, rotulo: "Tempo (traces)", grupo: backends, col: 2, row: 0 }
-  - { id: prometheus, rotulo: "Prometheus (métricas)", grupo: backends, col: 2, row: 1 }
-  - { id: loki, rotulo: "Loki (logs)", grupo: backends, col: 2, row: 2 }
-  - { id: grafana, rotulo: "Grafana", col: 3, row: 1 }
+  - { id: gateway, rotulo: "pix-gateway (SDK)", col: 0, row: 0, icone: servico }
+  - { id: ledger, rotulo: "ledger-core (SDK)", col: 0, row: 2, icone: servico }
+  - { id: collector, rotulo: "Collector", col: 1, row: 1, papel: destaque, icone: plataforma }
+  - { id: tempo, rotulo: "Tempo", grupo: backends, col: 2, row: 0, icone: banco }
+  - { id: prometheus, rotulo: "Prometheus", grupo: backends, col: 2, row: 1, icone: banco }
+  - { id: loki, rotulo: "Loki", grupo: backends, col: 2, row: 2, icone: banco }
+  - { id: grafana, rotulo: "Grafana", col: 3, row: 1, icone: servico }
 arestas:
   - { de: gateway, para: collector, rotulo: "OTLP" }
   - { de: ledger, para: collector, rotulo: "OTLP" }
-  - { de: collector, para: tempo }
-  - { de: collector, para: prometheus }
-  - { de: collector, para: loki }
+  - { de: collector, para: tempo, rotulo: "traces" }
+  - { de: collector, para: prometheus, rotulo: "métricas" }
+  - { de: collector, para: loki, rotulo: "logs" }
   - { de: grafana, para: tempo, estilo: tracejada }
   - { de: grafana, para: prometheus, rotulo: "consulta", estilo: tracejada }
   - { de: grafana, para: loki, estilo: tracejada }
