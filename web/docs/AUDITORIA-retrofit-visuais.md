@@ -177,6 +177,17 @@ diagrama.
 
 O diagrama não tem `indicadores` (nenhum valor com fonte no marco) nem `foco`.
 
+**Correção depois do merge (#221).** Com o glifo de natureza e a folga da animação, `pg-med` ficou
+com 1205 px de largura natural, acima do teto de 1100 px. O aviso do build passou despercebido no
+PR. O diagrama foi rearranjado em 3 colunas, sem encurtar os nomes descritivos que o `PROJETO.md`
+registra:
+
+- primeira linha: notificado, bloqueio e rastreio;
+- segunda linha: análise, abaixo do rastreio;
+- terceira linha: os dois desfechos.
+
+Os estados, as transições e a animação não mudaram.
+
 ### Pedidos ao player
 
 Nenhum.
