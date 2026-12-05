@@ -9,10 +9,10 @@ descricao: >
   com commit no Postgres. Só então fecha o pool de conexões e o processo sai, antes do
   terminationGracePeriodSeconds. Nenhuma transação Pix é cortada no meio.
 participantes:
-  - { id: k8s, rotulo: "Kubernetes", papel: externo }
-  - { id: svc, rotulo: "Service (endpoints)" }
-  - { id: gw, rotulo: "pix-gateway", papel: destaque }
-  - { id: pg, rotulo: "Postgres" }
+  - { id: k8s, rotulo: "Kubernetes", papel: externo, icone: plataforma }
+  - { id: svc, rotulo: "Service (endpoints)", icone: rede }
+  - { id: gw, rotulo: "pix-gateway", papel: destaque, icone: servico }
+  - { id: pg, rotulo: "Postgres", icone: banco }
 mensagens:
   - { de: k8s, para: gw, rotulo: "SIGTERM", nota: "depois do preStop" }
   - { de: gw, para: gw, rotulo: "readiness: fora de serviço" }

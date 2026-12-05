@@ -9,9 +9,9 @@ descricao: >
   devolve 201 com o mesmo paymentId de A. Se A tivesse falhado, a chave sumiria e B
   processaria normalmente.
 participantes:
-  - { id: a, rotulo: "requisição A (chave K)" }
-  - { id: pg, rotulo: "Postgres", papel: destaque, conceito: idempotency-key }
-  - { id: b, rotulo: "requisição B (chave K)" }
+  - { id: a, rotulo: "requisição A (chave K)", icone: cliente }
+  - { id: pg, rotulo: "Postgres", papel: destaque, conceito: idempotency-key, icone: banco }
+  - { id: b, rotulo: "requisição B (chave K)", icone: cliente }
 mensagens:
   - { de: a, para: pg, rotulo: "INSERT K", nota: "K reservada; tx A aberta" }
   - { de: b, para: pg, rotulo: "INSERT K", nota: "bloqueado, esperando tx A" }

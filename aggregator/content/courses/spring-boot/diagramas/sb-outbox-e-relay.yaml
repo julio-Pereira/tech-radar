@@ -10,11 +10,11 @@ descricao: >
 grupos:
   - { id: tx, rotulo: "uma transação", col: 1, row: 0, cols: 1, rows: 2 }
 nos:
-  - { id: initiate, rotulo: "initiate()", col: 0, row: 0, papel: destaque }
-  - { id: payments, rotulo: "payments", grupo: tx, col: 1, row: 0 }
-  - { id: outbox, rotulo: "outbox", grupo: tx, col: 1, row: 1, conceito: outbox }
-  - { id: relay, rotulo: "relay (500 ms)", col: 2, row: 1 }
-  - { id: kafka, rotulo: "Kafka", col: 2, row: 2, papel: externo }
+  - { id: initiate, rotulo: "initiate()", col: 0, row: 0, papel: destaque, icone: servico }
+  - { id: payments, rotulo: "payments", grupo: tx, col: 1, row: 0, icone: banco }
+  - { id: outbox, rotulo: "outbox", grupo: tx, col: 1, row: 1, conceito: outbox, icone: banco }
+  - { id: relay, rotulo: "relay (500 ms)", col: 2, row: 1, icone: job }
+  - { id: kafka, rotulo: "Kafka", col: 2, row: 2, papel: externo, icone: fila }
 arestas:
   - { de: initiate, para: payments, rotulo: "INSERT" }
   - { de: initiate, para: outbox, rotulo: "INSERT, mesma tx" }
