@@ -9,10 +9,10 @@ descricao: >
   uma finalidade numa data. A validade é parâmetro configurável: confira o texto vigente. Os
   status do lado da transmissora estão em open-finance-brasil/04.
 estados:
-  - { id: autorizado, rotulo: "AUTORIZADO", col: 0, row: 0, papel: destaque }
-  - { id: renovado, rotulo: "RENOVADO", col: 1, row: 1 }
-  - { id: expirado, rotulo: "EXPIRADO", col: 2, row: 0 }
-  - { id: revogado, rotulo: "REVOGADO", col: 2, row: 1 }
+  - { id: autorizado, rotulo: "AUTORIZADO", col: 0, row: 0, papel: destaque, natureza: sucesso }
+  - { id: renovado, rotulo: "RENOVADO", col: 1, row: 1, natureza: sucesso }
+  - { id: expirado, rotulo: "EXPIRADO", col: 2, row: 0, natureza: falha }
+  - { id: revogado, rotulo: "REVOGADO", col: 2, row: 1, natureza: falha }
 inicial: autorizado
 finais: [expirado, revogado]
 transicoes:

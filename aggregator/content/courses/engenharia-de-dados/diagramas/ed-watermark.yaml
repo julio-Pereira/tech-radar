@@ -8,9 +8,9 @@ descricao: >
   que chega às 14h40 não é descartado em silêncio: vira uma correção auditável do agregado já
   publicado.
 estados:
-  - { id: aberta, rotulo: "ABERTA", col: 0, row: 0 }
-  - { id: publicada, rotulo: "FECHADA E PUBLICADA", col: 1, row: 0, papel: destaque }
-  - { id: corrigida, rotulo: "CORRIGIDA", col: 2, row: 0 }
+  - { id: aberta, rotulo: "ABERTA", col: 0, row: 0, natureza: neutro }
+  - { id: publicada, rotulo: "FECHADA E PUBLICADA", col: 1, row: 0, papel: destaque, natureza: sucesso }
+  - { id: corrigida, rotulo: "CORRIGIDA", col: 2, row: 0, natureza: sucesso }
 inicial: aberta
 transicoes:
   - { de: aberta, para: aberta, evento: "evento no prazo" }

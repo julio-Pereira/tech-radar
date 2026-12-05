@@ -8,9 +8,9 @@ descricao: >
   backoff próprio. A sobreposição traz duplicatas, removidas pela chave de negócio, e só no fim a
   nova marca d'água é gravada.
 participantes:
-  - { id: ing, rotulo: "ingestor", papel: destaque }
-  - { id: tx, rotulo: "transmissora", papel: externo }
-  - { id: estado, rotulo: "marca d'água" }
+  - { id: ing, rotulo: "ingestor", papel: destaque, icone: job }
+  - { id: tx, rotulo: "transmissora", papel: externo, icone: instituicao }
+  - { id: estado, rotulo: "marca d'água", icone: banco }
 mensagens:
   - { de: ing, para: estado, rotulo: "lê: 10h00", tipo: sync }
   - { de: ing, para: tx, rotulo: "desde 9h55", tipo: sync, nota: "sobreposição de 5 min" }
@@ -22,3 +22,18 @@ mensagens:
   - { de: tx, para: ing, rotulo: "página 2, fim", tipo: reply }
   - { de: ing, para: ing, rotulo: "dedup por chave", tipo: sync }
   - { de: ing, para: estado, rotulo: "grava: 10h15", tipo: sync }
+animacao:
+  - legenda: "O ingestor lê a marca d'água da última coleta bem-sucedida: 10h00"
+    ate: 1
+  - legenda: "Pede o que mudou desde 9h55: a sobreposição pega o registro das 9h58 visto às 10h01"
+    ate: 2
+  - legenda: "As páginas vêm por cursor, um token opaco que aponta de onde continuar"
+    ate: 4
+  - legenda: "Um 429 com Retry-After de 30 s é respeitado exatamente, sem backoff próprio"
+    ate: 6
+  - legenda: "Passada a espera, o mesmo cursor retoma a coleta até a última página"
+    ate: 8
+  - legenda: "A sobreposição traz duplicatas, removidas pela chave de negócio"
+    ate: 9
+  - legenda: "Só no fim, com a coleta completa, a nova marca d'água é gravada"
+    ate: 10
