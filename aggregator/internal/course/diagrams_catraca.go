@@ -9,9 +9,10 @@ import "strings"
 // diagram needs a natureza. It is content validation in the compiler, not a
 // player feature, so it fits the player freeze of 01/dez/2026.
 var trilhasComCoberturaCompleta = map[string]bool{
-	"open-finance-brasil":     true,
-	"ledger-e-contabilidade":  true,
-	"pagamentos-e-liquidacao": true,
+	"conectividade-multicloud": true,
+	"open-finance-brasil":      true,
+	"ledger-e-contabilidade":   true,
+	"pagamentos-e-liquidacao":  true,
 }
 
 // coberturaCompleta lists what a diagram of a ratcheted track still lacks

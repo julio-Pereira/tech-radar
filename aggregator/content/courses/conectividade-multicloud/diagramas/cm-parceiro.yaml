@@ -8,11 +8,11 @@ descricao: >
   desligamento remove rota, filtro, regra, DNS, segredo e certificado, e um teste prova que o
   parceiro ficou inalcançável.
 estados:
-  - { id: proposto, rotulo: "PROPOSTO", col: 0, row: 0 }
-  - { id: contratado, rotulo: "CONTRATADO", col: 1, row: 0 }
-  - { id: conectado, rotulo: "CONECTADO", col: 2, row: 0, papel: destaque }
-  - { id: revisao, rotulo: "EM REVISÃO", col: 2, row: 1 }
-  - { id: desligado, rotulo: "DESLIGADO", col: 1, row: 1 }
+  - { id: proposto, rotulo: "PROPOSTO", col: 0, row: 0, natureza: neutro }
+  - { id: contratado, rotulo: "CONTRATADO", col: 1, row: 0, natureza: neutro }
+  - { id: conectado, rotulo: "CONECTADO", col: 2, row: 0, papel: destaque, natureza: neutro }
+  - { id: revisao, rotulo: "EM REVISÃO", col: 2, row: 1, natureza: neutro }
+  - { id: desligado, rotulo: "DESLIGADO", col: 1, row: 1, natureza: sucesso }
 inicial: proposto
 transicoes:
   - { de: proposto, para: contratado, evento: "contrato mínimo ok" }

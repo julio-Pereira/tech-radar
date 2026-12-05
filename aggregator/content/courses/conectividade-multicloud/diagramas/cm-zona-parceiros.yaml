@@ -10,14 +10,14 @@ descricao: >
 grupos:
   - { id: zona, rotulo: "zona de parceiros", col: 1, row: 0, cols: 2, rows: 1 }
 nos:
-  - { id: ledger, rotulo: "ledger-core", col: 0, row: 0 }
-  - { id: fw, rotulo: "firewall: nega tudo", grupo: zona, col: 1, row: 0, papel: destaque }
-  - { id: borda, rotulo: "borda Azure: /28", grupo: zona, col: 2, row: 0 }
-  - { id: fcr, rotulo: "FCR: filtro", col: 3, row: 0 }
-  - { id: corp, rotulo: "rede corporativa", col: 0, row: 1 }
-  - { id: api, rotulo: "API de score", col: 1, row: 1, papel: externo }
-  - { id: cr, rotulo: "Cloud Router: /28", col: 2, row: 1 }
-  - { id: pb, rotulo: "parceiro B", col: 3, row: 1, papel: externo }
+  - { id: ledger, rotulo: "ledger-core", col: 0, row: 0, icone: servico }
+  - { id: fw, rotulo: "firewall: nega tudo", grupo: zona, col: 1, row: 0, papel: destaque, icone: gateway }
+  - { id: borda, rotulo: "borda Azure: /28", grupo: zona, col: 2, row: 0, icone: rede }
+  - { id: fcr, rotulo: "FCR: filtro", col: 3, row: 0, icone: rede }
+  - { id: corp, rotulo: "rede corporativa", col: 0, row: 1, icone: rede }
+  - { id: api, rotulo: "API de score", col: 1, row: 1, papel: externo, icone: servico }
+  - { id: cr, rotulo: "Cloud Router: /28", col: 2, row: 1, icone: rede }
+  - { id: pb, rotulo: "parceiro B", col: 3, row: 1, papel: externo, icone: instituicao }
 arestas:
   - { de: ledger, para: fw }
   - { de: fw, para: borda }

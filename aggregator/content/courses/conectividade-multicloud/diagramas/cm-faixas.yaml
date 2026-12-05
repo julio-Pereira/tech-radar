@@ -11,11 +11,11 @@ grupos:
   - { id: vnet, rotulo: "VNet 10.0.0.0/16", col: 0, row: 0, cols: 1, rows: 1 }
   - { id: vpc, rotulo: "VPC fornecedor 10.0.0.0/16", col: 2, row: 0, cols: 1, rows: 1 }
 nos:
-  - { id: ledger, rotulo: "ledger-core", grupo: vnet, col: 0, row: 0 }
-  - { id: nat, rotulo: "NAT na borda", col: 1, row: 0, papel: destaque }
-  - { id: api, rotulo: "API de score", grupo: vpc, col: 2, row: 0, papel: externo }
-  - { id: visto, rotulo: "fornecedor: 100.64.10.0/28", col: 1, row: 1 }
-  - { id: vemos, rotulo: "fin-platform: 100.64.20.0/28", col: 2, row: 1 }
+  - { id: ledger, rotulo: "ledger-core", grupo: vnet, col: 0, row: 0, icone: servico }
+  - { id: nat, rotulo: "NAT na borda", col: 1, row: 0, papel: destaque, icone: rede }
+  - { id: api, rotulo: "API de score", grupo: vpc, col: 2, row: 0, papel: externo, icone: servico }
+  - { id: visto, rotulo: "fornecedor: 100.64.10.0/28", col: 1, row: 1, icone: rede }
+  - { id: vemos, rotulo: "fin-platform: 100.64.20.0/28", col: 2, row: 1, icone: rede }
 arestas:
   - { de: ledger, para: nat, rotulo: "→ 100.64.10.5" }
   - { de: nat, para: api, rotulo: "traduz" }

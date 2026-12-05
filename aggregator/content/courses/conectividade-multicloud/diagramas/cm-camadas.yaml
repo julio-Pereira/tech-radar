@@ -8,11 +8,11 @@ descricao: >
   Na borda Google, o HA VPN decifra o ESP e entrega o TLS intacto à API, que valida o certificado e
   responde pelo mesmo caminho. Se o túnel cai, o tráfego para, em vez de seguir em claro.
 participantes:
-  - { id: ledger, rotulo: "ledger-core" }
-  - { id: vpnaz, rotulo: "VPN Gateway (Azure)" }
-  - { id: fcr, rotulo: "FCR", papel: destaque }
-  - { id: vpngc, rotulo: "HA VPN (Google)" }
-  - { id: api, rotulo: "API de score", papel: externo }
+  - { id: ledger, rotulo: "ledger-core", icone: servico }
+  - { id: vpnaz, rotulo: "VPN Gateway (Azure)", icone: rede }
+  - { id: fcr, rotulo: "FCR", papel: destaque, icone: rede }
+  - { id: vpngc, rotulo: "HA VPN (Google)", icone: rede }
+  - { id: api, rotulo: "API de score", papel: externo, icone: servico }
 mensagens:
   - { de: ledger, para: api, rotulo: "handshake mTLS", tipo: sync, nota: "certificado do cliente" }
   - { de: ledger, para: vpnaz, rotulo: "HTTP dentro de TLS", tipo: sync, nota: "o CPF já vai cifrado" }
