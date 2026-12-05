@@ -9,13 +9,22 @@ descricao: >
   para destinos permitidos. Regex na URL não basta, porque o DNS pode mudar entre a
   validação e a chamada e um redirect contorna a checagem.
 participantes:
-  - { id: parceiro, rotulo: "parceiro (atacante)", papel: externo }
-  - { id: gateway, rotulo: "pix-gateway", papel: destaque }
-  - { id: egress, rotulo: "egress allowlist" }
-  - { id: metadados, rotulo: "metadados da nuvem" }
+  - { id: parceiro, rotulo: "parceiro (atacante)", papel: externo, icone: instituicao }
+  - { id: gateway, rotulo: "pix-gateway", papel: destaque, icone: servico }
+  - { id: egress, rotulo: "egress allowlist", icone: rede }
+  - { id: metadados, rotulo: "metadados da nuvem", icone: plataforma }
 mensagens:
   - { de: parceiro, para: gateway, rotulo: "cadastra o callback", nota: "aponta para 169.254.169.254" }
   - { de: gateway, para: metadados, rotulo: "POST no callback", nota: "sem allowlist: o servidor chama" }
   - { de: metadados, para: gateway, rotulo: "credencial da instância", tipo: reply }
   - { de: gateway, para: egress, rotulo: "POST no callback", nota: "com allowlist na rede" }
   - { de: egress, para: gateway, rotulo: "bloqueado", tipo: reply, nota: "destino fora da lista" }
+animacao:
+  - legenda: "O parceiro cadastra um callback que aponta para 169.254.169.254"
+    ate: 1
+  - legenda: "Sem allowlist, o próprio servidor chama o callback de dentro da rede"
+    ate: 2
+  - legenda: "O endpoint de metadados devolve a credencial da instância"
+    ate: 3
+  - legenda: "Com egress allowlist na rede, a mesma chamada não sai: destino fora da lista"
+    ate: 5

@@ -9,11 +9,11 @@ descricao: >
   chave é revogada de emergência, por um playbook escrito antes, e o relógio de exposição
   começou no vazamento, não na descoberta.
 estados:
-  - { id: gerada, rotulo: "gerada", col: 0, row: 0 }
-  - { id: ativa, rotulo: "ativa: assina", col: 1, row: 0, papel: destaque }
-  - { id: verifica, rotulo: "n-1: só verifica", col: 2, row: 0 }
-  - { id: destruida, rotulo: "destruída", col: 3, row: 0 }
-  - { id: revogada, rotulo: "revogada", col: 1, row: 1 }
+  - { id: gerada, rotulo: "gerada", col: 0, row: 0, natureza: neutro }
+  - { id: ativa, rotulo: "ativa: assina", col: 1, row: 0, papel: destaque, natureza: neutro }
+  - { id: verifica, rotulo: "n-1: só verifica", col: 2, row: 0, natureza: neutro }
+  - { id: destruida, rotulo: "destruída", col: 2, row: 1, natureza: sucesso }
+  - { id: revogada, rotulo: "revogada", col: 1, row: 1, natureza: falha }
 inicial: gerada
 finais: [destruida, revogada]
 transicoes:
@@ -21,3 +21,18 @@ transicoes:
   - { de: ativa, para: verifica, evento: "rotação" }
   - { de: verifica, para: destruida, evento: "tokens expiraram" }
   - { de: ativa, para: revogada, evento: "vazou" }
+animacao:
+  - legenda: "A chave é gerada"
+    atual: gerada
+  - legenda: "Publicada, ela passa a assinar"
+    atual: ativa
+    transicao: { de: gerada, para: ativa }
+  - legenda: "Na rotação, a nova assina e esta só verifica os tokens em voo, pelo kid"
+    atual: verifica
+    transicao: { de: ativa, para: verifica }
+  - legenda: "Expirados os tokens assinados por ela, a chave antiga é destruída"
+    atual: destruida
+    transicao: { de: verifica, para: destruida }
+  - legenda: "Outro caminho: a chave vaza e é revogada de emergência, pelo playbook"
+    atual: revogada
+    transicao: { de: ativa, para: revogada }
