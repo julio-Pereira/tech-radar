@@ -9,9 +9,9 @@ descricao: >
   honesto de read-your-own-writes é, logo após o comando, ler essa tela do modelo de
   escrita, só por alguns segundos.
 participantes:
-  - { id: cliente, rotulo: "cliente", papel: externo }
-  - { id: escrita, rotulo: "modelo de escrita", papel: destaque }
-  - { id: projecao, rotulo: "projeção do extrato" }
+  - { id: cliente, rotulo: "cliente", papel: externo, icone: cliente }
+  - { id: escrita, rotulo: "modelo de escrita", papel: destaque, icone: servico }
+  - { id: projecao, rotulo: "projeção do extrato", icone: banco }
 mensagens:
   - { de: cliente, para: escrita, rotulo: "pagar" }
   - { de: escrita, para: escrita, rotulo: "commit" }
