@@ -9,10 +9,10 @@ descricao: >
   preventivo e separado do MED, que começa depois do crédito, a partir da reclamação da vítima.
   Prazo e condições a conferir no regulamento vigente do Pix.
 estados:
-  - { id: recebido, rotulo: "RECEBIDO", col: 0, row: 0 }
-  - { id: cautelar, rotulo: "BLOQUEIO CAUTELAR", col: 1, row: 1, papel: destaque }
-  - { id: liberado, rotulo: "LIBERADO", col: 2, row: 0 }
-  - { id: devolvido, rotulo: "DEVOLVIDO AO PAGADOR", col: 2, row: 1 }
+  - { id: recebido, rotulo: "RECEBIDO", col: 0, row: 0, natureza: neutro }
+  - { id: cautelar, rotulo: "BLOQUEIO CAUTELAR", col: 1, row: 1, papel: destaque, natureza: neutro }
+  - { id: liberado, rotulo: "LIBERADO", col: 2, row: 0, natureza: sucesso }
+  - { id: devolvido, rotulo: "DEVOLVIDO AO PAGADOR", col: 2, row: 1, natureza: falha }
 inicial: recebido
 finais: [liberado, devolvido]
 transicoes:

@@ -9,12 +9,12 @@ descricao: >
   do bloqueio. É reservado a fraude investigada, não a arrependimento de compra. Fluxo
   simplificado; confira estados e prazos no regulamento vigente do Pix.
 estados:
-  - { id: notificado, rotulo: "NOTIFICADO", col: 0, row: 0 }
-  - { id: bloqueio, rotulo: "BLOQUEIO DOS RECURSOS", col: 1, row: 0, papel: destaque }
-  - { id: analise, rotulo: "EM ANÁLISE", col: 2, row: 0 }
-  - { id: devolvido, rotulo: "DEVOLVIDO", col: 3, row: 0 }
-  - { id: liberado, rotulo: "LIBERADO", col: 3, row: 1 }
-  - { id: rastreio, rotulo: "RASTREIO DE FUNDOS", col: 1, row: 1 }
+  - { id: notificado, rotulo: "NOTIFICADO", col: 0, row: 0, natureza: neutro }
+  - { id: bloqueio, rotulo: "BLOQUEIO DOS RECURSOS", col: 1, row: 0, papel: destaque, natureza: neutro }
+  - { id: analise, rotulo: "EM ANÁLISE", col: 2, row: 0, natureza: neutro }
+  - { id: devolvido, rotulo: "DEVOLVIDO", col: 3, row: 0, natureza: falha }
+  - { id: liberado, rotulo: "LIBERADO", col: 3, row: 1, natureza: sucesso }
+  - { id: rastreio, rotulo: "RASTREIO DE FUNDOS", col: 1, row: 1, natureza: externo }
 inicial: notificado
 finais: [devolvido, liberado]
 transicoes:
@@ -24,3 +24,24 @@ transicoes:
   - { de: rastreio, para: analise, evento: "bloqueia adiante" }
   - { de: analise, para: devolvido, evento: "fraude" }
   - { de: analise, para: liberado, evento: "improcedente" }
+animacao:
+  - legenda: "A vítima notifica a fraude ao seu PSP, e o MED começa"
+    atual: notificado
+  - legenda: "O valor ainda disponível na conta de destino fica bloqueado"
+    atual: bloqueio
+    transicao: { de: notificado, para: bloqueio }
+  - legenda: "Com o valor bloqueado, começa a análise formal"
+    atual: analise
+    transicao: { de: bloqueio, para: analise }
+  - legenda: "Fraude confirmada: o Pix é desfeito, e a vítima recebe o que ainda havia"
+    atual: devolvido
+    transicao: { de: analise, para: devolvido }
+  - legenda: "Outro caminho: o valor já saiu, e o rastreio segue às contas seguintes"
+    atual: rastreio
+    transicao: { de: bloqueio, para: rastreio }
+  - legenda: "O rastreio bloqueia adiante, mais lento e mais caro, e a análise retoma"
+    atual: analise
+    transicao: { de: rastreio, para: analise }
+  - legenda: "Reclamação improcedente: o bloqueio é liberado, e o Pix fica como estava"
+    atual: liberado
+    transicao: { de: analise, para: liberado }

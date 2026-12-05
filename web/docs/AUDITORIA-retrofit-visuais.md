@@ -92,6 +92,95 @@ recebe um ícone ou vira registro em "Pedidos ao player":
 - `observabilidade`: `obs-saltos-de-correlacao`, cujos nós são sinais.
 - `kafka`: os 5 estados de `kafka-membro-no-rebalance` ainda estão sem `natureza`.
 
+## `pagamentos-e-liquidacao` (onda 1, aguarda revisão do Julio)
+
+### Re-auditoria
+
+A trilha tem 8 arquivos: 6 diagramas citados por marcos e as 2 camadas do walkthrough
+`pg-um-pix-por-dentro`.
+
+| | Antes | Depois |
+|---|---|---|
+| Ícones (`cmd/cobertura`) | 64% (16/25) | 100% (25/25) |
+| Natureza (`cmd/cobertura`) | 0% (0/10) | 100% (10/10) |
+| Animados (citados por marco) | 2 | 3 |
+
+Ficavam sem ícone 9 nós, em dois diagramas:
+
+- `pg-cartao`: 4 participantes;
+- `pg-fluxos`: 5 nós.
+
+`pg-pix` e as duas camadas do walkthrough já tinham ícones.
+
+### Triagem
+
+| Diagrama | Marco | Tipo | Classe | Motivo |
+|---|---|---|---|---|
+| `pg-fluxos` | 01 | topologia | estático | A lição é a separação entre informação e fundos, visível de uma vez; a diferença de prazo está nos rótulos e na prosa |
+| `pg-pix` | 02 | sequencia | já animado | Confere nos testes da 1.9 |
+| `pg-wt-ecossistema`, `pg-wt-psp` | 02 | topologia | já animado (walkthrough) | Camadas de `pg-um-pix-por-dentro` |
+| `pg-bloqueio-cautelar` | 03 | estados | estático | 4 estados com duas saídas óbvias; a lição (cautelar é preventivo, MED é recuperação) está na tabela da prosa |
+| `pg-med` | 03 | estados | **animar** | O caminho é a lição: bloqueio, análise e desfecho, com o desvio pelo rastreio quando o valor já saiu |
+| `pg-cartao` | 04 | sequencia | já animado | Confere nos testes da 1.9 |
+| `pg-recebiveis` | 05 | fluxo | estático | Pipeline linear seguido da divisão em parcelas; a lição é a soma das linhas |
+
+Resultado: 1 animação nova, no marco 03, que fica com 1 dos 2 animados permitidos. Nenhum
+candidato a walkthrough: os marcos 06 a 10 não têm diagrama, e criar diagramas é autoria, fora
+deste plano.
+
+### Ícones
+
+| Diagrama | Nó | Ícone | Raciocínio |
+|---|---|---|---|
+| `pg-cartao` | lojista | `cliente` | Na figura, é quem inicia a autorização: cliente do adquirente |
+| `pg-cartao` | adquirente, bandeira, emissor | `instituicao` | O tema é o modelo de quatro partes, com uma instituição em cada salto |
+| `pg-fluxos` | PSP do pagador, PSP do recebedor | `instituicao` | Duas instituições trocando a mensagem |
+| `pg-fluxos` | reserva do pagador, reserva do recebedor | `banco` | São contas onde o saldo fica guardado |
+| `pg-fluxos` | liquidação | `plataforma` | A infraestrutura que move os fundos entre as reservas. As reservas é que guardam o saldo, por isso não é `banco` |
+
+### Natureza
+
+**Perspectiva adotada:** a do **Pix**, não a de quem reclama. Um estado em que o Pix é desfeito
+leva `falha`, e o glifo `est-desfeito` diz exatamente isso. Um estado em que o crédito fica de pé
+leva `sucesso`. Vale para os dois diagramas.
+
+**Ponto de revisão:** no MED, "DEVOLVIDO" é o bom desfecho para a vítima, mas aparece em vermelho.
+A alternativa é adotar a perspectiva do processo de reclamação, invertendo as duas naturezas.
+
+| Diagrama | Estado | Natureza | Raciocínio |
+|---|---|---|---|
+| `pg-bloqueio-cautelar` | RECEBIDO | `neutro` | Início do processo, sem espera |
+| `pg-bloqueio-cautelar` | BLOQUEIO CAUTELAR | `neutro` | O recebedor espera **a própria análise**: a saída é uma decisão dele, não um resultado desconhecido a consultar. Por isso não é `indeterminado` |
+| `pg-bloqueio-cautelar` | LIBERADO | `sucesso` | O valor fica disponível ao destinatário |
+| `pg-bloqueio-cautelar` | DEVOLVIDO AO PAGADOR | `falha` | O Pix é desfeito |
+| `pg-med` | NOTIFICADO | `neutro` | Início do processo |
+| `pg-med` | BLOQUEIO DOS RECURSOS | `neutro` | Ação do próprio PSP |
+| `pg-med` | EM ANÁLISE | `neutro` | Análise formal com saída decidida pelo processo. Não é `indeterminado`: nada se perdeu, nada precisa ser consultado |
+| `pg-med` | RASTREIO DE FUNDOS | `externo` | Depende do bloqueio nas contas seguintes, fora da conta de destino |
+| `pg-med` | DEVOLVIDO | `falha` | O Pix é desfeito (ver o ponto de revisão acima) |
+| `pg-med` | LIBERADO | `sucesso` | O crédito original fica de pé |
+
+### Animação de `pg-med` e fontes
+
+Todas as legendas saem do marco 03, do parágrafo do MED antes do diagrama, e da `descricao` do
+diagrama.
+
+| Passo | Legenda | Fonte |
+|---|---|---|
+| 1 | A vítima notifica a fraude ao seu PSP, e o MED começa | "a vítima notifica a fraude ao seu PSP" |
+| 2 | O valor ainda disponível na conta de destino fica bloqueado | "os recursos ainda disponíveis na conta de destino são bloqueados dentro do MED" |
+| 3 | Com o valor bloqueado, começa a análise formal | "uma análise formal ocorre" |
+| 4 | Fraude confirmada: o Pix é desfeito, e a vítima recebe o que ainda havia | "devolução (total ou parcial, conforme o que ainda está disponível)" |
+| 5 | Outro caminho: o valor já saiu, e o rastreio segue às contas seguintes | "rastreio de fundos entre contas, quando o valor já foi movido para além da conta de destino original" |
+| 6 | O rastreio bloqueia adiante, mais lento e mais caro, e a análise retoma | "um processo mais lento e mais caro" e a transição `rastreio → análise` do diagrama |
+| 7 | Reclamação improcedente: o bloqueio é liberado, e o Pix fica como estava | "ou liberação do bloqueio" |
+
+O diagrama não tem `indicadores` (nenhum valor com fonte no marco) nem `foco`.
+
+### Pedidos ao player
+
+Nenhum.
+
 ## `go-fintech` (onda 1, aguarda revisão do Julio)
 
 ### Re-auditoria
