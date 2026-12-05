@@ -8,9 +8,9 @@ descricao: >
   Débito e crédito executam sem transação: se o crédito falha, o débito já está gravado.
   Nenhum erro, nenhum log. A correção é mover applyRefund para outro bean e injetá-lo.
 participantes:
-  - { id: chamador, rotulo: "controller" }
-  - { id: proxy, rotulo: "proxy (CGLIB)" }
-  - { id: bean, rotulo: "RefundService real", papel: destaque }
+  - { id: chamador, rotulo: "controller", icone: servico }
+  - { id: proxy, rotulo: "proxy (CGLIB)", icone: gateway }
+  - { id: bean, rotulo: "RefundService real", papel: destaque, icone: servico }
 mensagens:
   - { de: chamador, para: proxy, rotulo: "processRefund(r)" }
   - { de: proxy, para: bean, rotulo: "processRefund(r)", nota: "sem advice: só delega" }

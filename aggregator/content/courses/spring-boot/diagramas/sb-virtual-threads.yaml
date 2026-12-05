@@ -10,12 +10,28 @@ descricao: >
 grupos:
   - { id: carriers, rotulo: "carriers (≈ núcleos)", col: 0, row: 0, cols: 1, rows: 2 }
 nos:
-  - { id: c1, rotulo: "carrier 1 · roda VT2", grupo: carriers, col: 0, row: 0 }
-  - { id: c2, rotulo: "carrier 2 · roda VT5", grupo: carriers, col: 0, row: 1 }
-  - { id: vt1, rotulo: "VT1 · espera o PSP", col: 1, row: 0, papel: destaque }
-  - { id: prontas, rotulo: "VTs prontas (milhares)", col: 1, row: 1 }
+  - { id: c1, rotulo: "carrier 1 · roda VT2", grupo: carriers, col: 0, row: 0, icone: job }
+  - { id: c2, rotulo: "carrier 2 · roda VT5", grupo: carriers, col: 0, row: 1, icone: job }
+  - { id: vt1, rotulo: "VT1 · espera o PSP", col: 1, row: 0, papel: destaque, icone: job }
+  - { id: prontas, rotulo: "VTs prontas (milhares)", col: 1, row: 1, icone: job }
 arestas:
   - { de: c1, para: vt1, rotulo: "desmonta no I/O" }
   - { de: vt1, para: prontas, rotulo: "I/O voltou" }
   - { de: prontas, para: c1, rotulo: "monta" }
   - { de: prontas, para: c2, rotulo: "monta" }
+animacao:
+  - legenda: "Poucas carriers, threads de plataforma, rodam milhares de virtual threads"
+  - legenda: "A carrier 1 roda a VT1, que chama o PSP"
+    estados: { c1: ativo, vt1: ativo }
+    rotulos: { c1: "carrier 1 · roda VT1" }
+  - legenda: "A VT1 bloqueia no I/O, e a JVM a desmonta da carrier 1"
+    estados: { vt1: inativo }
+    fluxos: [ { de: c1, para: vt1 } ]
+    rotulos: { c1: "carrier 1 · livre" }
+  - legenda: "A carrier livre monta outra virtual thread pronta"
+    fluxos: [ { de: prontas, para: c1 } ]
+    rotulos: { c1: "carrier 1 · roda VT2" }
+  - legenda: "O I/O da VT1 volta: ela fica pronta e será montada em qualquer carrier livre"
+    estados: { vt1: ativo }
+    fluxos: [ { de: vt1, para: prontas }, { de: prontas, para: c1 } ]
+    anotacao: "código bloqueante, escala como assíncrono"

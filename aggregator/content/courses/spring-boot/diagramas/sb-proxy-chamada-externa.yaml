@@ -8,9 +8,9 @@ descricao: >
   volta, o proxy faz commit, ou rollback se uma exceção escapou, e devolve o resultado ao
   chamador. O advice só roda porque a chamada atravessou a fronteira do bean.
 participantes:
-  - { id: chamador, rotulo: "controller" }
-  - { id: proxy, rotulo: "proxy (CGLIB)", papel: destaque }
-  - { id: bean, rotulo: "RefundService real" }
+  - { id: chamador, rotulo: "controller", icone: servico }
+  - { id: proxy, rotulo: "proxy (CGLIB)", papel: destaque, icone: gateway }
+  - { id: bean, rotulo: "RefundService real", icone: servico }
 mensagens:
   - { de: chamador, para: proxy, rotulo: "applyRefund(r)" }
   - { de: proxy, para: proxy, rotulo: "begin tx" }
