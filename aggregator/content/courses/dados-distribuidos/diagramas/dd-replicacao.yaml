@@ -9,12 +9,27 @@ descricao: >
   não vê o pagamento que acabou de fazer: é o read-your-writes quebrado, o mais caro, porque
   leva o cliente a pagar de novo.
 nos:
-  - { id: cliente, rotulo: "cliente", col: 0, row: 1, papel: externo }
-  - { id: leader, rotulo: "leader", col: 1, row: 1, papel: destaque }
-  - { id: sincrona, rotulo: "réplica síncrona", col: 2, row: 0 }
-  - { id: assincrona, rotulo: "réplica assíncrona", col: 2, row: 2 }
+  - { id: cliente, rotulo: "cliente", col: 0, row: 1, papel: externo, icone: cliente }
+  - { id: leader, rotulo: "leader", col: 1, row: 1, papel: destaque, icone: banco }
+  - { id: sincrona, rotulo: "réplica síncrona", col: 2, row: 0, icone: banco }
+  - { id: assincrona, rotulo: "réplica assíncrona", col: 2, row: 2, icone: banco }
 arestas:
   - { de: cliente, para: leader, rotulo: "paga" }
   - { de: leader, para: sincrona, rotulo: "confirma antes" }
   - { de: leader, para: assincrona, rotulo: "WAL depois", estilo: tracejada }
   - { de: cliente, para: assincrona, rotulo: "lê o saldo: velho", via: [{ col: 0, row: 2 }] }
+animacao:
+  - legenda: "Um leader, uma réplica síncrona e uma assíncrona servem o saldo"
+  - legenda: "O cliente paga, e o leader recebe a escrita"
+    estados: { cliente: ativo, leader: destaque }
+    fluxos: [ { de: cliente, para: leader } ]
+  - legenda: "O leader só responde commitado depois que a réplica síncrona confirma"
+    estados: { sincrona: ativo }
+    fluxos: [ { de: leader, para: sincrona } ]
+  - legenda: "A réplica assíncrona recebe o WAL depois e, sob carga, atrasa segundos"
+    estados: { assincrona: inativo }
+    fluxos: [ { de: leader, para: assincrona } ]
+  - legenda: "A leitura do saldo cai na assíncrona atrasada e devolve o saldo velho"
+    estados: { assincrona: falha }
+    fluxos: [ { de: cliente, para: assincrona } ]
+    anotacao: "read-your-writes quebrado"

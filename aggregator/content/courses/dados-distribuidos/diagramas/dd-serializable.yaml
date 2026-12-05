@@ -9,9 +9,9 @@ descricao: >
   10.000, e a transferência é recusada. O custo é abort, não lock, e toda a aplicação
   precisa saber fazer retry.
 participantes:
-  - { id: a, rotulo: "sessão A (6.000)" }
-  - { id: pg, rotulo: "Postgres", papel: destaque }
-  - { id: b, rotulo: "sessão B (6.000)" }
+  - { id: a, rotulo: "sessão A (6.000)", icone: servico }
+  - { id: pg, rotulo: "Postgres", papel: destaque, icone: banco }
+  - { id: b, rotulo: "sessão B (6.000)", icone: servico }
 mensagens:
   - { de: a, para: pg, rotulo: "SELECT sum(uso)" }
   - { de: b, para: pg, rotulo: "SELECT sum(uso)" }
