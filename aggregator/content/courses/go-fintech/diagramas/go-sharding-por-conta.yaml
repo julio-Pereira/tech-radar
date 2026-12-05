@@ -9,13 +9,13 @@ descricao: >
   saldo e o evento no outbox na mesma transação, e no fim uma reconciliação confere que a
   soma dos débitos é igual à soma dos créditos.
 nos:
-  - { id: lote, rotulo: "CSV · 100 mil tx", col: 0, row: 1 }
-  - { id: roteador, rotulo: "fnv32(conta) % 3", col: 1, row: 1, papel: destaque }
-  - { id: w0, rotulo: "worker 0 · contas A, D", col: 2, row: 0 }
-  - { id: w1, rotulo: "worker 1 · contas B, E", col: 2, row: 1 }
-  - { id: w2, rotulo: "worker 2 · contas C, F", col: 2, row: 2 }
-  - { id: banco, rotulo: "saldo + outbox", col: 3, row: 1, conceito: outbox }
-  - { id: reconciliacao, rotulo: "débitos = créditos?", col: 3, row: 2 }
+  - { id: lote, rotulo: "CSV · 100 mil tx", col: 0, row: 1, icone: arquivo }
+  - { id: roteador, rotulo: "fnv32(conta) % 3", col: 1, row: 1, papel: destaque, icone: servico }
+  - { id: w0, rotulo: "w0 · contas A, D", col: 2, row: 0, icone: job }
+  - { id: w1, rotulo: "w1 · contas B, E", col: 2, row: 1, icone: job }
+  - { id: w2, rotulo: "w2 · contas C, F", col: 2, row: 2, icone: job }
+  - { id: banco, rotulo: "saldo + outbox", col: 3, row: 1, conceito: outbox, icone: banco }
+  - { id: reconciliacao, rotulo: "débitos = créditos?", col: 3, row: 2, icone: job }
 arestas:
   - { de: lote, para: roteador }
   - { de: roteador, para: w0, rotulo: "fila 0" }
