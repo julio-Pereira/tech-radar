@@ -8,9 +8,9 @@ descricao: >
   fica meio aberto e deixa passar poucas chamadas de teste. Se elas dão certo, fecha; se
   uma falha, volta a abrir.
 estados:
-  - { id: closed, rotulo: "CLOSED", col: 0, row: 0 }
-  - { id: open, rotulo: "OPEN", col: 1, row: 0, papel: destaque }
-  - { id: half, rotulo: "HALF_OPEN", col: 1, row: 1 }
+  - { id: closed, rotulo: "CLOSED", col: 0, row: 0, natureza: neutro }
+  - { id: open, rotulo: "OPEN", col: 1, row: 0, papel: destaque, natureza: falha }
+  - { id: half, rotulo: "HALF_OPEN", col: 1, row: 1, natureza: externo }
 inicial: closed
 transicoes:
   - { de: closed, para: open, evento: "falha ≥ 50% na janela" }

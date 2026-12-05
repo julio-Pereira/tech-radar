@@ -10,11 +10,11 @@ descricao: >
 grupos:
   - { id: modulith, rotulo: "pix-gateway (Modulith)", col: 0, row: 0, cols: 3, rows: 2 }
 nos:
-  - { id: payments, rotulo: "payments", grupo: modulith, col: 0, row: 0, papel: destaque }
-  - { id: evento, rotulo: "PaymentInitiated", grupo: modulith, col: 1, row: 0 }
-  - { id: antifraud, rotulo: "antifraud (API)", grupo: modulith, col: 2, row: 0 }
-  - { id: audit, rotulo: "audit", grupo: modulith, col: 2, row: 1 }
-  - { id: interno, rotulo: "antifraud.internal", grupo: modulith, col: 1, row: 1 }
+  - { id: payments, rotulo: "payments", grupo: modulith, col: 0, row: 0, papel: destaque, icone: servico }
+  - { id: evento, rotulo: "PaymentInitiated", grupo: modulith, col: 1, row: 0, icone: fila }
+  - { id: antifraud, rotulo: "antifraud (API)", grupo: modulith, col: 2, row: 0, icone: servico }
+  - { id: audit, rotulo: "audit", grupo: modulith, col: 2, row: 1, icone: servico }
+  - { id: interno, rotulo: "antifraud.internal", grupo: modulith, col: 1, row: 1, icone: servico }
 arestas:
   - { de: payments, para: evento, rotulo: "publica" }
   - { de: evento, para: antifraud, rotulo: "escuta" }
