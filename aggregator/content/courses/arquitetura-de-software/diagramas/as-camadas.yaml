@@ -8,10 +8,10 @@ descricao: >
   atravessa camadas só repassando parâmetros, e a camada de passagem, que todo mundo pula
   para ir direto aos dados.
 nos:
-  - { id: apresentacao, rotulo: "apresentação", col: 0, row: 0 }
-  - { id: aplicacao, rotulo: "aplicação", col: 0, row: 1 }
-  - { id: dominio, rotulo: "domínio", col: 0, row: 2, papel: destaque }
-  - { id: dados, rotulo: "dados (SQL)", col: 0, row: 3 }
+  - { id: apresentacao, rotulo: "apresentação", col: 0, row: 0, icone: cliente }
+  - { id: aplicacao, rotulo: "aplicação", col: 0, row: 1, icone: servico }
+  - { id: dominio, rotulo: "domínio", col: 0, row: 2, papel: destaque, icone: servico }
+  - { id: dados, rotulo: "dados (SQL)", col: 0, row: 3, icone: banco }
 arestas:
   - { de: apresentacao, para: aplicacao, rotulo: "chama" }
   - { de: aplicacao, para: dominio, rotulo: "chama" }

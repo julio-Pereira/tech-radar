@@ -10,15 +10,32 @@ descricao: >
 grupos:
   - { id: nucleo, rotulo: "núcleo", col: 1, row: 0, cols: 2, rows: 1 }
 nos:
-  - { id: http, rotulo: "adaptador HTTP", col: 0, row: 0, papel: externo }
-  - { id: caso, rotulo: "caso de uso", grupo: nucleo, col: 1, row: 0 }
-  - { id: porta, rotulo: "porta de saída", grupo: nucleo, col: 2, row: 0, papel: destaque }
-  - { id: sql, rotulo: "adaptador SQL", col: 1, row: 1, papel: externo }
-  - { id: memoria, rotulo: "adaptador em memória", col: 2, row: 1, papel: externo }
-  - { id: acl, rotulo: "ACL do legado", col: 3, row: 1, papel: externo }
+  - { id: http, rotulo: "adaptador HTTP", col: 0, row: 0, papel: externo, icone: gateway }
+  - { id: caso, rotulo: "caso de uso", grupo: nucleo, col: 1, row: 0, icone: servico }
+  - { id: porta, rotulo: "porta de saída", grupo: nucleo, col: 2, row: 0, papel: destaque, icone: arquivo }
+  - { id: sql, rotulo: "adaptador SQL", col: 1, row: 1, papel: externo, icone: banco }
+  - { id: memoria, rotulo: "adaptador em memória", col: 2, row: 1, papel: externo, icone: cache }
+  - { id: acl, rotulo: "ACL do legado", col: 3, row: 1, papel: externo, icone: gateway }
 arestas:
   - { de: http, para: caso, rotulo: "DTO" }
   - { de: caso, para: porta, rotulo: "usa" }
   - { de: sql, para: porta }
   - { de: memoria, para: porta, rotulo: "implementa" }
   - { de: acl, para: porta }
+animacao:
+  - legenda: "Um núcleo com caso de uso e porta de saída, e adaptadores do lado de fora"
+  - legenda: "O adaptador HTTP chama o caso de uso e mapeia o DTO para o domínio"
+    estados: { http: ativo, caso: ativo }
+    fluxos: [ { de: http, para: caso } ]
+  - legenda: "O núcleo usa a porta de saída, uma interface que ele mesmo declara"
+    estados: { porta: destaque }
+    fluxos: [ { de: caso, para: porta } ]
+  - legenda: "O adaptador SQL implementa a porta: ele importa o núcleo, nunca o contrário"
+    estados: { sql: ativo }
+    fluxos: [ { de: sql, para: porta } ]
+  - legenda: "O adaptador em memória implementa a mesma porta e passa no mesmo teste de contrato"
+    estados: { memoria: ativo }
+    fluxos: [ { de: memoria, para: porta } ]
+  - legenda: "A ACL do legado é só mais um adaptador: o vocabulário do legado fica contido nela"
+    estados: { acl: ativo }
+    fluxos: [ { de: acl, para: porta } ]

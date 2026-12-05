@@ -360,6 +360,98 @@ Nenhum dos dois diagramas tem `indicadores` ou `foco`.
   lançamento, que leem razoavelmente bem. Um ícone novo no sprite é recurso de player, e fica
   para quando o congelamento for revisto.
 
+## `arquitetura-de-software` (onda 4)
+
+### Re-auditoria
+
+A trilha tem 7 diagramas, todos citados por marcos, e nenhum walkthrough.
+
+- Não há diagramas de estados, então a natureza não se aplica (`—` no `cmd/cobertura`).
+- Os marcos 01 e 05 usam pares lado a lado:
+  - `as-camadas` com `as-hexagonal`;
+  - `as-ciclo` com `as-ciclo-quebrado`.
+
+| | Antes | Depois |
+|---|---|---|
+| Ícones (`cmd/cobertura`) | 0% (0/25) | 100% (25/25) |
+| Natureza (`cmd/cobertura`) | — | — |
+| Animados (citados por marco) | 0 | 1 |
+
+Divergências do plano com o código:
+
+- **Os diagramas são de código, não de infraestrutura.** O catálogo de 13 ícones foi aplicado pelo
+  papel de cada objeto, com o mesmo critério usado nos diagramas de código de `spring-boot`:
+  - ponto de entrada = `gateway`;
+  - objeto ou interface declarada em código = `arquivo`;
+  - persistência = `banco`.
+- **Nenhum diagrama passou de 1100 px.** O mais largo é `as-portas-e-adaptadores`, com 4 colunas.
+
+### Triagem
+
+| Diagrama | Marco | Tipo | Classe | Motivo |
+|---|---|---|---|---|
+| `as-camadas` | 01 | topologia | estático | Par: o contraste com `as-hexagonal` é a lição |
+| `as-hexagonal` | 01 | topologia | estático | Par |
+| `as-agregado` | 03 | topologia | estático | Fronteira do agregado: estrutura vista de uma vez |
+| `as-portas-e-adaptadores` | 04 | topologia | **animar** | A direção da dependência é a lição: o pedido entra, o núcleo declara a porta, e cada adaptador a implementa |
+| `as-ciclo` | 05 | topologia | estático | Par: 2 nós |
+| `as-ciclo-quebrado` | 05 | topologia | estático | Par |
+| `as-ratchet` | 05 | fluxo | estático | Estrutura |
+
+Resultado: 1 animação nova, no marco 04. É 1 "animar" em 7 arquivos (14%). Nenhum candidato a
+walkthrough.
+
+### Ícones
+
+| Diagrama | Nó | Ícone | Raciocínio |
+|---|---|---|---|
+| `as-agregado` | Transferencia (raiz) | `gateway` | "A raiz é a única porta" do agregado |
+| `as-agregado` | débito e crédito, Money, estado + invariante, Conta | `arquivo` | Objetos de domínio em código |
+| `as-agregado` | TransferenciaConcluida | `fila` | Evento coletado e publicado depois |
+| `as-camadas` | apresentação | `cliente` | Interface com quem usa |
+| `as-camadas` | aplicação, domínio | `servico` | Código da aplicação |
+| `as-camadas` | dados (SQL) | `banco` | Persistência |
+| `as-ciclo`, `as-ciclo-quebrado` | pagamentos, ledger | `servico` | Módulos |
+| `as-ciclo-quebrado` | StatusPagamento | `arquivo` | Interface extraída |
+| `as-hexagonal` | adaptador HTTP | `gateway` | Entrada |
+| `as-hexagonal` | domínio + portas | `servico` | Núcleo |
+| `as-hexagonal` | adaptador SQL | `banco` | Persistência |
+| `as-hexagonal` | adaptador de fila | `fila` | Mensageria |
+| `as-portas-e-adaptadores` | adaptador HTTP | `gateway` | Entrada |
+| `as-portas-e-adaptadores` | caso de uso | `servico` | Núcleo |
+| `as-portas-e-adaptadores` | porta de saída | `arquivo` | Interface declarada pelo núcleo |
+| `as-portas-e-adaptadores` | adaptador SQL | `banco` | Persistência |
+| `as-portas-e-adaptadores` | adaptador em memória | `cache` | Implementação em memória para testes |
+| `as-portas-e-adaptadores` | ACL do legado | `gateway` | Fronteira de tradução com o legado |
+
+### Natureza
+
+Não se aplica: a trilha não tem diagramas de estados.
+
+### Animações e fontes
+
+**`as-portas-e-adaptadores`** (marco 04). Fontes: as seções "Portas de entrada e de saída", "A regra
+de dependência e a inversão", "Onde ficam DTOs, mapeamento e transações" e "ACL como adaptador" do
+marco, e a `descricao`.
+
+| Passo | Legenda | Fonte |
+|---|---|---|
+| 1 | Um núcleo com caso de uso e porta de saída, e adaptadores do lado de fora | O grupo "núcleo" do diagrama e a `descricao` |
+| 2 | O adaptador HTTP chama o caso de uso e mapeia o DTO para o domínio | "existe um mapeamento explícito entre os dois, geralmente no adaptador de entrada" |
+| 3 | O núcleo usa a porta de saída, uma interface que ele mesmo declara | "o núcleo define a interface da porta de saída" |
+| 4 | O adaptador SQL implementa a porta: ele importa o núcleo, nunca o contrário | "O núcleo nunca importa o adaptador; é o adaptador que importa o núcleo" |
+| 5 | O adaptador em memória implementa a mesma porta e passa no mesmo teste de contrato | `descricao`: "O mesmo teste de contrato roda contra o adaptador em memória e o SQL" |
+| 6 | A ACL do legado é só mais um adaptador: o vocabulário do legado fica contido nela | "só mais um adaptador [...] tudo que é específico do formato ou do vocabulário do legado fica contido ali" |
+
+Fonte primária: *Hexagonal Architecture*, de Alistair Cockburn, nas fontes do marco
+(<https://alistair.cockburn.us/hexagonal-architecture/>).
+
+O diagrama não tem `indicadores` nem `foco`.
+
+### Pedidos ao player
+
+Nenhum. Os pares ficam estáticos, então a câmera não entra, como já registrado em `spring-boot`.
+
 ## Pedidos ao player
 
 Casos em que uma trilha pediu algo que o player não faz. Nada aqui é implementado durante o

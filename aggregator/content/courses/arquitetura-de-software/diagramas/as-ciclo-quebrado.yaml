@@ -7,9 +7,9 @@ descricao: >
   ledger, mas o ledger não conhece mais pagamentos: as dependências convergem para o
   contrato. A outra saída é trocar a chamada de volta por um evento.
 nos:
-  - { id: pagamentos, rotulo: "pagamentos", col: 0, row: 0 }
-  - { id: ledger, rotulo: "ledger", col: 1, row: 0 }
-  - { id: contrato, rotulo: "StatusPagamento", col: 1, row: 1, papel: destaque }
+  - { id: pagamentos, rotulo: "pagamentos", col: 0, row: 0, icone: servico }
+  - { id: ledger, rotulo: "ledger", col: 1, row: 0, icone: servico }
+  - { id: contrato, rotulo: "StatusPagamento", col: 1, row: 1, papel: destaque, icone: arquivo }
 arestas:
   - { de: pagamentos, para: ledger, rotulo: "lança" }
   - { de: ledger, para: contrato, rotulo: "depende" }
