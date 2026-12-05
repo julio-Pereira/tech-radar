@@ -2,6 +2,11 @@
 // The renderer and its primitives ship as written (no build step, no
 // minifier): the plan's budget is 10 KB gzip for both, all five types
 // included. No browser needed.
+//
+// Rule (fechamento 1.8/1.9, 01 dez 2026): a module may be extracted from
+// another only if it loads on demand, i.e. it stays off some route where
+// its source file loads. Extracting code just to fit a ceiling below does
+// not count: the ceiling per route (route-budget.spec.js) decides.
 const { test, expect } = require('@playwright/test');
 const fs = require('fs');
 const path = require('path');

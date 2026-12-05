@@ -1,12 +1,14 @@
 // @ts-check
 // The camera in the walkthrough's view (Fase 1.9, item 7). On every event of
 // every walkthrough, in the plan's four viewports, inline and in Ampliar, the
-// event's edge (or message) and both its ends lie inside the visible area.
+// event's edge (or message) and both its ends lie inside the visible area,
+// and where the camera is off, the whole drawing reads (helpers/legivel.js).
 // Named diagram-* so Firefox and WebKit run it too (CROSS_ENGINE), at 844x390
 // only, as the diagram camera's matrix.
 const { test, expect } = require('@playwright/test');
 const fs = require('fs');
 const path = require('path');
+const { legivel } = require('./helpers/legivel');
 
 const dataDir = path.join(__dirname, '..', 'data');
 const wtDir = path.join(dataDir, 'walkthroughs');
@@ -49,7 +51,7 @@ test('the build produced walkthroughs, each cited by a milestone', () => {
 
 for (const [vw, vh] of VIEWPORTS) {
   for (const { slug, w, marco, eventos } of roteiros) {
-    test(`${slug}/${w.id} a ${vw}x${vh}: a aresta do evento e suas pontas ficam na área visível, inline e no Ampliar`, async ({ page, browserName }) => {
+    test(`${slug}/${w.id} a ${vw}x${vh}: a aresta do evento e suas pontas ficam na área visível e, sem câmera, o desenho é legível, inline e no Ampliar`, async ({ page, browserName }) => {
       test.skip(browserName !== 'chromium' && `${vw}x${vh}` !== CROSS_ENGINE_VIEWPORT, `matriz completa só no Chromium; neste motor, só ${CROSS_ENGINE_VIEWPORT}`);
       await page.emulateMedia({ reducedMotion: 'reduce' });
       await page.setViewportSize({ width: vw, height: vh });
@@ -64,6 +66,7 @@ for (const [vw, vh] of VIEWPORTS) {
         if (n) await page.keyboard.press('ArrowRight');
         await expect(fig.locator('.wt-lado .wt-num')).toHaveText(`Evento ${n + 1} de ${eventos.length}`);
         problems.push(...(await outside(fig.locator('.wt-area > svg'), '.wt-area', eventos[n])).map((p) => `inline evento ${n + 1}: ${p}`));
+        problems.push(...(await legivel(fig.locator('.wt-area > svg'), `inline evento ${n + 1}`)));
       }
       await fig.locator('.diagrama-ampliar').click();
       const dialog = page.locator('dialog.diagrama-dialogo');
@@ -73,6 +76,7 @@ for (const [vw, vh] of VIEWPORTS) {
         if (n) await dialog.locator('.wt-prox').click();
         await expect(dialog.locator('.wt-num')).toHaveText(`Evento ${n + 1} de ${eventos.length}`);
         problems.push(...(await outside(dialog.locator('.diagrama-dialogo-area > svg'), '.diagrama-dialogo-area', eventos[n])).map((p) => `Ampliar evento ${n + 1}: ${p}`));
+        problems.push(...(await legivel(dialog.locator('.diagrama-dialogo-area > svg'), `Ampliar evento ${n + 1}`)));
       }
       expect(problems).toEqual([]);
     });
@@ -135,4 +139,34 @@ test('trocar para Sequência deixa só o "Seguir o passo" da visão mostrada', a
   await expect(fig.locator('.diagrama-seguir')).toHaveCount(1);
   await fig.locator('.wt-aba', { hasText: 'Topologia' }).click();
   await expect(fig.locator('.diagrama-seguir')).toHaveCount(1);
+});
+
+// Fechamento 1.8/1.9, layout (a): on the desktop the view takes the whole
+// column, and the event card under it stays on screen at 1280x800, the view
+// shown from its top, under the site's sticky header, with no scrolling.
+test('a 1280x800, com a visão em largura total, o cartão do evento aparece sem rolagem em todo walkthrough', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.setViewportSize({ width: 1280, height: 800 });
+  const problems = [];
+  for (const { slug, w, marco } of roteiros) {
+    await page.goto(`/#/learn/${slug}`);
+    await page.locator(`.timeline-node[data-id="${marco}"] .node-toggle`).click();
+    const fig = page.locator(`figure[data-walkthrough="${slug}/${w.id}"]`);
+    await expect(fig.locator('.wt-area svg')).toBeVisible();
+    for (const aba of ['Topologia', 'Sequência']) {
+      await fig.locator('.wt-aba', { hasText: aba }).click();
+      await expect(fig.locator('.wt-area > svg')).toBeVisible();
+      const r = await fig.evaluate((f) => {
+        const header = /** @type {HTMLElement} */ (document.querySelector('header')).getBoundingClientRect().bottom;
+        window.scrollBy(0, /** @type {HTMLElement} */ (f.querySelector('.wt')).getBoundingClientRect().top - header);
+        const visao = /** @type {HTMLElement} */ (f.querySelector('.wt-visao')).getBoundingClientRect();
+        const card = /** @type {HTMLElement} */ (f.querySelector('.wt-lado .wt-cartao')).getBoundingClientRect();
+        return { cheio: visao.width >= /** @type {HTMLElement} */ (f.querySelector('.wt')).getBoundingClientRect().width - 1, top: card.top, bottom: card.bottom, h: innerHeight };
+      });
+      if (!r.cheio) problems.push(`${w.id} ${aba}: a visão não ocupa a largura da coluna`);
+      if (r.bottom > r.h) problems.push(`${w.id} ${aba}: o cartão termina em ${Math.round(r.bottom)}, abaixo de ${r.h}`);
+    }
+    await expect(fig.locator('.wt-area > svg')).not.toHaveClass(/diagrama-camera/);
+  }
+  expect(problems).toEqual([]);
 });

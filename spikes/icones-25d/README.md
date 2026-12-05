@@ -1,7 +1,9 @@
 # Spike — "2.5D leve" nos diagramas (Fase 1.8, plano §3.4)
 
-Fora do build de produção e fora do CI. **Decisão do Julio pendente; sem decisão, fica a
-variante A** (a que já está em produção desde o PR #196).
+Fora do build de produção e fora do CI. **Decidido pelo Julio em 01/dez/2026: variante A
+(plana), definitiva** (a que já está em produção desde o PR #196): a face da B cobre a ponta
+das setas que chegam pela direita ou por baixo, e a direção é informação. Este diretório fica
+como registro.
 
 ## O que se comparou
 
