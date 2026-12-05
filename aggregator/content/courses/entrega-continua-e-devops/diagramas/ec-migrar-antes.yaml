@@ -7,10 +7,10 @@ descricao: >
   garante que isso funciona. Só então o app N é implantado e passa a usar a coluna nova. A
   contração, que remove o antigo, vem numa migração posterior, quando nenhum N-1 roda mais.
 participantes:
-  - { id: pipe, rotulo: "pipeline" }
-  - { id: banco, rotulo: "banco", papel: destaque }
-  - { id: velho, rotulo: "app N-1" }
-  - { id: novo, rotulo: "app N" }
+  - { id: pipe, rotulo: "pipeline", icone: job }
+  - { id: banco, rotulo: "banco", papel: destaque, icone: banco }
+  - { id: velho, rotulo: "app N-1", icone: servico }
+  - { id: novo, rotulo: "app N", icone: servico }
 mensagens:
   - { de: pipe, para: banco, rotulo: "migração N (expand)", tipo: sync }
   - { de: banco, para: pipe, rotulo: "ok", tipo: reply }
@@ -18,3 +18,12 @@ mensagens:
   - { de: pipe, para: novo, rotulo: "deploy N", tipo: async }
   - { de: novo, para: banco, rotulo: "usa a coluna nova", tipo: sync }
   - { de: pipe, para: banco, rotulo: "contract (depois)", tipo: sync, nota: "só sem N-1 rodando" }
+animacao:
+  - legenda: "A pipeline aplica primeiro a migração de expansão, que adiciona sem remover"
+    ate: 2
+  - legenda: "O app N-1 continua lendo e escrevendo contra o schema já migrado"
+    ate: 3
+  - legenda: "Só então o app N é implantado e passa a usar a coluna nova"
+    ate: 5
+  - legenda: "A contração vem numa migração posterior, quando nenhum N-1 roda mais"
+    ate: 6
