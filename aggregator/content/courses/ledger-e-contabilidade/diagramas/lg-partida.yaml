@@ -8,10 +8,10 @@ descricao: >
   igual à soma dos créditos, 98,00 mais 2,00: a equação contábil continua verdadeira. Um
   lançamento de uma perna só, ou desbalanceado, é recusado.
 nos:
-  - { id: pagador, rotulo: "D pagador · 100,00", col: 0, row: 0 }
-  - { id: lancamento, rotulo: "lançamento · Σ D = Σ C", col: 1, row: 0, papel: destaque }
-  - { id: recebedor, rotulo: "C recebedor · 98,00", col: 2, row: 0 }
-  - { id: tarifa, rotulo: "C tarifas · 2,00", col: 2, row: 1 }
+  - { id: pagador, rotulo: "D pagador · 100,00", col: 0, row: 0, icone: banco }
+  - { id: lancamento, rotulo: "lançamento · Σ D = Σ C", col: 1, row: 0, papel: destaque, icone: arquivo }
+  - { id: recebedor, rotulo: "C recebedor · 98,00", col: 2, row: 0, icone: banco }
+  - { id: tarifa, rotulo: "C tarifas · 2,00", col: 2, row: 1, icone: banco }
 arestas:
   - { de: pagador, para: lancamento }
   - { de: lancamento, para: recebedor }
