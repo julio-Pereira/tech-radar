@@ -21,3 +21,20 @@ arestas:
   - { de: heuristica, para: casado }
   - { de: heuristica, para: timing }
   - { de: heuristica, para: excecao, rotulo: "erro real", tipo: falha }
+animacao:
+  - legenda: "O razão e o arquivo externo entram juntos na conciliação"
+  - legenda: "Regras determinísticas primeiro: chave exata e tolerância explícita"
+    estados: { regras: ativo }
+    fluxos: [ { de: entrada, para: regras } ]
+  - legenda: "O que casa está conciliado; reprocessar o mesmo arquivo não duplica nada"
+    estados: { casado: ativo }
+    fluxos: [ { de: regras, para: casado } ]
+  - legenda: "O resto vai para heurísticas, sempre revisadas por humano"
+    estados: { heuristica: ativo }
+    fluxos: [ { de: regras, para: heuristica } ]
+  - legenda: "Divergência de timing: a linha que falta hoje aparece no arquivo de amanhã"
+    estados: { timing: ativo }
+    fluxos: [ { de: heuristica, para: timing } ]
+  - legenda: "Erro real não se resolve com tempo: vai à fila de exceções, com aging e dono"
+    estados: { excecao: falha }
+    fluxos: [ { de: heuristica, para: excecao } ]
