@@ -9,15 +9,15 @@ descricao: >
   baixado sem recuperação. Liquidado e baixado são terminais: nenhum evento os reabre em
   silêncio, e o mesmo comando repetido não muda o estado duas vezes.
 estados:
-  - { id: proposta, rotulo: "PROPOSTA", col: 0, row: 0 }
-  - { id: analise, rotulo: "EM ANÁLISE", col: 1, row: 0 }
-  - { id: formalizado, rotulo: "FORMALIZADO", col: 2, row: 0 }
-  - { id: vigente, rotulo: "VIGENTE", col: 3, row: 0, papel: destaque }
-  - { id: negado, rotulo: "NEGADO", col: 1, row: 1 }
-  - { id: liquidado, rotulo: "LIQUIDADO", col: 2, row: 1 }
-  - { id: atraso, rotulo: "EM ATRASO", col: 3, row: 1 }
-  - { id: cobranca, rotulo: "EM COBRANÇA", col: 2, row: 2 }
-  - { id: baixado, rotulo: "BAIXADO", col: 1, row: 2 }
+  - { id: proposta, rotulo: "PROPOSTA", col: 0, row: 0, natureza: neutro }
+  - { id: analise, rotulo: "EM ANÁLISE", col: 1, row: 0, natureza: neutro }
+  - { id: formalizado, rotulo: "FORMALIZADO", col: 2, row: 0, natureza: neutro }
+  - { id: vigente, rotulo: "VIGENTE", col: 3, row: 0, papel: destaque, natureza: neutro }
+  - { id: negado, rotulo: "NEGADO", col: 1, row: 1, natureza: falha }
+  - { id: liquidado, rotulo: "LIQUIDADO", col: 2, row: 1, natureza: sucesso }
+  - { id: atraso, rotulo: "EM ATRASO", col: 3, row: 1, natureza: neutro }
+  - { id: cobranca, rotulo: "EM COBRANÇA", col: 2, row: 2, natureza: externo }
+  - { id: baixado, rotulo: "BAIXADO", col: 1, row: 2, natureza: falha }
 inicial: proposta
 finais: [negado, liquidado, baixado]
 transicoes:
@@ -30,4 +30,38 @@ transicoes:
   - { de: atraso, para: cobranca, evento: "cobra" }
   - { de: cobranca, para: vigente, evento: "regularizou" }
   - { de: cobranca, para: liquidado, evento: "renegociado" }
-  - { de: cobranca, para: baixado, evento: "sem recuperação" }
+  - { de: cobranca, para: baixado, evento: "não recuperou" }
+animacao:
+  - legenda: "A proposta nasce e é submetida à análise"
+    atual: proposta
+  - legenda: "Em análise, a política decide: aprovar ou negar"
+    atual: analise
+    transicao: { de: proposta, para: analise }
+  - legenda: "Aprovada e com a CCB assinada, o contrato está formalizado"
+    atual: formalizado
+    transicao: { de: analise, para: formalizado }
+  - legenda: "O desembolso torna o contrato vigente"
+    atual: vigente
+    transicao: { de: formalizado, para: vigente }
+  - legenda: "Uma parcela vence sem pagamento: o contrato entra em atraso"
+    atual: atraso
+    transicao: { de: vigente, para: atraso }
+  - legenda: "Em atraso, ele vai para a cobrança"
+    atual: cobranca
+    transicao: { de: atraso, para: cobranca }
+  - legenda: "O cliente regulariza, e o contrato volta a vigente"
+    atual: vigente
+    transicao: { de: cobranca, para: vigente }
+  - legenda: "O cliente quita: liquidado é terminal, e nenhum evento o reabre em silêncio"
+    atual: liquidado
+    transicao: { de: vigente, para: liquidado }
+    anotacao: "comando repetido não muda o estado duas vezes"
+  - legenda: "Outro desfecho: a análise nega a proposta"
+    atual: negado
+    transicao: { de: analise, para: negado }
+  - legenda: "Outro desfecho: uma renegociação liquida o contrato e origina outro"
+    atual: liquidado
+    transicao: { de: cobranca, para: liquidado }
+  - legenda: "Outro desfecho: sem recuperação na cobrança, o contrato é baixado"
+    atual: baixado
+    transicao: { de: cobranca, para: baixado }
