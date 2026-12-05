@@ -42,6 +42,19 @@ type CoberturaTrilha struct {
 	// Informative, like the rest.
 	Componentes int
 	ComIcone    int
+	// Fase 1.9: states of estados diagrams and how many carry a natureza.
+	Estados     int
+	ComNatureza int
+	// Catraca: the track is in trilhasComCoberturaCompleta (retrofit plan §3).
+	Catraca bool
+}
+
+// Naturezas is the share of states with a natureza, like Icones.
+func (c CoberturaTrilha) Naturezas() string {
+	if c.Estados == 0 {
+		return "—"
+	}
+	return fmt.Sprintf("%d%% (%d/%d)", c.ComNatureza*100/c.Estados, c.ComNatureza, c.Estados)
 }
 
 // Icones is the share of component nodes with an icon, as "N% (a/b)", or
@@ -89,7 +102,7 @@ func coberturaTrilha(dir string) (CoberturaTrilha, error) {
 	if err != nil {
 		return CoberturaTrilha{}, err
 	}
-	row := CoberturaTrilha{Slug: m.Slug, Marcos: len(m.Milestones)}
+	row := CoberturaTrilha{Slug: m.Slug, Marcos: len(m.Milestones), Catraca: trilhasComCoberturaCompleta[m.Slug]}
 	used := map[string]bool{}
 	for _, file := range m.Milestones {
 		body, err := os.ReadFile(filepath.Join(dir, file))
@@ -153,13 +166,15 @@ func coberturaTrilha(dir string) (CoberturaTrilha, error) {
 			continue // the compiler reports a dangling reference
 		}
 		type componente struct {
-			Icone string `yaml:"icone"`
+			Icone    string `yaml:"icone"`
+			Natureza string `yaml:"natureza"`
 		}
 		var d struct {
 			Tipo          string       `yaml:"tipo"`
 			Animacao      yaml.Node    `yaml:"animacao"`
 			Nos           []componente `yaml:"nos"`
 			Participantes []componente `yaml:"participantes"`
+			Estados       []componente `yaml:"estados"`
 		}
 		if yaml.Unmarshal(data, &d) != nil {
 			continue
@@ -175,6 +190,14 @@ func coberturaTrilha(dir string) (CoberturaTrilha, error) {
 				row.Componentes++
 				if n.Icone != "" {
 					row.ComIcone++
+				}
+			}
+		}
+		if d.Tipo == "estados" {
+			for _, n := range d.Estados {
+				row.Estados++
+				if n.Natureza != "" {
+					row.ComNatureza++
 				}
 			}
 		}
@@ -243,16 +266,20 @@ func CoberturaMarkdown(rows []CoberturaTrilha) string {
 	fmt.Fprintf(&b, "# Cobertura visual das trilhas\n\n")
 	fmt.Fprintf(&b, "%d trilhas, %d diagramas, %d abaixo do mínimo, %d diagramas ASCII.\n\n", len(rows), total, abaixo, ascii)
 	b.WriteString("Mínimo: ⌈marcos com prosa / 2⌉. Stubs (marcos sem prosa ainda) não contam.\n\n")
-	b.WriteString("Ícones: nós de `topologia` e participantes de `sequencia` com `icone` (Fase 1.8); informativo.\n\n")
-	b.WriteString("| Trilha | Marcos | Stubs | Com diagrama | Diagramas | Mín. | Animados | Gráficos | ASCII | Ícones |\n")
-	b.WriteString("|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|\n")
+	b.WriteString("Ícones: nós de `topologia` e participantes de `sequencia` com `icone` (Fase 1.8). Natureza: estados de `estados` com `natureza` (Fase 1.9). Informativos, salvo nas trilhas marcadas com 🔒, que estão na catraca `trilhasComCoberturaCompleta`: lá uma lacuna falha o build.\n\n")
+	b.WriteString("| Trilha | Marcos | Stubs | Com diagrama | Diagramas | Mín. | Animados | Gráficos | ASCII | Ícones | Natureza |\n")
+	b.WriteString("|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|\n")
 	for _, r := range rows {
 		diag := fmt.Sprint(r.Diagramas)
 		if r.Diagramas < r.Minimo() {
 			diag += " ⚠"
 		}
-		fmt.Fprintf(&b, "| `%s` | %d | %d | %d | %s | %d | %d | %d | %d | %s |\n",
-			r.Slug, r.Marcos, r.Stubs, r.ComDiagrama, diag, r.Minimo(), r.Animados, r.Graficos, r.ASCII, r.Icones())
+		slug := "`" + r.Slug + "`"
+		if r.Catraca {
+			slug += " 🔒"
+		}
+		fmt.Fprintf(&b, "| %s | %d | %d | %d | %s | %d | %d | %d | %d | %s | %s |\n",
+			slug, r.Marcos, r.Stubs, r.ComDiagrama, diag, r.Minimo(), r.Animados, r.Graficos, r.ASCII, r.Icones(), r.Naturezas())
 	}
 	b.WriteString("\n## Marcos com prosa e sem diagrama\n\n")
 	any := false

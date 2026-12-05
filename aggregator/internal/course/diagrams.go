@@ -247,7 +247,7 @@ type DiagramasFile struct {
 // loadDiagramas reads and validates every diagram of one course. A missing
 // diagramas/ directory is a valid, empty set. Any invalid diagram fails the
 // whole course, like an invalid quiz does.
-func loadDiagramas(courseDir string, conceitos *conceitoSet) (map[string]Diagrama, error) {
+func loadDiagramas(courseDir, slug string, conceitos *conceitoSet) (map[string]Diagrama, error) {
 	dir := filepath.Join(courseDir, "diagramas")
 	entries, err := os.ReadDir(dir)
 	if os.IsNotExist(err) {
@@ -269,6 +269,11 @@ func loadDiagramas(courseDir string, conceitos *conceitoSet) (map[string]Diagram
 		d, err := parseDiagrama(data, strings.TrimSuffix(e.Name(), ".yaml"), conceitos)
 		if err != nil {
 			return nil, fmt.Errorf("diagrama %s: %w", path, err)
+		}
+		if trilhasComCoberturaCompleta[slug] {
+			if falta := coberturaCompleta(d); falta != "" {
+				return nil, fmt.Errorf("diagrama %s: %s", path, falta)
+			}
 		}
 		if w := diagramaLarguraNatural(d); w > diagramaLarguraMax {
 			log.Printf("WARN %s: largura natural de %.0f px (máximo %.0f): use até 4 colunas ou divida o diagrama", path, w, diagramaLarguraMax)

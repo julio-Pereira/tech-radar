@@ -539,7 +539,8 @@ the accessible name).
 - **Where icons are refused:** in a `fluxo` (nodes are activities) or in `estados` (nodes are states), `icone` is a build error. So is an icon outside the catalog, and a walkthrough actor drawn with different icons in two layers. A walkthrough has no icon field of its own: actors inherit it from their layer node.
 - **Choosing between two icons:** the icon describes the component's role **in that figure**. In a diagram about storage the ledger is `banco`; in a diagram of services it is `servico`.
 - **Width:** a diagram with icons is 20 px wider per cell. If that crosses the 1,100 px warning, shorten a label; never raise the ceiling.
-- **Convention:** every **new** `topologia` and `sequencia` has an icon on every node. The older diagrams get them track by track, when the track is revisited; the "Ícones" column of `go run ./cmd/cobertura` shows how far each track is.
+- **Convention:** every **new** `topologia` and `sequencia` has an icon on every node. The older diagrams get them track by track, when the track is revisited; the "Ícones" and "Natureza" columns of `go run ./cmd/cobertura` show how far each track is.
+- **Ratchet** (visual retrofit, `web/docs/AUDITORIA-retrofit-visuais.md`): a track enters `trilhasComCoberturaCompleta` (`aggregator/internal/course/diagrams_catraca.go`) in the PR that completes it, and the list only grows. For a track on the list, a `topologia` node or a `sequencia` participant without `icone`, or an `estados` state without `natureza`, fails the build. When no icon of the catalog fits, the case goes to "Pedidos ao player" in that audit, never to a node without an icon.
 
 **The camera** (Fase 1.9). A step player (an animated diagram, a walkthrough, inline or in
 Ampliar) shows the whole drawing while it reads: its smallest label, at its font size times
@@ -563,8 +564,10 @@ take: defect fixes, accessibility, performance, and what new content needs **wit
 existing schema**. A new player feature (an event type, a camera mode, a visual component)
 needs a plan approved by Julio first. Out until then: nodes that appear progressively,
 labels anchored to nodes, a deadline ring, and semantic tokens on the step states of a
-`topologia`. The focus is the content: icons and `natureza` on the diagrams of the most
-used tracks, guided by `go run ./cmd/cobertura`.
+`topologia`. The focus is the content: icons, `natureza` and selective animation, track by
+track (`web/docs/AUDITORIA-retrofit-visuais.md`), guided by `go run ./cmd/cobertura`. When a
+track needs something the player doesn't do, it is not built: it goes to "Pedidos ao player"
+in that audit, and the diagram stays static.
 
 **Illustrations** (what isn't a graph — the anatomy of a log record, say) are authored
 images in `content/courses/<trilha>/assets/` (`svg`, `png` or `webp`, at most 200 KB),

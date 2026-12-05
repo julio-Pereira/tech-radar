@@ -383,7 +383,7 @@ func TestValidateAssets(t *testing.T) {
 // UPDATE_DIAGRAMA_FIXTURES=1 go test ./internal/course -run DiagramaFixtures.
 func TestDiagramaFixturesGolden(t *testing.T) {
 	set, _, _ := realConceitos(t)
-	diagramas, err := loadDiagramas("testdata", set)
+	diagramas, err := loadDiagramas("testdata", "testdata", set)
 	if err != nil {
 		t.Fatalf("fixtures invalid: %v", err)
 	}
