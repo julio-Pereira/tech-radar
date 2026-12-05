@@ -12,12 +12,12 @@ grupos:
   - { id: no1, rotulo: "nó 1", col: 0, row: 0, cols: 1, rows: 2 }
   - { id: no2, rotulo: "nó 2", col: 0, row: 2, cols: 1, rows: 2 }
 nos:
-  - { id: app1, rotulo: "pix-gateway", grupo: no1, col: 0, row: 0 }
-  - { id: agent1, rotulo: "agent (DaemonSet)", grupo: no1, col: 0, row: 1 }
-  - { id: app2, rotulo: "ledger-core", grupo: no2, col: 0, row: 2 }
-  - { id: agent2, rotulo: "agent (DaemonSet)", grupo: no2, col: 0, row: 3 }
-  - { id: gateway, rotulo: "gateway (Deployment)", col: 1, row: 2, papel: destaque }
-  - { id: backends, rotulo: "Tempo, Prometheus, Loki", col: 2, row: 2, papel: externo }
+  - { id: app1, rotulo: "pix-gateway", grupo: no1, col: 0, row: 0, icone: servico }
+  - { id: agent1, rotulo: "agent (DaemonSet)", grupo: no1, col: 0, row: 1, icone: plataforma }
+  - { id: app2, rotulo: "ledger-core", grupo: no2, col: 0, row: 2, icone: servico }
+  - { id: agent2, rotulo: "agent (DaemonSet)", grupo: no2, col: 0, row: 3, icone: plataforma }
+  - { id: gateway, rotulo: "gateway (Deployment)", col: 1, row: 2, papel: destaque, icone: plataforma }
+  - { id: backends, rotulo: "Tempo, Prometheus, Loki", col: 2, row: 2, papel: externo, icone: banco }
 arestas:
   - { de: app1, para: agent1, rotulo: "OTLP" }
   - { de: app2, para: agent2, rotulo: "OTLP" }

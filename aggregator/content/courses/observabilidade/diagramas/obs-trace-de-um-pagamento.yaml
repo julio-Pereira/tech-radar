@@ -11,11 +11,11 @@ descricao: >
   para o span de produção, sem fingir que foi uma chamada síncrona, e o lançamento no
   ledger é filho dele.
 participantes:
-  - { id: gateway, rotulo: "pix-gateway", papel: destaque }
-  - { id: postgres, rotulo: "Postgres" }
-  - { id: ledger, rotulo: "ledger-core" }
-  - { id: psp, rotulo: "PSP", papel: externo }
-  - { id: topico, rotulo: "payments.initiated" }
+  - { id: gateway, rotulo: "pix-gateway", papel: destaque, icone: servico }
+  - { id: postgres, rotulo: "Postgres", icone: banco }
+  - { id: ledger, rotulo: "ledger-core", icone: servico }
+  - { id: psp, rotulo: "PSP", papel: externo, icone: instituicao }
+  - { id: topico, rotulo: "payments.initiated", icone: fila }
 mensagens:
   - { de: gateway, para: gateway, rotulo: "validação" }
   - { de: gateway, para: postgres, rotulo: "consulta de limite" }
