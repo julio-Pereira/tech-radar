@@ -9,11 +9,11 @@ descricao: >
   variação agregada. O timeout de cada chamada sai deste orçamento, nunca de um número
   redondo escolhido de cabeça.
 participantes:
-  - { id: cliente, rotulo: "cliente", papel: externo }
-  - { id: gateway, rotulo: "pix-gateway", papel: destaque }
-  - { id: limite, rotulo: "limite" }
-  - { id: antifraude, rotulo: "antifraude" }
-  - { id: ledger, rotulo: "ledger-core" }
+  - { id: cliente, rotulo: "cliente", papel: externo, icone: cliente }
+  - { id: gateway, rotulo: "pix-gateway", papel: destaque, icone: servico }
+  - { id: limite, rotulo: "limite", icone: servico }
+  - { id: antifraude, rotulo: "antifraude", icone: servico }
+  - { id: ledger, rotulo: "ledger-core", icone: servico }
 mensagens:
   - { de: cliente, para: gateway, rotulo: "iniciar Pix", nota: "orçamento: 1.000 ms" }
   - { de: gateway, para: limite, rotulo: "consulta (≤ 100 ms)" }

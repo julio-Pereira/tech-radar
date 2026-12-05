@@ -11,11 +11,11 @@ grupos:
   - { id: regiao-a, rotulo: "região A", col: 1, row: 0, cols: 1, rows: 2 }
   - { id: regiao-b, rotulo: "região B", col: 1, row: 2, cols: 1, rows: 2 }
 nos:
-  - { id: roteador, rotulo: "roteador de células", col: 0, row: 1, papel: destaque }
-  - { id: c1, rotulo: "célula 1", grupo: regiao-a, col: 1, row: 0 }
-  - { id: c2, rotulo: "célula 2 · falhou", grupo: regiao-a, col: 1, row: 1, papel: externo }
-  - { id: c3, rotulo: "célula 3", grupo: regiao-b, col: 1, row: 2 }
-  - { id: c4, rotulo: "célula 4", grupo: regiao-b, col: 1, row: 3 }
+  - { id: roteador, rotulo: "roteador de células", col: 0, row: 1, papel: destaque, icone: rede }
+  - { id: c1, rotulo: "célula 1", grupo: regiao-a, col: 1, row: 0, icone: servico }
+  - { id: c2, rotulo: "célula 2 · falhou", grupo: regiao-a, col: 1, row: 1, papel: externo, icone: servico }
+  - { id: c3, rotulo: "célula 3", grupo: regiao-b, col: 1, row: 2, icone: servico }
+  - { id: c4, rotulo: "célula 4", grupo: regiao-b, col: 1, row: 3, icone: servico }
 arestas:
   - { de: roteador, para: c1 }
   - { de: roteador, para: c2, rotulo: "1/4 afetado", estilo: tracejada }

@@ -9,12 +9,12 @@ descricao: >
   dentro do cluster. Lógica de negócio no load balancer é o erro clássico: ele roteia, não
   decide.
 nos:
-  - { id: cliente, rotulo: "cliente", col: 0, row: 1, papel: externo }
-  - { id: dns, rotulo: "DNS: região", col: 1, row: 1 }
-  - { id: cdn, rotulo: "CDN: só estático", col: 1, row: 0 }
-  - { id: lb, rotulo: "LB: zonas", col: 2, row: 1 }
-  - { id: gateway, rotulo: "gateway L7: rota", col: 3, row: 1, papel: destaque }
-  - { id: mesh, rotulo: "serviços (mesh)", col: 3, row: 2 }
+  - { id: cliente, rotulo: "cliente", col: 0, row: 1, papel: externo, icone: cliente }
+  - { id: dns, rotulo: "DNS: região", col: 1, row: 1, icone: rede }
+  - { id: cdn, rotulo: "CDN: só estático", col: 1, row: 0, icone: rede }
+  - { id: lb, rotulo: "LB: zonas", col: 2, row: 1, icone: rede }
+  - { id: gateway, rotulo: "gateway L7: rota", col: 3, row: 1, papel: destaque, icone: gateway }
+  - { id: mesh, rotulo: "serviços (mesh)", col: 3, row: 2, icone: servico }
 arestas:
   - { de: cliente, para: cdn, rotulo: "assets" }
   - { de: cliente, para: dns }

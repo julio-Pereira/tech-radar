@@ -9,11 +9,11 @@ descricao: >
   vez e nunca exatamente uma: o receptor deduplica. Logo após o Pix, a tela do cliente lê o
   lançamento recente do modelo de escrita, porque a projeção pode estar segundos atrás.
 nos:
-  - { id: ledger, rotulo: "ledger (escrita)", col: 0, row: 1, papel: destaque }
-  - { id: outbox, rotulo: "outbox", col: 1, row: 1, conceito: outbox }
-  - { id: projecao, rotulo: "extrato: fan-out na escrita", col: 2, row: 0 }
-  - { id: famoso, rotulo: "lojista: fan-out na leitura", col: 2, row: 1 }
-  - { id: webhook, rotulo: "webhook (at-least-once)", col: 2, row: 2 }
+  - { id: ledger, rotulo: "ledger (escrita)", col: 0, row: 1, papel: destaque, icone: banco }
+  - { id: outbox, rotulo: "outbox", col: 1, row: 1, conceito: outbox, icone: banco }
+  - { id: projecao, rotulo: "extrato: fan-out na escrita", col: 2, row: 0, icone: banco }
+  - { id: famoso, rotulo: "lojista: fan-out na leitura", col: 2, row: 1, icone: servico }
+  - { id: webhook, rotulo: "webhook (at-least-once)", col: 2, row: 2, icone: servico }
 arestas:
   - { de: ledger, para: outbox, rotulo: "mesma tx" }
   - { de: outbox, para: projecao }
