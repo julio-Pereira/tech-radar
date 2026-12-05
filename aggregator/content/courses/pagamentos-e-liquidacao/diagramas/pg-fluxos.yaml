@@ -9,11 +9,11 @@ descricao: >
   semanas num cartão parcelado, por liquidação líquida diferida. A API de um PSP responde rápido
   porque responde sobre a informação.
 nos:
-  - { id: pspa, rotulo: "PSP do pagador", col: 0, row: 0 }
-  - { id: pspb, rotulo: "PSP do recebedor", col: 2, row: 0 }
-  - { id: resa, rotulo: "reserva do pagador", col: 0, row: 1 }
-  - { id: infra, rotulo: "liquidação", col: 1, row: 1, papel: destaque }
-  - { id: resb, rotulo: "reserva do recebedor", col: 2, row: 1 }
+  - { id: pspa, rotulo: "PSP do pagador", col: 0, row: 0, icone: instituicao }
+  - { id: pspb, rotulo: "PSP do recebedor", col: 2, row: 0, icone: instituicao }
+  - { id: resa, rotulo: "reserva do pagador", col: 0, row: 1, icone: banco }
+  - { id: infra, rotulo: "liquidação", col: 1, row: 1, papel: destaque, icone: plataforma }
+  - { id: resb, rotulo: "reserva do recebedor", col: 2, row: 1, icone: banco }
 arestas:
   - { de: pspa, para: pspb, rotulo: "informação: autorizado" }
   - { de: resa, para: infra, rotulo: "fundos" }
