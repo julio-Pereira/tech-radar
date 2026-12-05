@@ -177,7 +177,11 @@ diagrama.
 
 O diagrama não tem `indicadores` (nenhum valor com fonte no marco) nem `foco`.
 
-### `arquitetura-eventos` (onda 2) — **fora da catraca por decisão do Julio**
+### Pedidos ao player
+
+Nenhum.
+
+## `arquitetura-eventos` (onda 2) — **fora da catraca por decisão do Julio**
 
 ### Re-auditoria
 
@@ -267,10 +271,6 @@ teto:
 
 - **`ae-arvore-causal` e `ae-cqrs`:** falta um ícone de **evento ou mensagem** (comando, evento de
   domínio). O contorno foi `arquivo`.
-
-## Pedidos ao player
-
-Nenhum.
 
 ## Pedidos ao player
 
