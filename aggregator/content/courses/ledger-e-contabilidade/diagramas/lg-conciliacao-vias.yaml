@@ -10,10 +10,10 @@ descricao: >
 grupos:
   - { id: interna, rotulo: "interna", col: 0, row: 0, cols: 2, rows: 2 }
 nos:
-  - { id: razao, rotulo: "razão", grupo: interna, col: 1, row: 0, papel: destaque }
-  - { id: subrazao, rotulo: "subrazão", grupo: interna, col: 0, row: 0 }
-  - { id: saldo, rotulo: "saldo materializado", grupo: interna, col: 1, row: 1 }
-  - { id: arquivo, rotulo: "arquivo do arranjo", col: 2, row: 0, papel: externo }
+  - { id: razao, rotulo: "razão", grupo: interna, col: 1, row: 0, papel: destaque, icone: banco }
+  - { id: subrazao, rotulo: "subrazão", grupo: interna, col: 0, row: 0, icone: banco }
+  - { id: saldo, rotulo: "saldo materializado", grupo: interna, col: 1, row: 1, icone: banco }
+  - { id: arquivo, rotulo: "arquivo do arranjo", col: 2, row: 0, papel: externo, icone: arquivo }
 arestas:
   - { de: subrazao, para: razao, rotulo: "bate?" }
   - { de: saldo, para: razao, rotulo: "bate?" }
