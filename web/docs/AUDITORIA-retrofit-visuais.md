@@ -92,9 +92,9 @@ recebe um ícone ou vira registro em "Pedidos ao player":
 - `observabilidade`: `obs-saltos-de-correlacao`, cujos nós são sinais.
 - `kafka`: os 5 estados de `kafka-membro-no-rebalance` ainda estão sem `natureza`.
 
-## 1. `pagamentos-e-liquidacao` (onda 1, aguarda revisão do Julio)
+## `pagamentos-e-liquidacao` (onda 1, aguarda revisão do Julio)
 
-### 1.1 Re-auditoria
+### Re-auditoria
 
 A trilha tem 8 arquivos: 6 diagramas citados por marcos e as 2 camadas do walkthrough
 `pg-um-pix-por-dentro`.
@@ -112,7 +112,7 @@ Ficavam sem ícone 9 nós, em dois diagramas:
 
 `pg-pix` e as duas camadas do walkthrough já tinham ícones.
 
-### 1.2 Triagem
+### Triagem
 
 | Diagrama | Marco | Tipo | Classe | Motivo |
 |---|---|---|---|---|
@@ -128,7 +128,7 @@ Resultado: 1 animação nova, no marco 03, que fica com 1 dos 2 animados permiti
 candidato a walkthrough: os marcos 06 a 10 não têm diagrama, e criar diagramas é autoria, fora
 deste plano.
 
-### 1.3 Ícones
+### Ícones
 
 | Diagrama | Nó | Ícone | Raciocínio |
 |---|---|---|---|
@@ -138,7 +138,7 @@ deste plano.
 | `pg-fluxos` | reserva do pagador, reserva do recebedor | `banco` | São contas onde o saldo fica guardado |
 | `pg-fluxos` | liquidação | `plataforma` | A infraestrutura que move os fundos entre as reservas. As reservas é que guardam o saldo, por isso não é `banco` |
 
-### 1.4 Natureza
+### Natureza
 
 **Perspectiva adotada:** a do **Pix**, não a de quem reclama. Um estado em que o Pix é desfeito
 leva `falha`, e o glifo `est-desfeito` diz exatamente isso. Um estado em que o crédito fica de pé
@@ -160,7 +160,7 @@ A alternativa é adotar a perspectiva do processo de reclamação, invertendo as
 | `pg-med` | DEVOLVIDO | `falha` | O Pix é desfeito (ver o ponto de revisão acima) |
 | `pg-med` | LIBERADO | `sucesso` | O crédito original fica de pé |
 
-### 1.5 Animação de `pg-med` e fontes
+### Animação de `pg-med` e fontes
 
 Todas as legendas saem do marco 03, do parágrafo do MED antes do diagrama, e da `descricao` do
 diagrama.
@@ -177,7 +177,7 @@ diagrama.
 
 O diagrama não tem `indicadores` (nenhum valor com fonte no marco) nem `foco`.
 
-### 1.6 Pedidos ao player
+### Pedidos ao player
 
 Nenhum.
 
