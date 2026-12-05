@@ -11,14 +11,14 @@ descricao: >
 grupos:
   - { id: cluster, rotulo: "RBAC no cluster", col: 0, row: 0, cols: 4, rows: 1 }
 nos:
-  - { id: sa, rotulo: "SA pix-gateway", grupo: cluster, col: 0, row: 0, papel: destaque }
-  - { id: rb, rotulo: "RoleBinding (ns pix)", grupo: cluster, col: 1, row: 0 }
-  - { id: cr, rotulo: "ClusterRole leitor", grupo: cluster, col: 2, row: 0 }
-  - { id: recursos, rotulo: "get configmaps em pix", grupo: cluster, col: 3, row: 0 }
-  - { id: token, rotulo: "token OIDC projetado", col: 0, row: 1 }
-  - { id: iam, rotulo: "IAM do provedor", col: 1, row: 1, papel: externo }
-  - { id: cred, rotulo: "credencial temporária", col: 2, row: 1 }
-  - { id: cofre, rotulo: "Secret Manager", col: 3, row: 1, papel: externo }
+  - { id: sa, rotulo: "SA pix-gateway", grupo: cluster, col: 0, row: 0, papel: destaque, icone: identidade }
+  - { id: rb, rotulo: "RoleBinding (ns pix)", grupo: cluster, col: 1, row: 0, icone: arquivo }
+  - { id: cr, rotulo: "ClusterRole leitor", grupo: cluster, col: 2, row: 0, icone: arquivo }
+  - { id: recursos, rotulo: "get configmaps em pix", grupo: cluster, col: 3, row: 0, icone: arquivo }
+  - { id: token, rotulo: "token OIDC projetado", col: 0, row: 1, icone: identidade }
+  - { id: iam, rotulo: "IAM do provedor", col: 1, row: 1, papel: externo, icone: identidade }
+  - { id: cred, rotulo: "credencial temporária", col: 2, row: 1, icone: identidade }
+  - { id: cofre, rotulo: "Secret Manager", col: 3, row: 1, papel: externo, icone: banco }
 arestas:
   - { de: rb, para: sa }
   - { de: rb, para: cr }

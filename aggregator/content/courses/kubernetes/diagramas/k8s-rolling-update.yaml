@@ -9,14 +9,14 @@ descricao: >
   repete até os quatro pods serem v2. Em nenhum momento há menos de 4 pods prontos
   atendendo, e o ReplicaSet v1 fica com zero réplicas, pronto para o rollback.
 grupos:
-  - { id: deploy, rotulo: "Deployment pix-gateway", col: 0, row: 1, cols: 5, rows: 1 }
+  - { id: deploy, rotulo: "Deployment pix-gateway", col: 1, row: 0, cols: 1, rows: 5 }
 nos:
-  - { id: svc, rotulo: "Service", col: 2, row: 0, papel: destaque }
-  - { id: p1, rotulo: "v1", grupo: deploy, col: 0, row: 1 }
-  - { id: p2, rotulo: "v1", grupo: deploy, col: 1, row: 1 }
-  - { id: p3, rotulo: "v1", grupo: deploy, col: 2, row: 1 }
-  - { id: p4, rotulo: "v1", grupo: deploy, col: 3, row: 1 }
-  - { id: p5, rotulo: "vaga do surge", grupo: deploy, col: 4, row: 1, papel: externo }
+  - { id: svc, rotulo: "Service", col: 0, row: 2, papel: destaque, icone: rede }
+  - { id: p1, rotulo: "v1", grupo: deploy, col: 1, row: 0, icone: servico }
+  - { id: p2, rotulo: "v1", grupo: deploy, col: 1, row: 1, icone: servico }
+  - { id: p3, rotulo: "v1", grupo: deploy, col: 1, row: 2, icone: servico }
+  - { id: p4, rotulo: "v1", grupo: deploy, col: 1, row: 3, icone: servico }
+  - { id: p5, rotulo: "vaga do surge", grupo: deploy, col: 1, row: 4, papel: externo, icone: servico }
 arestas:
   - { de: svc, para: p1 }
   - { de: svc, para: p2 }

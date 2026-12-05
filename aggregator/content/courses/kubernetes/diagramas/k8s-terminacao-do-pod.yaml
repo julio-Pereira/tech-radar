@@ -10,11 +10,11 @@ descricao: >
   rede convergir antes de a aplicação começar a drenar. O grace period precisa cobrir o
   preStop mais a requisição mais longa em voo.
 participantes:
-  - { id: cliente, rotulo: "cliente", papel: externo }
-  - { id: proxy, rotulo: "kube-proxy (cada nó)" }
-  - { id: api, rotulo: "API server" }
-  - { id: kubelet, rotulo: "kubelet" }
-  - { id: pod, rotulo: "pod pix-gateway", papel: destaque }
+  - { id: cliente, rotulo: "cliente", papel: externo, icone: cliente }
+  - { id: proxy, rotulo: "kube-proxy (cada nó)", icone: rede }
+  - { id: api, rotulo: "API server", icone: plataforma }
+  - { id: kubelet, rotulo: "kubelet", icone: plataforma }
+  - { id: pod, rotulo: "pod pix-gateway", papel: destaque, icone: servico }
 mensagens:
   - { de: api, para: kubelet, rotulo: "pod deletado" }
   - { de: api, para: proxy, rotulo: "tira do EndpointSlice", tipo: async, nota: "em paralelo, sem sincronia" }

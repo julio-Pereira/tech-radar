@@ -11,13 +11,28 @@ descricao: >
 grupos:
   - { id: ns, rotulo: "payments · default-deny", col: 1, row: 0, cols: 2, rows: 2 }
 nos:
-  - { id: borda, rotulo: "Gateway (borda)", col: 0, row: 0, papel: externo }
-  - { id: gateway, rotulo: "pix-gateway", grupo: ns, col: 1, row: 0, papel: destaque }
-  - { id: ledger, rotulo: "ledger-core", grupo: ns, col: 2, row: 0 }
-  - { id: outro, rotulo: "outro pod", grupo: ns, col: 2, row: 1 }
-  - { id: dns, rotulo: "kube-dns", col: 0, row: 1, papel: externo }
+  - { id: borda, rotulo: "Gateway (borda)", col: 0, row: 0, papel: externo, icone: gateway }
+  - { id: gateway, rotulo: "pix-gateway", grupo: ns, col: 1, row: 0, papel: destaque, icone: servico }
+  - { id: ledger, rotulo: "ledger-core", grupo: ns, col: 2, row: 0, icone: servico }
+  - { id: outro, rotulo: "outro pod", grupo: ns, col: 2, row: 1, icone: servico }
+  - { id: dns, rotulo: "kube-dns", col: 0, row: 1, papel: externo, icone: rede }
 arestas:
   - { de: borda, para: gateway, rotulo: "ingress" }
   - { de: gateway, para: ledger, rotulo: "mTLS, permitido" }
   - { de: outro, para: ledger, rotulo: "bloqueado", estilo: tracejada }
   - { de: gateway, para: dns, rotulo: "egress 53" }
+animacao:
+  - legenda: "A default-deny isola todos os pods do namespace: nada entra e nada sai"
+  - legenda: "Abre-se o necessário: a borda entra no pix-gateway pelo ingress"
+    estados: { borda: ativo, gateway: ativo }
+    fluxos: [ { de: borda, para: gateway } ]
+  - legenda: "A saída para o DNS também é liberada, ou é a primeira coisa que quebra"
+    estados: { dns: ativo }
+    fluxos: [ { de: gateway, para: dns } ]
+  - legenda: "Egress no gateway e ingress no ledger: o salto vai em mTLS"
+    estados: { ledger: ativo }
+    fluxos: [ { de: gateway, para: ledger } ]
+  - legenda: "Outro pod do namespace, sem policy que o permita, não alcança o ledger-core"
+    estados: { outro: falha }
+    fluxos: [ { de: outro, para: ledger } ]
+    anotacao: "sem policy, bloqueado"
