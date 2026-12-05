@@ -21,3 +21,13 @@ arestas:
   - { de: roteador, para: c2, rotulo: "1/4 afetado", estilo: tracejada }
   - { de: roteador, para: c3, via: [{ col: 0, row: 2 }] }
   - { de: roteador, para: c4, via: [{ col: 0, row: 3 }] }
+animacao:
+  - legenda: "Quatro células, réplicas completas da pilha, em duas regiões"
+  - legenda: "O roteador manda cada tenant para a sua célula"
+    estados: { roteador: ativo, c1: ativo, c2: ativo, c3: ativo, c4: ativo }
+    fluxos: [ { de: roteador, para: c1 }, { de: roteador, para: c2 }, { de: roteador, para: c3 }, { de: roteador, para: c4 } ]
+  - legenda: "A célula 2 falha: só os tenants dela são afetados"
+    estados: { c2: falha }
+    anotacao: "raio de explosão: 1/4 dos tenants"
+  - legenda: "As outras três seguem servindo, nas duas regiões"
+    fluxos: [ { de: roteador, para: c1 }, { de: roteador, para: c3 }, { de: roteador, para: c4 } ]
