@@ -8,7 +8,9 @@ import "strings"
 // participant of that track needs an icon, and every state of an estados
 // diagram needs a natureza. It is content validation in the compiler, not a
 // player feature, so it fits the player freeze of 01/dez/2026.
-var trilhasComCoberturaCompleta = map[string]bool{}
+var trilhasComCoberturaCompleta = map[string]bool{
+	"credito-e-risco": true,
+}
 
 // coberturaCompleta lists what a diagram of a ratcheted track still lacks
 // ("" when nothing). fluxo and grafico are out: their nodes are activities
