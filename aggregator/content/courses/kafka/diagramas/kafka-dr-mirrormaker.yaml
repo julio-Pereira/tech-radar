@@ -23,5 +23,18 @@ arestas:
   - { de: offsets-p, para: mm2, rotulo: "lê offsets" }
   - { de: mm2, para: topico-dr, rotulo: "copia" }
   - { de: mm2, para: checkpoints, rotulo: "1000 → 987" }
-  - { de: checkpoints, para: consumidor, rotulo: "retomar" }
+  - { de: checkpoints, para: consumidor, rotulo: "lê" }
   - { de: topico-dr, para: consumidor, rotulo: "consome", estilo: tracejada }
+animacao:
+  - legenda: "O MirrorMaker 2 fica entre o cluster primário e o de DR"
+  - legenda: "Ele copia payments.authorized para o DR, de forma assíncrona"
+    estados: { mm2: ativo, topico-dr: ativo }
+    fluxos: [ { de: topico-p, para: mm2 }, { de: mm2, para: topico-dr } ]
+  - legenda: "Lê os offsets do grupo e grava checkpoints que traduzem um no outro"
+    estados: { checkpoints: destaque }
+    fluxos: [ { de: offsets-p, para: mm2 }, { de: mm2, para: checkpoints } ]
+    anotacao: "1000 na origem é 987 no DR"
+  - legenda: "No failover, o ledger-projector retoma no DR pelo offset traduzido"
+    estados: { topico-p: inativo, offsets-p: inativo, consumidor: ativo }
+    fluxos: [ { de: checkpoints, para: consumidor }, { de: topico-dr, para: consumidor } ]
+    anotacao: "sem a tradução, reprocessa ou pula horas"
