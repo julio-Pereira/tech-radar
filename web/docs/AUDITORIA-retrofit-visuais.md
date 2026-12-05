@@ -265,6 +265,30 @@ foram encurtados, sem subir o teto:
 | `cr-ciclo` | 1110 px | Aresta "sem recuperação" virou "não recuperou" | Abaixo de 1100 px |
 | `cr-cascata` | 1104 px | Aresta "estourou" virou "estoura" | Abaixo de 1100 px |
 
+### Orçamento por rota e tempo de teste
+
+**Rota "marco com gráfico".** Em `route-budget.spec.js`, essa rota media `credito-e-risco`, que
+era o curso "só gráfico". Com as animações, o curso passa a carregar o player animado, e a parcela
+do player sobe de 11350 B para 19514 B. Os tetos de JS não mudam neste plano, e a medida já não
+representa a rota. A rota passou então a `lideranca-tecnica` (marco `planejar-e-prever-com-dados`),
+o único curso com gráfico e sem animação.
+
+| | Antes, em `credito-e-risco` | Agora, em `lideranca-tecnica` |
+|---|---|---|
+| Código (B) | 88462 | 88462 |
+| Player (B) | 11350 | 11350 |
+| Dados (B) | 80259 | 114926 |
+
+Código e player são os mesmos módulos, e o teto deles não mudou. Só o medido de dados é novo,
+porque o curso é outro.
+
+**Aviso para a onda 4:** se `lideranca-tecnica` ganhar animação, a rota "só gráfico" fica sem
+curso.
+
+**Tempo de teste.** O teste de desktop de `diagram-real.spec.js` confere os rótulos em cada passo
+animado. Com 47 passos na trilha, ele leva 12 s no WebKit local e estourou os 30 s no CI. O
+timeout passou a 30 s mais 1 s por passo animado da trilha, sem pular nenhuma verificação.
+
 ### Pedidos ao player
 
 Nenhum. O caso de `cr-perda-esperada` foi resolvido no conteúdo, com a correção do tipo.
