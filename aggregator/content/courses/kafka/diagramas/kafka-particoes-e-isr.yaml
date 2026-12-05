@@ -13,15 +13,15 @@ grupos:
   - { id: b2, rotulo: "broker 2", col: 1, row: 0, cols: 1, rows: 3 }
   - { id: b3, rotulo: "broker 3", col: 2, row: 0, cols: 1, rows: 3 }
 nos:
-  - { id: p0-l, rotulo: "P0 · líder", grupo: b1, col: 0, row: 0, papel: destaque }
-  - { id: p0-s2, rotulo: "P0 · seguidor", grupo: b2, col: 1, row: 0 }
-  - { id: p0-s3, rotulo: "P0 · seguidor", grupo: b3, col: 2, row: 0 }
-  - { id: p1-s1, rotulo: "P1 · seguidor", grupo: b1, col: 0, row: 1 }
-  - { id: p1-l, rotulo: "P1 · líder", grupo: b2, col: 1, row: 1, papel: destaque }
-  - { id: p1-s3, rotulo: "P1 · seguidor", grupo: b3, col: 2, row: 1 }
-  - { id: p2-s1, rotulo: "P2 · seguidor", grupo: b1, col: 0, row: 2 }
-  - { id: p2-s2, rotulo: "P2 · seguidor", grupo: b2, col: 1, row: 2 }
-  - { id: p2-l, rotulo: "P2 · líder", grupo: b3, col: 2, row: 2, papel: destaque }
+  - { id: p0-l, rotulo: "P0 · líder", grupo: b1, col: 0, row: 0, papel: destaque, icone: fila }
+  - { id: p0-s2, rotulo: "P0 · seguidor", grupo: b2, col: 1, row: 0, icone: fila }
+  - { id: p0-s3, rotulo: "P0 · seguidor", grupo: b3, col: 2, row: 0, icone: fila }
+  - { id: p1-s1, rotulo: "P1 · seguidor", grupo: b1, col: 0, row: 1, icone: fila }
+  - { id: p1-l, rotulo: "P1 · líder", grupo: b2, col: 1, row: 1, papel: destaque, icone: fila }
+  - { id: p1-s3, rotulo: "P1 · seguidor", grupo: b3, col: 2, row: 1, icone: fila }
+  - { id: p2-s1, rotulo: "P2 · seguidor", grupo: b1, col: 0, row: 2, icone: fila }
+  - { id: p2-s2, rotulo: "P2 · seguidor", grupo: b2, col: 1, row: 2, icone: fila }
+  - { id: p2-l, rotulo: "P2 · líder", grupo: b3, col: 2, row: 2, papel: destaque, icone: fila }
 arestas:
   - { de: p0-l, para: p0-s2, estilo: tracejada }
   - { de: p0-l, para: p0-s3, estilo: tracejada, via: [{ col: 0, row: 0.5 }, { col: 2, row: 0.5 }] }

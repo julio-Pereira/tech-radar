@@ -9,10 +9,10 @@ descricao: >
   processo morre depois dela e antes do commit, o Kafka aborta tudo e o cartão continua
   cobrado. No replay, cobra de novo.
 participantes:
-  - { id: origem, rotulo: "payments.initiated" }
-  - { id: proc, rotulo: "processador", papel: destaque }
-  - { id: psp, rotulo: "PSP", papel: fora-da-transacao }
-  - { id: destino, rotulo: "payments.authorized" }
+  - { id: origem, rotulo: "payments.initiated", icone: fila }
+  - { id: proc, rotulo: "processador", papel: destaque, icone: servico }
+  - { id: psp, rotulo: "PSP", papel: fora-da-transacao, icone: instituicao }
+  - { id: destino, rotulo: "payments.authorized", icone: fila }
 mensagens:
   - { de: proc, para: origem, rotulo: "poll" }
   - { de: proc, para: proc, rotulo: "beginTransaction" }

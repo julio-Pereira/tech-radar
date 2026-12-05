@@ -11,11 +11,11 @@ descricao: >
 grupos:
   - { id: postgres, rotulo: "Postgres", col: 1, row: 0, cols: 1, rows: 2 }
 nos:
-  - { id: gateway, rotulo: "pix-gateway", col: 0, row: 0, papel: destaque }
-  - { id: pagamentos, rotulo: "pagamentos", grupo: postgres, col: 1, row: 0 }
-  - { id: outbox, rotulo: "outbox", grupo: postgres, col: 1, row: 1, conceito: outbox }
-  - { id: debezium, rotulo: "Debezium (WAL)", col: 2, row: 1 }
-  - { id: topico, rotulo: "payments.initiated", col: 3, row: 1, papel: externo }
+  - { id: gateway, rotulo: "pix-gateway", col: 0, row: 0, papel: destaque, icone: servico }
+  - { id: pagamentos, rotulo: "pagamentos", grupo: postgres, col: 1, row: 0, icone: banco }
+  - { id: outbox, rotulo: "outbox", grupo: postgres, col: 1, row: 1, conceito: outbox, icone: banco }
+  - { id: debezium, rotulo: "Debezium (WAL)", col: 2, row: 1, icone: servico }
+  - { id: topico, rotulo: "payments.initiated", col: 3, row: 1, papel: externo, icone: fila }
 arestas:
   - { de: gateway, para: pagamentos, rotulo: "mesma tx" }
   - { de: gateway, para: outbox, rotulo: "mesma tx" }

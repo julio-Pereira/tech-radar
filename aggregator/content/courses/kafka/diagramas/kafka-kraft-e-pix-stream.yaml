@@ -11,14 +11,14 @@ grupos:
   - { id: quorum, rotulo: "quórum KRaft", col: 0, row: 0, cols: 3, rows: 1 }
   - { id: brokers, rotulo: "brokers", col: 0, row: 1, cols: 3, rows: 1 }
 nos:
-  - { id: c1, rotulo: "controller 1", grupo: quorum, col: 0, row: 0 }
-  - { id: c2, rotulo: "controller 2 (líder)", grupo: quorum, col: 1, row: 0, papel: destaque }
-  - { id: c3, rotulo: "controller 3", grupo: quorum, col: 2, row: 0 }
-  - { id: b1, rotulo: "broker 1", grupo: brokers, col: 0, row: 1 }
-  - { id: b2, rotulo: "broker 2", grupo: brokers, col: 1, row: 1 }
-  - { id: b3, rotulo: "broker 3", grupo: brokers, col: 2, row: 1 }
-  - { id: gateway, rotulo: "pix-gateway", col: 0, row: 2, papel: externo }
-  - { id: ledger, rotulo: "ledger-core", col: 2, row: 2, papel: externo }
+  - { id: c1, rotulo: "controller 1", grupo: quorum, col: 0, row: 0, icone: plataforma }
+  - { id: c2, rotulo: "controller 2 (líder)", grupo: quorum, col: 1, row: 0, papel: destaque, icone: plataforma }
+  - { id: c3, rotulo: "controller 3", grupo: quorum, col: 2, row: 0, icone: plataforma }
+  - { id: b1, rotulo: "broker 1", grupo: brokers, col: 0, row: 1, icone: fila }
+  - { id: b2, rotulo: "broker 2", grupo: brokers, col: 1, row: 1, icone: fila }
+  - { id: b3, rotulo: "broker 3", grupo: brokers, col: 2, row: 1, icone: fila }
+  - { id: gateway, rotulo: "pix-gateway", col: 0, row: 2, papel: externo, icone: servico }
+  - { id: ledger, rotulo: "ledger-core", col: 2, row: 2, papel: externo, icone: servico }
 arestas:
   - { de: c2, para: c1, rotulo: "Raft" }
   - { de: c2, para: c3, rotulo: "Raft" }
