@@ -8,12 +8,12 @@ descricao: >
   disputa. O custo que não se atribui a ninguém vai para um balde próprio e visível, em vez de
   se diluir no total.
 nos:
-  - { id: recursos, rotulo: "recursos + etiquetas", col: 0, row: 1 }
-  - { id: catalogo, rotulo: "catálogo (dono)", col: 0, row: 0, papel: externo }
-  - { id: alocacao, rotulo: "alocação", col: 1, row: 1, papel: destaque }
-  - { id: showback, rotulo: "showback por equipe", col: 2, row: 0 }
-  - { id: rateio, rotulo: "rateio declarado", col: 2, row: 1 }
-  - { id: semdono, rotulo: "balde sem dono", col: 2, row: 2 }
+  - { id: recursos, rotulo: "recursos + etiquetas", col: 0, row: 1, icone: plataforma }
+  - { id: catalogo, rotulo: "catálogo (dono)", col: 0, row: 0, papel: externo, icone: arquivo }
+  - { id: alocacao, rotulo: "alocação", col: 1, row: 1, papel: destaque, icone: job }
+  - { id: showback, rotulo: "showback por equipe", col: 2, row: 0, icone: cliente }
+  - { id: rateio, rotulo: "rateio declarado", col: 2, row: 1, icone: arquivo }
+  - { id: semdono, rotulo: "balde sem dono", col: 2, row: 2, icone: arquivo }
 arestas:
   - { de: recursos, para: alocacao }
   - { de: catalogo, para: alocacao }

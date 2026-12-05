@@ -8,12 +8,12 @@ descricao: >
   de escalonamento e canal, e o frescor do metadado fica visível. Outras automações consomem
   o descritor como dado, como o roteamento de alertas e a alocação de custo.
 nos:
-  - { id: grupo, rotulo: "grupo (dono)", col: 0, row: 0, papel: destaque }
-  - { id: componente, rotulo: "componente", col: 1, row: 0 }
-  - { id: sistema, rotulo: "sistema", col: 2, row: 0 }
-  - { id: api, rotulo: "API", col: 1, row: 1 }
-  - { id: recurso, rotulo: "recurso (banco, fila)", col: 2, row: 1 }
-  - { id: alertas, rotulo: "roteamento de alertas", col: 0, row: 1, papel: externo }
+  - { id: grupo, rotulo: "grupo (dono)", col: 0, row: 0, papel: destaque, icone: pessoa }
+  - { id: componente, rotulo: "componente", col: 1, row: 0, icone: servico }
+  - { id: sistema, rotulo: "sistema", col: 2, row: 0, icone: servico }
+  - { id: api, rotulo: "API", col: 1, row: 1, icone: gateway }
+  - { id: recurso, rotulo: "recurso (banco, fila)", col: 2, row: 1, icone: banco }
+  - { id: alertas, rotulo: "roteamento de alertas", col: 0, row: 1, papel: externo, icone: job }
 arestas:
   - { de: grupo, para: componente, rotulo: "é dono" }
   - { de: componente, para: sistema, rotulo: "pertence" }
