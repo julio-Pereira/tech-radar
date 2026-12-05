@@ -12,12 +12,12 @@ grupos:
   - { id: primario, rotulo: "cluster primário", col: 0, row: 0, cols: 1, rows: 2 }
   - { id: dr, rotulo: "cluster de DR", col: 2, row: 0, cols: 1, rows: 2 }
 nos:
-  - { id: topico-p, rotulo: "payments.authorized", grupo: primario, col: 0, row: 0 }
-  - { id: offsets-p, rotulo: "offsets do grupo", grupo: primario, col: 0, row: 1 }
-  - { id: mm2, rotulo: "MirrorMaker 2", col: 1, row: 0, papel: destaque }
-  - { id: topico-dr, rotulo: "payments.authorized", grupo: dr, col: 2, row: 0 }
-  - { id: checkpoints, rotulo: "checkpoints", grupo: dr, col: 2, row: 1 }
-  - { id: consumidor, rotulo: "ledger-projector", col: 3, row: 1, papel: externo }
+  - { id: topico-p, rotulo: "payments.authorized", grupo: primario, col: 0, row: 0, icone: fila }
+  - { id: offsets-p, rotulo: "offsets do grupo", grupo: primario, col: 0, row: 1, icone: fila }
+  - { id: mm2, rotulo: "MirrorMaker 2", col: 1, row: 0, papel: destaque, icone: servico }
+  - { id: topico-dr, rotulo: "payments.authorized", grupo: dr, col: 2, row: 0, icone: fila }
+  - { id: checkpoints, rotulo: "checkpoints", grupo: dr, col: 2, row: 1, icone: fila }
+  - { id: consumidor, rotulo: "ledger-projector", col: 3, row: 1, papel: externo, icone: servico }
 arestas:
   - { de: topico-p, para: mm2, rotulo: "lê" }
   - { de: offsets-p, para: mm2, rotulo: "lê offsets" }

@@ -9,11 +9,11 @@ descricao: >
   lote, com a mesma numeração, e o broker descarta a repetição. Só então o callback
   informa sucesso ou erro à aplicação.
 participantes:
-  - { id: app, rotulo: "aplicação", papel: destaque }
-  - { id: acumulador, rotulo: "acumulador" }
-  - { id: sender, rotulo: "sender (I/O)" }
-  - { id: lider, rotulo: "líder da partição" }
-  - { id: isr, rotulo: "seguidores (ISR)" }
+  - { id: app, rotulo: "aplicação", papel: destaque, icone: servico }
+  - { id: acumulador, rotulo: "acumulador", icone: fila }
+  - { id: sender, rotulo: "sender (I/O)", icone: plataforma }
+  - { id: lider, rotulo: "líder da partição", icone: fila }
+  - { id: isr, rotulo: "seguidores (ISR)", icone: fila }
 mensagens:
   - { de: app, para: acumulador, rotulo: "send(): enfileira", nota: "retorna na hora" }
   - { de: acumulador, para: sender, rotulo: "lote fecha", nota: "batch.size ou linger.ms" }

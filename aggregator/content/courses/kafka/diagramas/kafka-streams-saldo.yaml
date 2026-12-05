@@ -11,13 +11,13 @@ descricao: >
 grupos:
   - { id: app, rotulo: "app Streams (por partição)", col: 1, row: 0, cols: 2, rows: 2 }
 nos:
-  - { id: entrada, rotulo: "lançamentos", col: 0, row: 0, papel: externo }
-  - { id: kstream, rotulo: "KStream", grupo: app, col: 1, row: 0 }
-  - { id: agg, rotulo: "groupByKey + aggregate", grupo: app, col: 2, row: 0, papel: destaque }
-  - { id: store, rotulo: "state store (RocksDB)", grupo: app, col: 2, row: 1 }
-  - { id: ktable, rotulo: "KTable de saldos", grupo: app, col: 1, row: 1 }
-  - { id: changelog, rotulo: "changelog compactado", col: 3, row: 1, papel: externo }
-  - { id: saida, rotulo: "saldos (compactado)", col: 0, row: 1, papel: externo }
+  - { id: entrada, rotulo: "lançamentos", col: 0, row: 0, papel: externo, icone: fila }
+  - { id: kstream, rotulo: "KStream", grupo: app, col: 1, row: 0, icone: servico }
+  - { id: agg, rotulo: "aggregate por conta", grupo: app, col: 2, row: 0, papel: destaque, icone: servico }
+  - { id: store, rotulo: "store RocksDB", grupo: app, col: 2, row: 1, icone: banco }
+  - { id: ktable, rotulo: "KTable de saldos", grupo: app, col: 1, row: 1, icone: banco }
+  - { id: changelog, rotulo: "changelog", col: 3, row: 1, papel: externo, icone: fila }
+  - { id: saida, rotulo: "saldos (compactado)", col: 0, row: 1, papel: externo, icone: fila }
 arestas:
   - { de: entrada, para: kstream }
   - { de: kstream, para: agg }
