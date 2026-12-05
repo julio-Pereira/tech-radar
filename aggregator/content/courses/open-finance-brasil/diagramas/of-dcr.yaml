@@ -9,9 +9,9 @@ descricao: >
   SSA, e só então devolve o client_id. Atualizar chaves e remover o registro usam o mesmo
   ciclo.
 participantes:
-  - { id: tpp, rotulo: "TPP" }
-  - { id: as, rotulo: "transmissor (AS)", papel: destaque }
-  - { id: dir, rotulo: "diretório", papel: externo }
+  - { id: tpp, rotulo: "TPP", icone: instituicao }
+  - { id: as, rotulo: "transmissor (AS)", papel: destaque, icone: identidade }
+  - { id: dir, rotulo: "diretório", papel: externo, icone: identidade }
 mensagens:
   - { de: tpp, para: dir, rotulo: "pede a SSA", tipo: sync }
   - { de: dir, para: tpp, rotulo: "SSA (JWT assinado)", tipo: reply }
@@ -20,3 +20,15 @@ mensagens:
   - { de: dir, para: as, rotulo: "ativa", tipo: reply }
   - { de: as, para: as, rotulo: "assinatura, exp, cert", tipo: sync }
   - { de: as, para: tpp, rotulo: "client_id", tipo: reply }
+animacao:
+  - legenda: "O TPP obtém do diretório a SSA, um JWT assinado pelo diretório"
+    ate: 2
+  - legenda: "O TPP apresenta a SSA ao registro do transmissor, numa conexão mTLS"
+    ate: 3
+  - legenda: "O transmissor busca no diretório o JWKS e o status atual da organização"
+    ate: 5
+    anotacao: "SSA bem assinada de org revogada não vale"
+  - legenda: "Confere assinatura, emissor, expiração e se o certificado é da mesma organização"
+    ate: 6
+  - legenda: "Só então devolve o client_id; atualizar e remover seguem o mesmo ciclo"
+    ate: 7
