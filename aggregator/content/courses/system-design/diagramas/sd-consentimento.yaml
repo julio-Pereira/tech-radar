@@ -9,9 +9,9 @@ descricao: >
   por evento para invalidar o cache, porque o TTL sozinho só garante o limite superior. Os
   estados oficiais da especificação do Open Finance estão na trilha open-finance-brasil.
 estados:
-  - { id: autorizado, rotulo: "autorizado", col: 0, row: 0, papel: destaque }
-  - { id: expirado, rotulo: "expirado", col: 1, row: 0 }
-  - { id: revogado, rotulo: "revogado", col: 1, row: 1 }
+  - { id: autorizado, rotulo: "autorizado", col: 0, row: 0, papel: destaque, natureza: sucesso }
+  - { id: expirado, rotulo: "expirado", col: 1, row: 0, natureza: falha }
+  - { id: revogado, rotulo: "revogado", col: 1, row: 1, natureza: falha }
 inicial: autorizado
 finais: [expirado, revogado]
 transicoes:
