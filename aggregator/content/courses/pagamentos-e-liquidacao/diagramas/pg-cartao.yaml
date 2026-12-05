@@ -9,10 +9,10 @@ descricao: >
   percorre a cadeia até o emissor desfazer o hold. São quatro saltos, cada um com latência e
   modo de falha próprios.
 participantes:
-  - { id: loja, rotulo: "lojista" }
-  - { id: adq, rotulo: "adquirente", papel: destaque }
-  - { id: band, rotulo: "bandeira" }
-  - { id: emi, rotulo: "emissor" }
+  - { id: loja, rotulo: "lojista", icone: cliente }
+  - { id: adq, rotulo: "adquirente", papel: destaque, icone: instituicao }
+  - { id: band, rotulo: "bandeira", icone: instituicao }
+  - { id: emi, rotulo: "emissor", icone: instituicao }
 mensagens:
   - { de: loja, para: adq, rotulo: "autoriza R$ 120", tipo: sync }
   - { de: adq, para: band, rotulo: "autoriza", tipo: sync }
