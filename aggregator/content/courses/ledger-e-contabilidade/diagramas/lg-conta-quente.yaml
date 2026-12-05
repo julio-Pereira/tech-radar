@@ -8,12 +8,12 @@ descricao: >
   normalmente da partida dobrada. O saldo lógico é a soma dos fragmentos, e a consulta externa
   vê só a conta lógica.
 nos:
-  - { id: entrada, rotulo: "lançamentos de tarifa", col: 0, row: 1 }
-  - { id: f1, rotulo: "tarifas #1", col: 1, row: 0 }
-  - { id: f2, rotulo: "tarifas #2", col: 1, row: 1 }
-  - { id: f3, rotulo: "tarifas #3", col: 1, row: 2 }
-  - { id: logico, rotulo: "saldo lógico = Σ", col: 2, row: 1, papel: destaque }
-  - { id: consulta, rotulo: "consulta de saldo", col: 3, row: 1, papel: externo }
+  - { id: entrada, rotulo: "lançamentos de tarifa", col: 0, row: 1, icone: fila }
+  - { id: f1, rotulo: "tarifas #1", col: 1, row: 0, icone: banco }
+  - { id: f2, rotulo: "tarifas #2", col: 1, row: 1, icone: banco }
+  - { id: f3, rotulo: "tarifas #3", col: 1, row: 2, icone: banco }
+  - { id: logico, rotulo: "saldo lógico = Σ", col: 2, row: 1, papel: destaque, icone: banco }
+  - { id: consulta, rotulo: "consulta de saldo", col: 3, row: 1, papel: externo, icone: cliente }
 arestas:
   - { de: entrada, para: f1 }
   - { de: entrada, para: f2 }

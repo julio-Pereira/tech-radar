@@ -18,3 +18,18 @@ arestas:
   - { de: l2, para: l3 }
   - { de: l2, para: l4, rotulo: "se foi engano" }
   - { de: update, para: l1, rotulo: "negado pelo banco", tipo: falha }
+animacao:
+  - legenda: "O lançamento L1 foi gravado com a tarifa errada"
+  - legenda: "Corrigir L1 no lugar não existe: o banco nega UPDATE e DELETE à aplicação"
+    estados: { update: falha }
+    fluxos: [ { de: update, para: l1 } ]
+  - legenda: "A correção é L2, o estorno: o lançamento inverso exato, com referência a L1"
+    estados: { l2: ativo }
+    fluxos: [ { de: l1, para: l2 } ]
+  - legenda: "Depois vem L3, o relançamento com a tarifa correta"
+    estados: { l3: ativo }
+    fluxos: [ { de: l2, para: l3 } ]
+  - legenda: "Outro caso: se o estorno foi engano, L4 o desfaz, referenciando L2"
+    estados: { l3: inativo, l4: ativo }
+    fluxos: [ { de: l2, para: l4 } ]
+    anotacao: "cada elo guarda quem, quando e por quê"
