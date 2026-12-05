@@ -20,3 +20,19 @@ arestas:
   - { de: knock, para: recusa, tipo: falha }
   - { de: capacidade, para: recusa, tipo: falha }
   - { de: score, para: recusa, tipo: falha }
+animacao:
+  - legenda: "A proposta passa pelas camadas sempre na mesma ordem"
+  - legenda: "Regras de corte primeiro, sem consulta cara: documento inválido, restrição grave"
+    estados: { knock: ativo }
+  - legenda: "A capacidade de pagamento confere comprometimento de renda e parcela por renda"
+    estados: { capacidade: ativo }
+    fluxos: [ { de: knock, para: capacidade } ]
+  - legenda: "O score aplica faixas e cutoffs"
+    estados: { score: ativo }
+    fluxos: [ { de: capacidade, para: score } ]
+  - legenda: "A tabela de estratégia cruza score e renda e devolve limite, taxa e prazo"
+    estados: { tabela: ativo }
+    fluxos: [ { de: score, para: tabela } ]
+  - legenda: "Outro caso: qualquer camada pode recusar, e a recusa leva o motivo dela"
+    estados: { score: inativo, tabela: inativo, recusa: falha }
+    fluxos: [ { de: capacidade, para: recusa } ]

@@ -9,6 +9,7 @@ import "strings"
 // diagram needs a natureza. It is content validation in the compiler, not a
 // player feature, so it fits the player freeze of 01/dez/2026.
 var trilhasComCoberturaCompleta = map[string]bool{
+	"credito-e-risco":         true,
 	"go-fintech":              true,
 	"ledger-e-contabilidade":  true,
 	"open-finance-brasil":     true,
