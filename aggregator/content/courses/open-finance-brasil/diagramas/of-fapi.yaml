@@ -9,10 +9,10 @@ descricao: >
   recebe um token vinculado ao certificado. A API só aceita o token se a conexão atual usa o
   mesmo certificado.
 participantes:
-  - { id: tpp, rotulo: "TPP" }
-  - { id: cliente, rotulo: "cliente" }
-  - { id: as, rotulo: "servidor de autorização", papel: destaque }
-  - { id: api, rotulo: "API de dados" }
+  - { id: tpp, rotulo: "TPP", icone: instituicao }
+  - { id: cliente, rotulo: "cliente", icone: cliente }
+  - { id: as, rotulo: "servidor de autorização", papel: destaque, icone: identidade }
+  - { id: api, rotulo: "API de dados", icone: gateway }
 mensagens:
   - { de: tpp, para: as, rotulo: "PAR: request object", tipo: sync }
   - { de: as, para: tpp, rotulo: "request_uri", tipo: reply }
@@ -21,3 +21,15 @@ mensagens:
   - { de: tpp, para: as, rotulo: "code + PKCE (mTLS)", tipo: sync }
   - { de: as, para: tpp, rotulo: "token vinculado", tipo: reply }
   - { de: tpp, para: api, rotulo: "chamada + token", tipo: sync, nota: "mesmo certificado?" }
+animacao:
+  - legenda: "O TPP empurra o request object assinado pelo PAR e recebe uma referência opaca"
+    ate: 2
+  - legenda: "O cliente autentica e consente no servidor de autorização"
+    ate: 3
+  - legenda: "O código volta à redirect_uri exata, com state e nonce conferidos"
+    ate: 4
+  - legenda: "Na troca, o TPP prova o PKCE e recebe um token vinculado ao certificado"
+    ate: 6
+  - legenda: "A API só aceita o token se a conexão atual usa o mesmo certificado"
+    ate: 7
+    anotacao: "token copiado não serve sem a chave"
