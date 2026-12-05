@@ -197,7 +197,7 @@ func compileCourse(dir string, index bridgeIndex, planned map[string]bool, vocab
 		return CompiledCourse{}, nil, fmt.Errorf("course %q has no milestones", manifest.Slug)
 	}
 
-	diagramas, err := loadDiagramas(dir, conceitos)
+	diagramas, err := loadDiagramas(dir, manifest.Slug, conceitos)
 	if err != nil {
 		return CompiledCourse{}, nil, err
 	}
