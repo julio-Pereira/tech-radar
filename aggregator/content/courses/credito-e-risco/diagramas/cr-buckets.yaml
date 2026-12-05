@@ -8,13 +8,13 @@ descricao: >
   31 a 60, uma renegociação liquida o contrato e origina outro, sem zerar o histórico de
   atraso para a provisão.
 estados:
-  - { id: emdia, rotulo: "EM DIA", col: 0, row: 0, natureza: neutro }
-  - { id: f1, rotulo: "1–30", col: 1, row: 0, natureza: neutro }
-  - { id: f2, rotulo: "31–60", col: 2, row: 0, papel: destaque, natureza: neutro }
-  - { id: f3, rotulo: "61–90", col: 3, row: 0, natureza: neutro }
-  - { id: f4, rotulo: "ACIMA DE 90", col: 3, row: 1, natureza: neutro }
-  - { id: baixado, rotulo: "BAIXADO", col: 2, row: 1, natureza: falha }
-  - { id: renegociado, rotulo: "RENEGOCIADO", col: 1, row: 1, natureza: sucesso }
+  - { id: emdia, rotulo: "EM DIA", col: 0, row: 0 }
+  - { id: f1, rotulo: "1–30", col: 1, row: 0 }
+  - { id: f2, rotulo: "31–60", col: 2, row: 0, papel: destaque }
+  - { id: f3, rotulo: "61–90", col: 3, row: 0 }
+  - { id: f4, rotulo: "ACIMA DE 90", col: 3, row: 1 }
+  - { id: baixado, rotulo: "BAIXADO", col: 2, row: 1 }
+  - { id: renegociado, rotulo: "RENEGOCIADO", col: 1, row: 1 }
 inicial: emdia
 finais: [baixado, renegociado]
 transicoes:
@@ -25,28 +25,3 @@ transicoes:
   - { de: f3, para: f4, evento: "+30 d" }
   - { de: f4, para: baixado, evento: "baixa" }
   - { de: f2, para: renegociado, evento: "renegocia" }
-animacao:
-  - legenda: "O contrato está em dia"
-    atual: emdia
-  - legenda: "Uma parcela vence sem pagamento: faixa de 1 a 30 dias"
-    atual: f1
-    transicao: { de: emdia, para: f1 }
-  - legenda: "Mais 30 dias sem regularizar: o contrato rola para 31 a 60"
-    atual: f2
-    transicao: { de: f1, para: f2 }
-  - legenda: "E rola de novo: 61 a 90 dias"
-    atual: f3
-    transicao: { de: f2, para: f3 }
-  - legenda: "Acima de 90 dias, vira candidato a baixa para prejuízo"
-    atual: f4
-    transicao: { de: f3, para: f4 }
-  - legenda: "Baixado para prejuízo: estado terminal"
-    atual: baixado
-    transicao: { de: f4, para: baixado }
-  - legenda: "Outro caminho: na faixa de 1 a 30, pagar devolve o contrato a em dia"
-    atual: emdia
-    transicao: { de: f1, para: emdia }
-  - legenda: "Outro caminho: em 31 a 60, a renegociação liquida o contrato e origina outro"
-    atual: renegociado
-    transicao: { de: f2, para: renegociado }
-    anotacao: "o histórico de atraso não zera"

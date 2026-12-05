@@ -9,10 +9,10 @@ descricao: >
   sem o gatilho. Do estágio 3, o crédito pode ir para baixa. Nomes e gatilhos simplificados;
   confira a norma brasileira vigente sobre perda esperada.
 estados:
-  - { id: e1, rotulo: "ESTÁGIO 1 · 12 meses", col: 0, row: 0, natureza: neutro }
-  - { id: e2, rotulo: "ESTÁGIO 2 · vida inteira", col: 1, row: 0, papel: destaque, natureza: neutro }
-  - { id: e3, rotulo: "ESTÁGIO 3 · problemático", col: 2, row: 0, natureza: neutro }
-  - { id: baixa, rotulo: "BAIXADO", col: 2, row: 1, natureza: falha }
+  - { id: e1, rotulo: "ESTÁGIO 1 · 12 meses", col: 0, row: 0 }
+  - { id: e2, rotulo: "ESTÁGIO 2 · vida inteira", col: 1, row: 0, papel: destaque }
+  - { id: e3, rotulo: "ESTÁGIO 3 · problemático", col: 2, row: 0 }
+  - { id: baixa, rotulo: "BAIXADO", col: 2, row: 1 }
 inicial: e1
 finais: [baixa]
 transicoes:
@@ -21,21 +21,3 @@ transicoes:
   - { de: e2, para: e1, evento: "cura", guarda: "observação" }
   - { de: e3, para: e2, evento: "cura", guarda: "observação" }
   - { de: e3, para: baixa, evento: "baixa" }
-animacao:
-  - legenda: "O contrato nasce no estágio 1: provisão da perda esperada em 12 meses"
-    atual: e1
-  - legenda: "Atraso acima de 30 dias dispara o SICR: estágio 2, provisão pela vida inteira"
-    atual: e2
-    transicao: { de: e1, para: e2 }
-  - legenda: "O default leva ao estágio 3, de ativo problemático"
-    atual: e3
-    transicao: { de: e2, para: e3 }
-  - legenda: "A cura volta um estágio, só depois de um período de observação sem o gatilho"
-    atual: e2
-    transicao: { de: e3, para: e2 }
-  - legenda: "E do estágio 2 ao 1, de novo depois da observação"
-    atual: e1
-    transicao: { de: e2, para: e1 }
-  - legenda: "Outro desfecho: do estágio 3, o crédito vai para baixa"
-    atual: baixa
-    transicao: { de: e3, para: baixa }

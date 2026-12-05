@@ -28,12 +28,7 @@ const ROTAS = [
   { nome: 'marco com diagrama estático', url: '/#/learn/arquitetura-de-software', marco: 'estilos-arquiteturais', medido: { codigo: 85330, player: 8218, dados: 53619 } },
   { nome: 'marco com diagrama animado com indicadores e walkthrough com métricas (caso Pix)', url: '/#/learn/system-design', marco: 'caso-pix-ponta-a-ponta', medido: { codigo: 101756, player: 24644, dados: 101228 } },
   { nome: 'marco com walkthrough e métricas', url: '/#/learn/dados-distribuidos', marco: 'transacoes-distribuidas', medido: { codigo: 101756, player: 24644, dados: 159386 } },
-  // 05 dez 2026 (retrofit de visuais): credito-e-risco ganhou diagramas
-  // animados e deixou de ser uma rota "só gráfico"; a rota passa a
-  // lideranca-tecnica, o único curso com gráfico e sem animação. Código e
-  // player medem o mesmo de antes (os mesmos módulos); só o dado é outro
-  // curso (AUDITORIA-retrofit-visuais.md, credito-e-risco).
-  { nome: 'marco com gráfico', url: '/#/learn/lideranca-tecnica', marco: 'planejar-e-prever-com-dados', medido: { codigo: 88462, player: 11350, dados: 114926 } },
+  { nome: 'marco com gráfico', url: '/#/learn/credito-e-risco', marco: 'matematica-do-credito', medido: { codigo: 88462, player: 11350, dados: 80259 } },
 ];
 const teto = (/** @type {number} */ n) => Math.ceil(n * 1.1);
 

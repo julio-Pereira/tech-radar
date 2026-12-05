@@ -7,19 +7,11 @@ descricao: >
   aprovado, deixando R$ 200. O segundo afeta zero linhas e recebe a recusa explicada, limite
   insuficiente. O limite nunca fica negativo, sem nenhum lock explícito.
 participantes:
-  - { id: a, rotulo: "saque A", icone: cliente }
-  - { id: lim, rotulo: "limites", papel: destaque, icone: banco }
-  - { id: b, rotulo: "saque B", icone: cliente }
+  - { id: a, rotulo: "saque A" }
+  - { id: lim, rotulo: "limites", papel: destaque }
+  - { id: b, rotulo: "saque B" }
 mensagens:
   - { de: a, para: lim, rotulo: "reserva 800 se ≥ 800", tipo: sync }
   - { de: b, para: lim, rotulo: "reserva 800 se ≥ 800", tipo: sync }
   - { de: lim, para: a, rotulo: "aprovado, resta 200", tipo: reply }
   - { de: lim, para: b, rotulo: "limite insuficiente", tipo: reply }
-animacao:
-  - legenda: "Dois saques de R$ 800 chegam quase juntos, cada um com escrita condicional"
-    ate: 2
-  - legenda: "O primeiro afeta uma linha: aprovado, e restam R$ 200"
-    ate: 3
-  - legenda: "O segundo afeta zero linhas e recebe a recusa explicada"
-    ate: 4
-    anotacao: "sem lock explícito, o limite não fica negativo"

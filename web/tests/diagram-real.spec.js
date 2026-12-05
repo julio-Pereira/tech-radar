@@ -61,19 +61,13 @@ test('the build produced diagram data', () => {
 
 for (const slug of slugs) {
   test(`${slug}: every diagram is drawn, legible and fits a 1280px desktop`, async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await openAll(page, slug);
     // A walkthrough layer's diagram is drawn by the walkthrough, not as a
     // figure; walkthrough.spec.js checks its labels at every event.
     const camadas = new Set(walkthroughLayers(slug));
-    const diagramas = JSON.parse(fs.readFileSync(path.join(diagramDir, `${slug}.json`), 'utf8')).diagramas;
-    const ids = Object.keys(diagramas).filter((id) => !camadas.has(id));
-    // Every step of every animated diagram is checked below, so the work
-    // grows with the track's content: a second per step on top of the
-    // default (credito-e-risco has 47 steps, and WebKit on CI is about three
-    // times slower than locally).
-    const passos = ids.reduce((n, id) => n + (diagramas[id].animacao || []).length, 0);
-    test.setTimeout(30_000 + 1_000 * passos);
-    await page.setViewportSize({ width: 1280, height: 900 });
-    await openAll(page, slug);
+    const ids = Object.keys(JSON.parse(fs.readFileSync(path.join(diagramDir, `${slug}.json`), 'utf8')).diagramas)
+      .filter((id) => !camadas.has(id));
 
     const report = await page.evaluate(() => {
       /** @type {string[]} */
