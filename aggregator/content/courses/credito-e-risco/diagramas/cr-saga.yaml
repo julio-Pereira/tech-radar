@@ -20,3 +20,21 @@ arestas:
   - { de: desembolsar, para: registrar }
   - { de: desembolsar, para: falhou, tipo: falha }
   - { de: falhou, para: reverte, tipo: compensacao }
+animacao:
+  - legenda: "Contratar é uma saga: aprovar, assinar, desembolsar e registrar"
+  - legenda: "Aprovada, a proposta segue para a assinatura da CCB"
+    estados: { aprovar: ativo, assinar: ativo }
+    fluxos: [ { de: aprovar, para: assinar } ]
+  - legenda: "Com a CCB assinada, a saga pede o desembolso"
+    estados: { desembolsar: ativo }
+    fluxos: [ { de: assinar, para: desembolsar } ]
+  - legenda: "No caminho feliz, o dinheiro sai e o contrato é registrado"
+    estados: { registrar: ativo }
+    fluxos: [ { de: desembolsar, para: registrar } ]
+  - legenda: "Outro caso: o desembolso falha depois da assinatura"
+    estados: { registrar: inativo, desembolsar: falha, falhou: falha }
+    fluxos: [ { de: desembolsar, para: falhou } ]
+  - legenda: "A saga reverte a formalização: nenhum contrato assinado fica sem dinheiro"
+    estados: { reverte: ativo, assinar: inativo }
+    fluxos: [ { de: falhou, para: reverte } ]
+    anotacao: "cada comando leva chave de idempotência"
