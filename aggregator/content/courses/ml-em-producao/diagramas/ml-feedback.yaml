@@ -8,12 +8,12 @@ descricao: >
   de algumas decisões piores, para aprender o que o modelo nunca escolheria. O holdout, uma fração
   constante da base sem nenhuma oferta guiada por modelo, mede o efeito do sistema inteiro.
 nos:
-  - { id: modelo, rotulo: "modelo", col: 0, row: 0, papel: destaque }
-  - { id: decisoes, rotulo: "decisões tomadas", col: 1, row: 0 }
-  - { id: dataset, rotulo: "dataset de treino", col: 1, row: 1 }
-  - { id: treino, rotulo: "treino", col: 0, row: 1 }
-  - { id: explora, rotulo: "exploração ε", col: 2, row: 0, papel: externo }
-  - { id: holdout, rotulo: "holdout sem modelo", col: 2, row: 1, papel: externo }
+  - { id: modelo, rotulo: "modelo", col: 0, row: 0, papel: destaque, icone: servico }
+  - { id: decisoes, rotulo: "decisões tomadas", col: 1, row: 0, icone: arquivo }
+  - { id: dataset, rotulo: "dataset de treino", col: 1, row: 1, icone: banco }
+  - { id: treino, rotulo: "treino", col: 0, row: 1, icone: job }
+  - { id: explora, rotulo: "exploração ε", col: 2, row: 0, papel: externo, icone: servico }
+  - { id: holdout, rotulo: "holdout sem modelo", col: 2, row: 1, papel: externo, icone: pessoa }
 arestas:
   - { de: modelo, para: decisoes }
   - { de: decisoes, para: dataset }
@@ -21,3 +21,21 @@ arestas:
   - { de: treino, para: modelo }
   - { de: explora, para: decisoes, estilo: tracejada }
   - { de: holdout, para: dataset, rotulo: "referência", estilo: tracejada }
+animacao:
+  - legenda: "Modelo, decisões, dataset e treino formam um ciclo"
+  - legenda: "O modelo decide as ofertas, e só as decisões tomadas ficam registradas"
+    estados: { modelo: ativo, decisoes: ativo }
+    fluxos: [ { de: modelo, para: decisoes } ]
+  - legenda: "Só essas decisões viram dataset de treino: o que não foi oferecido fica desconhecido"
+    estados: { dataset: ativo }
+    fluxos: [ { de: decisoes, para: dataset } ]
+  - legenda: "O próximo modelo aprende o padrão das decisões, não o efeito real da oferta"
+    estados: { treino: ativo, modelo: falha }
+    fluxos: [ { de: dataset, para: treino }, { de: treino, para: modelo } ]
+    anotacao: "laço de reforço: a realidade não o corrige"
+  - legenda: "A exploração decide diferente numa fração pequena, ao custo de decisões piores"
+    estados: { explora: ativo, modelo: ativo }
+    fluxos: [ { de: explora, para: decisoes } ]
+  - legenda: "O holdout, sem oferta guiada por modelo, mede o efeito do sistema inteiro"
+    estados: { holdout: ativo }
+    fluxos: [ { de: holdout, para: dataset } ]

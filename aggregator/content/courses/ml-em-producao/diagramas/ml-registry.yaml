@@ -6,19 +6,40 @@ descricao: >
   gates exigem superar o baseline, contrato de entrada e saída compatível e proveniência
   verificável; só então ela vai para shadow. Em shadow, decide sem efeito e é comparada com
   produção; depois vai para canário, com uma fração do tráfego real, e então para produção. Se o
-  canário piora, o rollback restaura modelo e versão de features juntos, e a versão é arquivada.
+  canário piora, o rollback restaura modelo e versão de features juntos, e a versão é descartada.
+  Uma versão de produção substituída por outra é arquivada; no registry, as duas ficam no estágio
+  arquivado.
 estados:
-  - { id: candidato, rotulo: "CANDIDATO", col: 0, row: 0 }
-  - { id: shadow, rotulo: "SHADOW", col: 1, row: 0 }
-  - { id: canario, rotulo: "CANÁRIO", col: 2, row: 0, papel: destaque }
-  - { id: producao, rotulo: "PRODUÇÃO", col: 3, row: 0 }
-  - { id: arquivado, rotulo: "ARQUIVADO", col: 2, row: 1 }
+  - { id: candidato, rotulo: "CANDIDATO", col: 0, row: 0, natureza: neutro }
+  - { id: shadow, rotulo: "SHADOW", col: 1, row: 0, natureza: neutro }
+  - { id: canario, rotulo: "CANÁRIO", col: 2, row: 0, papel: destaque, natureza: neutro }
+  - { id: producao, rotulo: "PRODUÇÃO", col: 3, row: 0, natureza: neutro }
+  - { id: arquivado, rotulo: "ARQUIVADO", col: 3, row: 1, natureza: sucesso }
+  - { id: descartado, rotulo: "DESCARTADO", col: 2, row: 1, natureza: falha }
 inicial: candidato
-finais: [arquivado]
+finais: [arquivado, descartado]
 transicoes:
   - { de: candidato, para: shadow, evento: "gates ok" }
   - { de: shadow, para: canario, evento: "comparou bem" }
   - { de: canario, para: producao, evento: "métricas ok" }
-  - { de: canario, para: arquivado, evento: "rollback" }
+  - { de: canario, para: descartado, evento: "rollback" }
   - { de: producao, para: arquivado, evento: "substituído" }
-  - { de: shadow, para: arquivado, evento: "pior" }
+  - { de: shadow, para: descartado, evento: "pior" }
+animacao:
+  - legenda: "Cada versão treinada entra como candidata, com métricas, hashes e model card"
+    atual: candidato
+  - legenda: "Superou o baseline, tem contrato compatível e proveniência: vai para shadow"
+    atual: shadow
+    transicao: { de: candidato, para: shadow }
+  - legenda: "Em shadow decide sem efeito; comparada bem com produção, vai para canário"
+    atual: canario
+    transicao: { de: shadow, para: canario }
+  - legenda: "No canário, uma fração do tráfego real recebe a decisão; com métricas ok, produção"
+    atual: producao
+    transicao: { de: canario, para: producao }
+  - legenda: "Quando outra versão a substitui em produção, ela é arquivada"
+    atual: arquivado
+    transicao: { de: producao, para: arquivado }
+  - legenda: "Outro caminho: o canário piora, e o rollback restaura modelo e features juntos"
+    atual: descartado
+    transicao: { de: canario, para: descartado }
