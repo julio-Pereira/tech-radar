@@ -8,10 +8,10 @@ descricao: >
   com o token 41. O storage já aceitou o 42 e recusa qualquer escrita com número menor: a
   proteção está onde a escrita acontece, a única que sobrevive a uma pausa arbitrária.
 participantes:
-  - { id: a, rotulo: "processo A" }
-  - { id: redis, rotulo: "lock (Redis)" }
-  - { id: b, rotulo: "processo B" }
-  - { id: storage, rotulo: "storage", papel: destaque }
+  - { id: a, rotulo: "processo A", icone: servico }
+  - { id: redis, rotulo: "lock (Redis)", icone: cache }
+  - { id: b, rotulo: "processo B", icone: servico }
+  - { id: storage, rotulo: "storage", papel: destaque, icone: banco }
 mensagens:
   - { de: a, para: redis, rotulo: "SET NX PX 30000" }
   - { de: redis, para: a, rotulo: "ok, token 41", tipo: reply }

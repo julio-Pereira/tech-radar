@@ -9,13 +9,13 @@ descricao: >
   escrita mais recente. A fórmula não cobre o sloppy quorum, a escrita concorrente nem o
   relógio decidindo quem vence.
 nos:
-  - { id: n1, rotulo: "nó 1", col: 1, row: 0 }
-  - { id: n2, rotulo: "nó 2 · réplica", col: 2, row: 0, papel: destaque }
-  - { id: n3, rotulo: "nó 3 · réplica", col: 3, row: 1, papel: destaque }
-  - { id: n4, rotulo: "nó 4 · réplica", col: 2, row: 2, papel: destaque }
-  - { id: n5, rotulo: "nó 5", col: 1, row: 2 }
-  - { id: n6, rotulo: "nó 6", col: 0, row: 1 }
-  - { id: chave, rotulo: "chave K: N=3", col: 1, row: 1, papel: externo }
+  - { id: n1, rotulo: "nó 1", col: 1, row: 0, icone: banco }
+  - { id: n2, rotulo: "nó 2 · réplica", col: 2, row: 0, papel: destaque, icone: banco }
+  - { id: n3, rotulo: "nó 3 · réplica", col: 3, row: 1, papel: destaque, icone: banco }
+  - { id: n4, rotulo: "nó 4 · réplica", col: 2, row: 2, papel: destaque, icone: banco }
+  - { id: n5, rotulo: "nó 5", col: 1, row: 2, icone: banco }
+  - { id: n6, rotulo: "nó 6", col: 0, row: 1, icone: banco }
+  - { id: chave, rotulo: "chave K: N=3", col: 1, row: 1, papel: externo, icone: arquivo }
 arestas:
   - { de: n1, para: n2 }
   - { de: n2, para: n3 }
@@ -26,3 +26,14 @@ arestas:
   - { de: chave, para: n2, estilo: tracejada }
   - { de: chave, para: n3, rotulo: "W=2, R=2", estilo: tracejada }
   - { de: chave, para: n4, estilo: tracejada }
+animacao:
+  - legenda: "Os seis nós formam um anel, cada um dono de uma faixa da chave"
+  - legenda: "A chave K é replicada nos três nós seguintes do anel: N = 3"
+    estados: { chave: destaque, n2: ativo, n3: ativo, n4: ativo }
+  - legenda: "A escrita termina quando W = 2 réplicas confirmam"
+    estados: { n2: destaque, n3: destaque }
+    fluxos: [ { de: chave, para: n2 }, { de: chave, para: n3 } ]
+  - legenda: "A leitura consulta R = 2 réplicas; R + W > N garante a sobreposição"
+    estados: { n2: ativo, n3: destaque, n4: destaque }
+    fluxos: [ { de: chave, para: n3 }, { de: chave, para: n4 } ]
+    anotacao: "o nó 3 está nas duas: a leitura vê a escrita"
