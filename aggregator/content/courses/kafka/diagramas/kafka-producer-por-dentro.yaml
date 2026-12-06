@@ -23,3 +23,14 @@ mensagens:
   - { de: sender, para: lider, rotulo: "retry, mesma numeração", nota: "idempotência: o broker descarta a repetida" }
   - { de: lider, para: sender, rotulo: "ack", tipo: reply }
   - { de: sender, para: app, rotulo: "callback: ok ou erro", tipo: async }
+animacao:
+  - legenda: "send() só coloca a mensagem no acumulador e retorna na hora"
+    ate: 1
+  - legenda: "O lote fecha por batch.size ou por linger.ms e segue para o sender"
+    ate: 2
+  - legenda: "O sender envia ao líder com acks=all, e o líder espera o ISR copiar"
+    ate: 5
+  - legenda: "Sem confirmação, o sender reenvia o mesmo lote; o broker descarta a repetição"
+    ate: 6
+  - legenda: "Só então vem o ack, e o callback informa sucesso ou erro à aplicação"
+    ate: 8

@@ -6,6 +6,8 @@ tags: [kafka, streaming, event-driven, backend, fintech]
 level: advanced
 lang: pt-BR
 estimatedHours: 28
+# Catraca do retrofit de visuais (PLANO-retrofit-visuais §3): todo nó/participante com ícone e todo estado com natureza, ou o build falha. Só entra, nunca sai.
+cobertura_completa: true
 sources:
   - title: "Apache Kafka Documentation"
     url: https://kafka.apache.org/documentation/
