@@ -9,11 +9,11 @@ descricao: >
   interrompidas. O BFF devolve ao app um erro no formato RFC 7807, um contrato estável e
   auditável.
 participantes:
-  - { id: app, rotulo: "app", papel: externo }
-  - { id: bff, rotulo: "payments-bff", papel: destaque }
-  - { id: api, rotulo: "payments-api" }
-  - { id: kyc, rotulo: "KYC" }
-  - { id: cotacao, rotulo: "cotação", papel: externo }
+  - { id: app, rotulo: "app", papel: externo, icone: cliente }
+  - { id: bff, rotulo: "payments-bff", papel: destaque, icone: gateway }
+  - { id: api, rotulo: "payments-api", icone: servico }
+  - { id: kyc, rotulo: "KYC", icone: servico }
+  - { id: cotacao, rotulo: "cotação", papel: externo, icone: servico }
 mensagens:
   - { de: app, para: bff, rotulo: "GET /home" }
   - { de: bff, para: api, rotulo: "Balance(ctx)", nota: "as três em paralelo, mesmo ctx" }
@@ -23,3 +23,15 @@ mensagens:
   - { de: bff, para: api, rotulo: "ctx cancelado", tipo: async }
   - { de: bff, para: cotacao, rotulo: "ctx cancelado", tipo: async }
   - { de: bff, para: app, rotulo: "problem+json", tipo: reply, nota: "RFC 7807" }
+animacao:
+  - legenda: "O app pede a home ao payments-bff"
+    ate: 1
+  - legenda: "O BFF dispara as três chamadas em paralelo com errgroup, todas com o mesmo context"
+    ate: 4
+    anotacao: "o context carrega o deadline da requisição"
+  - legenda: "O KYC falha, e o errgroup cancela o context"
+    ate: 5
+  - legenda: "As chamadas ainda em curso são interrompidas"
+    ate: 7
+  - legenda: "O BFF devolve um erro RFC 7807: um contrato estável e auditável"
+    ate: 8
