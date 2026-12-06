@@ -8,12 +8,12 @@ descricao: >
   desejado do Git e reconcilia. Uma edição feita à mão vira drift: o Argo mostra
   OutOfSync e, com selfHeal, reverte. O rollback é um git revert, com autor e motivo.
 nos:
-  - { id: ci, rotulo: "CI: sem credencial", col: 0, row: 1, papel: externo }
-  - { id: pr, rotulo: "PR: autor ≠ revisor", col: 0, row: 0 }
-  - { id: repo, rotulo: "repo de config (Git)", col: 1, row: 0 }
-  - { id: argo, rotulo: "Argo CD", col: 2, row: 0, papel: destaque }
-  - { id: cluster, rotulo: "cluster", col: 3, row: 0 }
-  - { id: manual, rotulo: "kubectl edit à mão", col: 3, row: 1, papel: externo }
+  - { id: ci, rotulo: "CI: sem credencial", col: 0, row: 1, papel: externo, icone: job }
+  - { id: pr, rotulo: "PR: autor ≠ revisor", col: 0, row: 0, icone: pessoa }
+  - { id: repo, rotulo: "repo de config (Git)", col: 1, row: 0, icone: arquivo }
+  - { id: argo, rotulo: "Argo CD", col: 2, row: 0, papel: destaque, icone: plataforma }
+  - { id: cluster, rotulo: "cluster", col: 2, row: 1, icone: plataforma }
+  - { id: manual, rotulo: "kubectl edit à mão", col: 1, row: 1, papel: externo, icone: cliente }
 arestas:
   - { de: ci, para: pr, rotulo: "abre com a tag" }
   - { de: pr, para: repo, rotulo: "merge" }

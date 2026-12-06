@@ -9,11 +9,11 @@ descricao: >
   v2. Se a taxa de erro sair da faixa durante a análise, o Rollout aborta: o canário volta
   a 0 pods, os 20 v1 recebem tudo, e ninguém precisou intervir.
 nos:
-  - { id: svc, rotulo: "tráfego do pix-gateway", col: 0, row: 1, papel: destaque }
-  - { id: estavel, rotulo: "estável v1 · 20 pods", col: 1, row: 0 }
-  - { id: canario, rotulo: "canário v2 · 0 pods", col: 1, row: 2 }
-  - { id: analise, rotulo: "AnalysisTemplate", col: 2, row: 1 }
-  - { id: prom, rotulo: "Prometheus", col: 2, row: 2, papel: externo }
+  - { id: svc, rotulo: "tráfego do pix-gateway", col: 0, row: 1, papel: destaque, icone: rede }
+  - { id: estavel, rotulo: "estável v1 · 20 pods", col: 1, row: 0, icone: servico }
+  - { id: canario, rotulo: "canário v2 · 0 pods", col: 1, row: 2, icone: servico }
+  - { id: analise, rotulo: "AnalysisTemplate", col: 2, row: 1, icone: arquivo }
+  - { id: prom, rotulo: "Prometheus", col: 2, row: 2, papel: externo, icone: banco }
 arestas:
   - { de: svc, para: estavel, rotulo: "peso v1" }
   - { de: svc, para: canario, rotulo: "peso v2" }

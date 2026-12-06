@@ -8,11 +8,11 @@ descricao: >
   design. O Service não sabe o nome de nenhum pod: tem um selector de labels, e o
   conjunto de pods que casa com ele é resolvido continuamente.
 nos:
-  - { id: deploy, rotulo: "Deployment", col: 0, row: 0, papel: destaque }
-  - { id: rs-novo, rotulo: "ReplicaSet v2 · 3", col: 1, row: 0 }
-  - { id: rs-antigo, rotulo: "ReplicaSet v1 · 0", col: 1, row: 1, papel: externo }
-  - { id: pods, rotulo: "pods app=pix-gateway", col: 2, row: 0 }
-  - { id: svc, rotulo: "Service", col: 3, row: 0 }
+  - { id: deploy, rotulo: "Deployment", col: 0, row: 0, papel: destaque, icone: arquivo }
+  - { id: rs-novo, rotulo: "ReplicaSet v2 · 3", col: 1, row: 0, icone: arquivo }
+  - { id: rs-antigo, rotulo: "ReplicaSet v1 · 0", col: 1, row: 1, papel: externo, icone: arquivo }
+  - { id: pods, rotulo: "pods app=pix-gateway", col: 2, row: 0, icone: servico }
+  - { id: svc, rotulo: "Service", col: 2, row: 1, icone: rede }
 arestas:
   - { de: deploy, para: rs-novo, rotulo: "rollout" }
   - { de: deploy, para: rs-antigo, rotulo: "rollback: reescala", estilo: tracejada }

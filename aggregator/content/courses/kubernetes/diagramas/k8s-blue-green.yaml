@@ -9,9 +9,9 @@ descricao: >
   para o blue, instantâneo. Se o v2 se confirma, o blue é desligado e o custo volta ao
   normal.
 nos:
-  - { id: svc, rotulo: "Service pix-gateway", col: 0, row: 1, papel: destaque }
-  - { id: blue, rotulo: "blue v1 · 4 pods", col: 1, row: 0 }
-  - { id: green, rotulo: "green v2 · sem pods", col: 1, row: 2 }
+  - { id: svc, rotulo: "Service pix-gateway", col: 0, row: 1, papel: destaque, icone: rede }
+  - { id: blue, rotulo: "blue v1 · 4 pods", col: 1, row: 0, icone: servico }
+  - { id: green, rotulo: "green v2 · sem pods", col: 1, row: 2, icone: servico }
 arestas:
   - { de: svc, para: blue, rotulo: "selector" }
   - { de: svc, para: green, rotulo: "selector" }
