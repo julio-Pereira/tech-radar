@@ -12,14 +12,14 @@ descricao: >
 grupos:
   - { id: caso, rotulo: "correlationId: pay-8f2c", col: 0, row: 0, cols: 2, rows: 7 }
 nos:
-  - { id: cmd, rotulo: "cmd-iniciar", grupo: caso, col: 0, row: 0, papel: externo }
-  - { id: iniciado, rotulo: "PagamentoIniciado", grupo: caso, col: 0, row: 1 }
-  - { id: risco, rotulo: "RiscoAprovado", grupo: caso, col: 0, row: 2 }
-  - { id: solicitada, rotulo: "LiquidaçãoSolicitada", grupo: caso, col: 0, row: 3 }
-  - { id: envio1, rotulo: "EnvioAoPSP #1: timeout", grupo: caso, col: 1, row: 3 }
-  - { id: envio2, rotulo: "EnvioAoPSP #2: ok", grupo: caso, col: 1, row: 4, papel: destaque }
-  - { id: confirmada, rotulo: "LiquidaçãoConfirmada", grupo: caso, col: 1, row: 5 }
-  - { id: notificado, rotulo: "ClienteNotificado", grupo: caso, col: 1, row: 6 }
+  - { id: cmd, rotulo: "cmd-iniciar", grupo: caso, col: 0, row: 0, papel: externo, icone: arquivo }
+  - { id: iniciado, rotulo: "PagamentoIniciado", grupo: caso, col: 0, row: 1, icone: arquivo }
+  - { id: risco, rotulo: "RiscoAprovado", grupo: caso, col: 0, row: 2, icone: arquivo }
+  - { id: solicitada, rotulo: "LiquidaçãoSolicitada", grupo: caso, col: 0, row: 3, icone: arquivo }
+  - { id: envio1, rotulo: "EnvioAoPSP #1: timeout", grupo: caso, col: 1, row: 3, icone: arquivo }
+  - { id: envio2, rotulo: "EnvioAoPSP #2: ok", grupo: caso, col: 1, row: 4, papel: destaque, icone: arquivo }
+  - { id: confirmada, rotulo: "LiquidaçãoConfirmada", grupo: caso, col: 1, row: 5, icone: arquivo }
+  - { id: notificado, rotulo: "ClienteNotificado", grupo: caso, col: 1, row: 6, icone: arquivo }
 arestas:
   - { de: cmd, para: iniciado, rotulo: "causou" }
   - { de: iniciado, para: risco, rotulo: "causou" }
