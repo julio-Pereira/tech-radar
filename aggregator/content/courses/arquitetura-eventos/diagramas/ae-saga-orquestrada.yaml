@@ -9,20 +9,20 @@ descricao: >
   estoura e ela tenta de novo; esgotadas as tentativas, escala para um humano. Se o PSP
   rejeita, ela compensa. Com a confirmação, liquida e notifica o cliente.
 estados:
-  - { id: reservado, rotulo: "SALDO_RESERVADO", col: 0, row: 0 }
-  - { id: risco, rotulo: "RISCO_APROVADO", col: 1, row: 0 }
-  - { id: aguardando, rotulo: "AGUARDANDO_PSP", col: 2, row: 0, papel: destaque }
-  - { id: liquidada, rotulo: "LIQUIDADA", col: 3, row: 0 }
-  - { id: compensando, rotulo: "COMPENSANDO", col: 0, row: 1 }
+  - { id: reservado, rotulo: "SALDO_RESERVADO", col: 0, row: 0, natureza: neutro }
+  - { id: risco, rotulo: "RISCO_APROVADO", col: 1, row: 0, natureza: neutro }
+  - { id: aguardando, rotulo: "AGUARDANDO_PSP", col: 2, row: 0, papel: destaque, natureza: externo }
+  - { id: liquidada, rotulo: "LIQUIDADA", col: 3, row: 0, natureza: sucesso }
+  - { id: compensando, rotulo: "COMPENSANDO", col: 0, row: 1, natureza: neutro }
   - { id: escalada, rotulo: "ESCALADA", col: 2, row: 1 }
-  - { id: notificada, rotulo: "NOTIFICADA", col: 3, row: 1 }
-  - { id: cancelada, rotulo: "CANCELADA", col: 0, row: 2 }
+  - { id: notificada, rotulo: "NOTIFICADA", col: 3, row: 1, natureza: sucesso }
+  - { id: cancelada, rotulo: "CANCELADA", col: 0, row: 2, natureza: falha }
 inicial: reservado
 finais: [notificada, cancelada]
 transicoes:
   - { de: reservado, para: risco, evento: "risco ok" }
   - { de: reservado, para: compensando, evento: "risco negou" }
-  - { de: risco, para: aguardando, evento: "envia (pivot)" }
+  - { de: risco, para: aguardando, evento: "pivot step" }
   - { de: aguardando, para: aguardando, evento: "prazo", guarda: "tentativa < 3" }
   - { de: aguardando, para: escalada, evento: "prazo", guarda: "esgotou" }
   - { de: aguardando, para: compensando, evento: "PSP rejeitou" }
