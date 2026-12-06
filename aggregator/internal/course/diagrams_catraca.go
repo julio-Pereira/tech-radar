@@ -10,6 +10,7 @@ import "strings"
 // player feature, so it fits the player freeze of 01/dez/2026.
 var trilhasComCoberturaCompleta = map[string]bool{
 	"credito-e-risco":           true,
+	"dados-distribuidos":        true,
 	"entrega-continua-e-devops": true,
 	"go-fintech":                true,
 	"ledger-e-contabilidade":    true,
