@@ -9,6 +9,8 @@ lang: pt-BR
 # dos estimatedMinutes: 600 x 2 / 60 = 20.
 estimatedHours: 20
 glossary: GLOSSARIO.md
+# Catraca do retrofit de visuais (PLANO-retrofit-visuais §3): todo nó/participante com ícone e todo estado com natureza, ou o build falha. Só entra, nunca sai.
+cobertura_completa: true
 sources:
   - { title: "The Java Language Specification", url: https://docs.oracle.com/javase/specs/ }
   - { title: "JDK — Java SE API (javadoc)", url: https://docs.oracle.com/en/java/javase/ }

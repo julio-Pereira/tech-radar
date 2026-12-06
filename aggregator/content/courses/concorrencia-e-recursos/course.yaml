@@ -9,6 +9,8 @@ lang: pt-BR
 # hands-on): 610 x 2 / 60 = 20,3 -> 20. Registrada no PROJETO.md.
 estimatedHours: 20
 glossary: GLOSSARIO.md
+# Catraca do retrofit de visuais (PLANO-retrofit-visuais §3): todo nó/participante com ícone e todo estado com natureza, ou o build falha. Só entra, nunca sai.
+cobertura_completa: true
 sources:
   - title: "Java Language Specification — Chapter 17: Threads and Locks (memory model)"
     url: https://docs.oracle.com/javase/specs/jls/se25/html/jls-17.html

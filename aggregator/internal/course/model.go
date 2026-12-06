@@ -32,6 +32,12 @@ type Manifest struct {
 	// 1, paths.go) are what actually enforces that a path never orders a
 	// trilha ahead of its own prerequisites.
 	Prerequisites []string `yaml:"prerequisites"`
+	// CoberturaCompleta puts the track in the coverage ratchet of the visual
+	// retrofit (PLANO-retrofit-visuais §3, diagrams_catraca.go): set to true in
+	// the PR that completes the track, and never turned back off. It lives in
+	// each course.yaml, not in a shared list, so parallel retrofit PRs do not
+	// conflict on it.
+	CoberturaCompleta bool `yaml:"cobertura_completa"`
 }
 
 // QuizQuestion is one multiple-choice question. Answer is the 0-based index of
