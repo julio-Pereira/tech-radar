@@ -711,6 +711,9 @@ Estado das trilhas:
 - **Mergeadas:** as 5 da onda 1 (`pagamentos-e-liquidacao`, `open-finance-brasil`,
   `ledger-e-contabilidade`, `credito-e-risco` e `go-fintech`), revisadas pelo Julio.
 - **Em PR aberto:** as outras 18. Os números abaixo assumem que todas entram como estão nos PRs.
+- **Orçamento de rotas:** `arquitetura-de-software` segue sendo a rota "marco com diagrama estático".
+  Por isso ficou sem animação, e o player dessa rota foi remedido com o sprite de ícones (+1088 B),
+  por decisão do Julio. Os detalhes estão na seção da trilha.
 - **Na catraca:** 22 trilhas. `arquitetura-eventos` fica fora por decisão do Julio: ESCALADA sem
   natureza até fechar o risco do fin-flow.
 
@@ -727,8 +730,8 @@ entram. O "antes" é a `main` no congelamento (merge do #220).
 | sequencia | 18 | 31 | 13 |
 | estados | 8 | 17 | 9 |
 | fluxo | 3 | 9 | 6 |
-| topologia | 6 | 20 | 14 |
-| **Total** | **35** | **77** | **42** |
+| topologia | 6 | 19 | 13 |
+| **Total** | **35** | **76** | **41** |
 
 | Trilha | Antes | Depois |
 |---|---|---|
@@ -751,7 +754,7 @@ entram. O "antes" é a `main` no congelamento (merge do #220).
 | `engenharia-de-plataforma` | 0 | 2 |
 | `engenharia-de-dados` | 1 | 3 |
 | `ml-em-producao` | 0 | 2 |
-| `arquitetura-de-software` | 0 | 1 |
+| `arquitetura-de-software` | 0 | 0 |
 | `arquitetura-de-solucoes` | 0 | 1 |
 | `java-e-jvm` | 0 | 1 |
 | `lideranca-tecnica` | 0 | 0 |
