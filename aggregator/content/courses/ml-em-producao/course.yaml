@@ -7,6 +7,8 @@ level: advanced
 lang: pt-BR
 estimatedHours: 20
 glossary: GLOSSARIO.md
+# Catraca do retrofit de visuais (PLANO-retrofit-visuais §3): todo nó/participante com ícone e todo estado com natureza, ou o build falha. Só entra, nunca sai.
+cobertura_completa: true
 sources:
   - { title: "Hidden Technical Debt in Machine Learning Systems (Sculley et al.)", url: https://papers.nips.cc/paper_files/paper/2015/hash/86df7dcfd896fcaf2674f757a2463eba-Abstract.html }
   - { title: "Rules of Machine Learning (Google)", url: https://developers.google.com/machine-learning/guides/rules-of-ml }
