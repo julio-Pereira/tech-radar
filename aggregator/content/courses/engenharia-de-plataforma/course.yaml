@@ -7,6 +7,8 @@ level: advanced
 lang: pt-BR
 estimatedHours: 19
 glossary: GLOSSARIO.md
+# Catraca do retrofit de visuais (PLANO-retrofit-visuais §3): todo nó/participante com ícone e todo estado com natureza, ou o build falha. Só entra, nunca sai.
+cobertura_completa: true
 sources:
   - { title: "CNCF Platforms White Paper", url: https://tag-app-delivery.cncf.io/whitepapers/platforms/ }
   - { title: "CNCF Platform Engineering Maturity Model", url: https://tag-app-delivery.cncf.io/whitepapers/platform-eng-maturity-model/ }
