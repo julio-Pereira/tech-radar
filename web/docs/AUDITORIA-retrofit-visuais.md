@@ -300,29 +300,37 @@ decidia conteúdo.
 - **Impressão.** O site não tem CSS de impressão. Um marco fechado tem `.hidden` e não sai na
   impressão, hoje e antes. Um marco aberto está hidratado. Nada muda.
 
-**Medidas por rota** (Chromium, gzip do arquivo servido; código = js + svg; dados sem o feed):
+**Medidas por rota** (Chromium, gzip do arquivo servido; código = js + svg; dados sem o feed). O
+"antes" é a cabeça do #248 com o spec e os dados dela; o "depois" é este PR. O código cresce 197 B
+em toda rota: `hydrateMilestone` e o seu `WeakSet`.
 
-| Rota | Antes (trilha inteira) | Depois (o marco) | Teto |
+| Rota | Antes: código · player | Depois: código · player | Teto |
 |---|---|---|---|
-| início | 79651 · player 2053 | 79651 · player 2053 | igual |
-| trilha sem diagrama (`kotlin-backend`) | 79651 · player 2053 | 79651 · player 2053 | igual |
-| **trilha aberta sem marco expandido** (`system-design`, nova) | **101756 · player 24644** | **79651 · player 2053** | novo: medido + 10% |
-| marco com diagrama estático (`arquitetura-de-software/estilos-arquiteturais`) | 93494 · player 16382, com a animação de volta | 86913 · player 9315 | igual |
-| caso Pix (`system-design/caso-pix-ponta-a-ponta`) | 102251 · player 24653 | 102251 · player 24653 | igual |
-| walkthrough e métricas (`dados-distribuidos/transacoes-distribuidas`) | 102251 · player 24653 | 102251 · player 24653 | igual |
-| gráfico (`lideranca-tecnica/planejar-e-prever-com-dados`) | 88948 · player 11350 | 88948 · player 11350 | igual |
+| início | 79165 · 2053 | 79362 · 2053 | igual |
+| trilha sem diagrama (`kotlin-backend`) | 79165 · 2053 | 79362 · 2053 | igual |
+| **trilha aberta sem marco expandido** (`system-design`, nova) | **101765 · 24653** | **79362 · 2053** | novo: medido + 10%, e zero módulo |
+| marco com diagrama estático (`arquitetura-de-software/estilos-arquiteturais`) | 86427 · 9315 | 86624 · 9315 | igual |
+| caso Pix (`system-design/caso-pix-ponta-a-ponta`) | 101765 · 24653 | 101962 · 24653 | igual |
+| walkthrough e métricas (`dados-distribuidos/transacoes-distribuidas`) | 101765 · 24653 | 101962 · 24653 | igual |
+| gráfico (`lideranca-tecnica/planejar-e-prever-com-dados`) | 89559 · 12447 | 88659 · 11350 | igual |
+
+O "antes" da rota nova é a mesma página sem este PR: abrir `system-design` baixava o renderer, os
+players, a câmera, as métricas e o sprite, sem nenhum marco aberto.
 
 **Leitura da tabela:**
 
-- **Os marcos já usavam todos os módulos das suas trilhas.** Por isso as rotas de marco medem o
-  mesmo que antes, e nenhum teto delas cai.
-- **Nenhum teto subiu.** Onde a medida nova passou da base antiga (o código cresceu de 79165 para
-  79651 B desde 03/dez, dentro dos 10%), a base antiga ficou.
+- **As rotas de marco com animação e walkthrough medem o mesmo player.** Os seus marcos já usavam
+  todos os módulos das suas trilhas.
+- **A rota de gráfico cai 1097 B de player.** Antes, a trilha baixava o sprite por causa dos ícones
+  de outros marcos; o marco do gráfico não tem ícone. O teto fica: a base dele já era 11350, de
+  03/dez.
+- **Nenhum teto subiu.** Onde a medida nova passou da base antiga (código de 79165 para 79362 B,
+  dentro dos 10%), a base antiga ficou.
 - **O ganho vira catraca na rota nova.** Ela tem teto de medido + 10% e, além disso, um `expect`
   explícito de zero módulo.
-- **A rota estática continua no marco `estilos-arquiteturais`,** que só tem topologias estáticas. Com
-  a animação de `as-portas-e-adaptadores` de volta, a trilha inteira mediria 16382 B de player.
-  Medindo o marco, são 9315 B, dentro do teto de 9306 + 10%.
+- **A rota estática continua no marco `estilos-arquiteturais`,** que só tem topologias estáticas.
+  Com a animação de `as-portas-e-adaptadores` de volta, abrir a trilha inteira, como antes, baixaria
+  16382 B de player. Medindo o marco, são 9315 B, dentro do teto de 9306 + 10%.
 
 **Animação de `as-portas-e-adaptadores`.** Reaplicada de `30fd6a8`, com as seis legendas. Conferi
 cada uma contra o marco 04:

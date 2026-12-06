@@ -37,8 +37,8 @@ const ROTAS = [
   // expanded, downloads no diagram module. diagram-svg.js (2053 B) is the
   // shared SVG helper that the minimap, the paths and the capstone import
   // statically, on every route; it is the whole "player" here, as on the
-  // home page. Before this route existed, the same page downloaded 24644 B.
-  { nome: 'trilha aberta sem marco expandido', url: '/#/learn/system-design', semModulosDeDiagrama: true, medido: { codigo: 79651, player: 2053, dados: 92266 } },
+  // home page. Before this route existed, the same page downloaded 24653 B.
+  { nome: 'trilha aberta sem marco expandido', url: '/#/learn/system-design', semModulosDeDiagrama: true, medido: { codigo: 79362, player: 2053, dados: 92266 } },
   // 06 dez 2026 (retrofit de visuais, decisão do Julio): arquitetura-de-software
   // ganhou ícones, exigidos pela catraca, e a rota passa a baixar o sprite
   // (assets/icones.svg, 1088 B gz), que conta no player. O player é remedido

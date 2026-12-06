@@ -164,10 +164,8 @@ export function buildTimelineNode(slug, milestone, completed, onToggle, prevMile
     const willExpand = !expanded;
     toggle.setAttribute('aria-expanded', String(willExpand));
     body.classList.toggle('hidden', expanded);
-    // Figures are drawn on the first opening, synchronously from here, so
-    // every way of opening a milestone (this toggle, expandMilestone for deep
-    // links, "Continuar", prev/next and a detour's return) hydrates it before
-    // its caller looks inside: desvio.js reads diagramsReady right after.
+    // Every way of opening a milestone clicks here, so it is drawn before
+    // the caller looks inside (desvio.js reads diagramsReady right after).
     if (willExpand) hydrateMilestone(article);
     // A milestone opened during a concept detour is not "where the reader
     // left off": the origin trilha stays the one to continue.

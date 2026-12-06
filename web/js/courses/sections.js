@@ -24,10 +24,7 @@ const BLOCK_LABELS = {
 /**
  * @param {string} slug
  * @param {Milestone} milestone
- * @returns {HTMLElement} a ".milestone-body" ready to drop into a node body.
- *   Its figures are still static (title and textual description): the
- *   renderer and the players are downloaded by hydrateMilestone, when the
- *   milestone is opened.
+ * @returns {HTMLElement} a ".milestone-body"; its figures are drawn by hydrateMilestone.
  */
 export function buildMilestoneBody(slug, milestone) {
   const article = document.createElement('div');
@@ -69,14 +66,8 @@ export const diagramsReady = new WeakMap();
 const hydrated = new WeakSet();
 
 /**
- * Draws a milestone's figures the first time it is opened (pós-retrofit,
- * 06/dez/2026). Before, every milestone of the course was hydrated when the
- * timeline was built, so opening a course downloaded the renderer for any
- * milestone that had a figure, closed or not. Building the HTML stays eager:
- * it is cheap (about 13 ms for the largest course) and keeps every anchor,
- * concept point and textual description in the page. Only the import()
- * waits. Idempotent: closing and reopening does not draw twice.
- * @param {HTMLElement} article a ".milestone-body" from buildMilestoneBody
+ * Draws a milestone's figures on its first opening, once (AUDITORIA-retrofit-visuais.md, Pós-retrofit).
+ * @param {HTMLElement} article
  */
 export function hydrateMilestone(article) {
   if (hydrated.has(article)) return;
