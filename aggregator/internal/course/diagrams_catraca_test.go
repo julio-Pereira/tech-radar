@@ -7,7 +7,7 @@ import (
 	"testing"
 )
 
-// PLANO-retrofit-visuais §3: once a track is in trilhasComCoberturaCompleta,
+// PLANO-retrofit-visuais §3: once a course.yaml sets cobertura_completa,
 // a component without an icon or a state without a natureza fails the build.
 // A valid and an invalid case per type, plus a track outside the list.
 
@@ -43,8 +43,9 @@ const estadosCatracaSemNatureza = `  - { id: enviado, rotulo: "ENVIADO_AO_SPI", 
   - { id: revertido, rotulo: "REVERTIDO", col: 1, row: 1, natureza: falha }
 `
 
-// loadCatraca writes one diagram into a scratch course and loads it as slug.
-func loadCatraca(t *testing.T, slug, src string) error {
+// loadCatraca writes one diagram into a scratch course and loads it, inside
+// or outside the ratchet.
+func loadCatraca(t *testing.T, catraca bool, src string) error {
 	t.Helper()
 	dir := t.TempDir()
 	if err := os.MkdirAll(filepath.Join(dir, "diagramas"), 0o755); err != nil {
@@ -53,14 +54,11 @@ func loadCatraca(t *testing.T, slug, src string) error {
 	if err := os.WriteFile(filepath.Join(dir, "diagramas", "fixture.yaml"), []byte(src), 0o644); err != nil {
 		t.Fatal(err)
 	}
-	_, err := loadDiagramas(dir, slug, nil)
+	_, err := loadDiagramas(dir, catraca, nil)
 	return err
 }
 
 func TestCatracaCoberturaCompleta(t *testing.T) {
-	trilhasComCoberturaCompleta["catraca-teste"] = true
-	t.Cleanup(func() { delete(trilhasComCoberturaCompleta, "catraca-teste") })
-
 	casos := []struct {
 		nome, src, falta string
 	}{
@@ -73,7 +71,7 @@ func TestCatracaCoberturaCompleta(t *testing.T) {
 	}
 	for _, c := range casos {
 		t.Run(c.nome, func(t *testing.T) {
-			err := loadCatraca(t, "catraca-teste", c.src)
+			err := loadCatraca(t, true, c.src)
 			switch {
 			case c.falta == "" && err != nil:
 				t.Fatalf("diagrama completo recusado: %v", err)
@@ -86,9 +84,9 @@ func TestCatracaCoberturaCompleta(t *testing.T) {
 	}
 }
 
-// Outside the list the same gaps only inform (cmd/cobertura), they do not fail.
+// Outside the ratchet the same gaps only inform (cmd/cobertura), they do not fail.
 func TestCatracaForaDaLista(t *testing.T) {
-	if err := loadCatraca(t, "fora-da-lista", topologiaCatraca("")); err != nil {
+	if err := loadCatraca(t, false, topologiaCatraca("")); err != nil {
 		t.Fatalf("trilha fora da lista não deve falhar: %v", err)
 	}
 }

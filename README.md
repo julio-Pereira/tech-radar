@@ -540,7 +540,7 @@ the accessible name).
 - **Choosing between two icons:** the icon describes the component's role **in that figure**. In a diagram about storage the ledger is `banco`; in a diagram of services it is `servico`.
 - **Width:** a diagram with icons is 20 px wider per cell. If that crosses the 1,100 px warning, shorten a label; never raise the ceiling.
 - **Convention:** every **new** `topologia` and `sequencia` has an icon on every node. The older diagrams get them track by track, when the track is revisited; the "Ícones" and "Natureza" columns of `go run ./cmd/cobertura` show how far each track is.
-- **Ratchet** (visual retrofit, `web/docs/AUDITORIA-retrofit-visuais.md`): a track enters `trilhasComCoberturaCompleta` (`aggregator/internal/course/diagrams_catraca.go`) in the PR that completes it, and the list only grows. For a track on the list, a `topologia` node or a `sequencia` participant without `icone`, or an `estados` state without `natureza`, fails the build. When no icon of the catalog fits, the case goes to "Pedidos ao player" in that audit, never to a node without an icon.
+- **Ratchet** (visual retrofit, `web/docs/AUDITORIA-retrofit-visuais.md`): a track enters it by setting `cobertura_completa: true` in its `course.yaml` (checked by `aggregator/internal/course/diagrams_catraca.go`) in the PR that completes it, and never leaves. For a track in the ratchet, a `topologia` node or a `sequencia` participant without `icone`, or an `estados` state without `natureza`, fails the build. When no icon of the catalog fits, the case goes to "Pedidos ao player" in the track's audit file (`web/docs/auditoria-retrofit/<trilha>.md`), never to a node without an icon.
 
 **The camera** (Fase 1.9). A step player (an animated diagram, a walkthrough, inline or in
 Ampliar) shows the whole drawing while it reads: its smallest label, at its font size times
@@ -565,9 +565,10 @@ existing schema**. A new player feature (an event type, a camera mode, a visual 
 needs a plan approved by Julio first. Out until then: nodes that appear progressively,
 labels anchored to nodes, a deadline ring, and semantic tokens on the step states of a
 `topologia`. The focus is the content: icons, `natureza` and selective animation, track by
-track (`web/docs/AUDITORIA-retrofit-visuais.md`), guided by `go run ./cmd/cobertura`. When a
-track needs something the player doesn't do, it is not built: it goes to "Pedidos ao player"
-in that audit, and the diagram stays static.
+track (`web/docs/AUDITORIA-retrofit-visuais.md`, one file per track in
+`web/docs/auditoria-retrofit/`), guided by `go run ./cmd/cobertura`. When a track needs
+something the player doesn't do, it is not built: it goes to "Pedidos ao player" in that
+track's file, and the diagram stays static.
 
 **Illustrations** (what isn't a graph — the anatomy of a log record, say) are authored
 images in `content/courses/<trilha>/assets/` (`svg`, `png` or `webp`, at most 200 KB),
