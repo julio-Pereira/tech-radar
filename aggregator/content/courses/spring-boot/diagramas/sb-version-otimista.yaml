@@ -8,9 +8,9 @@ descricao: >
   OptimisticLockException. A operação é repetida: agora lê 20 na versão 2, e o débito de
   80 é recusado por saldo insuficiente. Serve quando o conflito é raro.
 participantes:
-  - { id: a, rotulo: "tx A (débito 80)" }
-  - { id: pg, rotulo: "Postgres", papel: destaque }
-  - { id: b, rotulo: "tx B (débito 80)" }
+  - { id: a, rotulo: "tx A (débito 80)", icone: servico }
+  - { id: pg, rotulo: "Postgres", papel: destaque, icone: banco }
+  - { id: b, rotulo: "tx B (débito 80)", icone: servico }
 mensagens:
   - { de: a, para: pg, rotulo: "SELECT saldo, version" }
   - { de: pg, para: a, rotulo: "100, v1", tipo: reply }

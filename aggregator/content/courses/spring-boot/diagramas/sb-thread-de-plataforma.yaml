@@ -9,11 +9,11 @@ descricao: >
 grupos:
   - { id: tomcat, rotulo: "Tomcat: 200 threads", col: 0, row: 0, cols: 1, rows: 3 }
 nos:
-  - { id: t1, rotulo: "T1 · espera o PSP", grupo: tomcat, col: 0, row: 0 }
-  - { id: t2, rotulo: "T2 · espera o PSP", grupo: tomcat, col: 0, row: 1 }
-  - { id: t200, rotulo: "T200 · espera o PSP", grupo: tomcat, col: 0, row: 2 }
-  - { id: psp, rotulo: "PSP", col: 1, row: 1, papel: externo }
-  - { id: req, rotulo: "requisição 201", col: 1, row: 0, papel: destaque }
+  - { id: t1, rotulo: "T1 · espera o PSP", grupo: tomcat, col: 0, row: 0, icone: job }
+  - { id: t2, rotulo: "T2 · espera o PSP", grupo: tomcat, col: 0, row: 1, icone: job }
+  - { id: t200, rotulo: "T200 · espera o PSP", grupo: tomcat, col: 0, row: 2, icone: job }
+  - { id: psp, rotulo: "PSP", col: 1, row: 1, papel: externo, icone: instituicao }
+  - { id: req, rotulo: "requisição 201", col: 1, row: 0, papel: destaque, icone: cliente }
 arestas:
   - { de: t1, para: psp }
   - { de: t2, para: psp, rotulo: "I/O" }

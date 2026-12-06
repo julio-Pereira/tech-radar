@@ -8,9 +8,9 @@ descricao: >
   recusado apagou o outro. É o lost update, a atualização perdida, que nenhum erro
   denuncia.
 participantes:
-  - { id: a, rotulo: "tx A (débito 80)" }
-  - { id: pg, rotulo: "Postgres", papel: destaque }
-  - { id: b, rotulo: "tx B (débito 80)" }
+  - { id: a, rotulo: "tx A (débito 80)", icone: servico }
+  - { id: pg, rotulo: "Postgres", papel: destaque, icone: banco }
+  - { id: b, rotulo: "tx B (débito 80)", icone: servico }
 mensagens:
   - { de: a, para: pg, rotulo: "SELECT saldo" }
   - { de: pg, para: a, rotulo: "100", tipo: reply }
@@ -18,3 +18,12 @@ mensagens:
   - { de: pg, para: b, rotulo: "100", tipo: reply }
   - { de: a, para: pg, rotulo: "UPDATE saldo = 20" }
   - { de: b, para: pg, rotulo: "UPDATE saldo = 20", nota: "o débito de A sumiu: saíram 160" }
+animacao:
+  - legenda: "A transação A lê o saldo: 100"
+    ate: 2
+  - legenda: "A transação B lê o mesmo saldo, antes de A gravar"
+    ate: 4
+  - legenda: "A calcula 20 e grava"
+    ate: 5
+  - legenda: "B grava 20 por cima: saíram 160 de uma conta que tinha 100"
+    ate: 6
