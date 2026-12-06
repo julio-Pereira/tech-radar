@@ -9,9 +9,9 @@ descricao: >
   consumidor, é violada: o consumidor aborta, confirma o consumo, e há um lançamento só.
   At-least-once na entrega vira efeito único no negócio.
 participantes:
-  - { id: gateway, rotulo: "pix-gateway" }
-  - { id: broker, rotulo: "broker" }
-  - { id: ledger, rotulo: "ledger-core", papel: destaque }
+  - { id: gateway, rotulo: "pix-gateway", icone: servico }
+  - { id: broker, rotulo: "broker", icone: fila }
+  - { id: ledger, rotulo: "ledger-core", papel: destaque, icone: servico }
 mensagens:
   - { de: gateway, para: gateway, rotulo: "pagamento + outbox", nota: "mesma transação" }
   - { de: gateway, para: broker, rotulo: "relay publica evt-1", tipo: async }
