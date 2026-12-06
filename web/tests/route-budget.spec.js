@@ -25,7 +25,13 @@ const WEB = path.join(__dirname, '..');
 const ROTAS = [
   { nome: 'início', url: '/#/', medido: { codigo: 79165, player: 2053, dados: 175 } },
   { nome: 'trilha sem diagrama', url: '/#/learn/kotlin-backend', medido: { codigo: 79165, player: 2053, dados: 70800 } },
-  { nome: 'marco com diagrama estático', url: '/#/learn/arquitetura-de-software', marco: 'estilos-arquiteturais', medido: { codigo: 85330, player: 8218, dados: 53619 } },
+  // 06 dez 2026 (retrofit de visuais, decisão do Julio): arquitetura-de-software
+  // ganhou ícones, exigidos pela catraca, e a rota passa a baixar o sprite
+  // (assets/icones.svg, 1088 B gz), que conta no player. O player é remedido
+  // com o sprite: 8218 + 1088 = 9306 B. A trilha não ganhou animação para
+  // continuar sendo a rota estática; nenhuma outra trilha com diagramas fica só
+  // com estáticos (AUDITORIA-retrofit-visuais.md, arquitetura-de-software).
+  { nome: 'marco com diagrama estático', url: '/#/learn/arquitetura-de-software', marco: 'estilos-arquiteturais', medido: { codigo: 85330, player: 9306, dados: 53619 } },
   { nome: 'marco com diagrama animado com indicadores e walkthrough com métricas (caso Pix)', url: '/#/learn/system-design', marco: 'caso-pix-ponta-a-ponta', medido: { codigo: 101756, player: 24644, dados: 101228 } },
   { nome: 'marco com walkthrough e métricas', url: '/#/learn/dados-distribuidos', marco: 'transacoes-distribuidas', medido: { codigo: 101756, player: 24644, dados: 159386 } },
   // 05 dez 2026 (retrofit de visuais): credito-e-risco ganhou diagramas

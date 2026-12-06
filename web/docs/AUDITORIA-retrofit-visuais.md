@@ -667,6 +667,12 @@ Divergências do plano com o código:
   - O plano não permite subir o orçamento de JS das rotas.
   - Pela regra "na dúvida, o diagrama fica estático", a trilha fica sem animação e continua sendo a
     rota estática.
+- **Os ícones sozinhos também estouravam a rota.** O sprite (`assets/icones.svg`, 1088 B gz) conta
+  no player, e sem animação a rota mediu 9306 B, contra o teto de 9040 B. **Decisão do Julio (06 dez
+  2026):** remedir a rota com o sprite.
+  - O `medido.player` da rota estática passa de 8218 para 9306 B, só o sprite, com data e motivo no
+    teste.
+  - Código e dados seguem dentro dos tetos: 86418 B e 53782 B.
 
 ### Triagem
 
