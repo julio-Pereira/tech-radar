@@ -11,10 +11,10 @@ descricao: >
 estados:
   - { id: notificado, rotulo: "NOTIFICADO", col: 0, row: 0, natureza: neutro }
   - { id: bloqueio, rotulo: "BLOQUEIO DOS RECURSOS", col: 1, row: 0, papel: destaque, natureza: neutro }
-  - { id: analise, rotulo: "EM ANÁLISE", col: 2, row: 0, natureza: neutro }
-  - { id: devolvido, rotulo: "DEVOLVIDO", col: 3, row: 0, natureza: falha }
-  - { id: liberado, rotulo: "LIBERADO", col: 3, row: 1, natureza: sucesso }
-  - { id: rastreio, rotulo: "RASTREIO DE FUNDOS", col: 1, row: 1, natureza: externo }
+  - { id: analise, rotulo: "EM ANÁLISE", col: 2, row: 1, natureza: neutro }
+  - { id: devolvido, rotulo: "DEVOLVIDO", col: 1, row: 2, natureza: falha }
+  - { id: liberado, rotulo: "LIBERADO", col: 2, row: 2, natureza: sucesso }
+  - { id: rastreio, rotulo: "RASTREIO DE FUNDOS", col: 2, row: 0, natureza: externo }
 inicial: notificado
 finais: [devolvido, liberado]
 transicoes:
