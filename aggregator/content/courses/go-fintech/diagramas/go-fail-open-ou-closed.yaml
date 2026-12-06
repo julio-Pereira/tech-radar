@@ -25,3 +25,24 @@ arestas:
   - { de: check, para: sem-resposta, rotulo: "timeout", tipo: falha }
   - { de: sem-resposta, para: open, rotulo: "fail-open" }
   - { de: sem-resposta, para: closed, rotulo: "fail-closed" }
+animacao:
+  - legenda: "Antes de aprovar, o payments-api consulta o fraud-check"
+  - legenda: "O pedido vai por gRPC, com o deadline do context"
+    estados: { tx: ativo, check: ativo }
+    fluxos: [ { de: tx, para: check } ]
+  - legenda: "Com o score, a decisão é direta"
+    estados: { score: ativo }
+    fluxos: [ { de: check, para: score } ]
+  - legenda: "Risco baixo aprova, risco alto recusa"
+    estados: { aprova: ativo, recusa: ativo }
+    fluxos: [ { de: score, para: aprova }, { de: score, para: recusa } ]
+  - legenda: "O caso difícil: o fraud-check não responde dentro do prazo"
+    estados: { score: inativo, aprova: inativo, recusa: inativo, sem-resposta: falha }
+    fluxos: [ { de: check, para: sem-resposta } ]
+  - legenda: "Fail-open aprova e revisa depois: prioriza a disponibilidade"
+    estados: { open: ativo }
+    fluxos: [ { de: sem-resposta, para: open } ]
+  - legenda: "Fail-closed recusa: prioriza a segurança"
+    estados: { open: inativo, closed: ativo }
+    fluxos: [ { de: sem-resposta, para: closed } ]
+    anotacao: "a escolha é registrada e auditada"
