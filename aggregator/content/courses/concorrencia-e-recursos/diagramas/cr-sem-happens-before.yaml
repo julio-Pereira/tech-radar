@@ -8,9 +8,9 @@ descricao: >
   saldo antigo. O compilador e o processador podem reordenar, e x86 esconde o que ARM
   revela.
 participantes:
-  - { id: t1, rotulo: "thread 1" }
-  - { id: mem, rotulo: "memória", papel: destaque }
-  - { id: t2, rotulo: "thread 2" }
+  - { id: t1, rotulo: "thread 1", icone: job }
+  - { id: mem, rotulo: "memória", papel: destaque, icone: cache }
+  - { id: t2, rotulo: "thread 2", icone: job }
 mensagens:
   - { de: t1, para: mem, rotulo: "saldo = 500" }
   - { de: t1, para: mem, rotulo: "pronto = true" }
@@ -18,3 +18,10 @@ mensagens:
   - { de: mem, para: t2, rotulo: "true", tipo: reply }
   - { de: t2, para: mem, rotulo: "lê saldo" }
   - { de: mem, para: t2, rotulo: "0 (velho)", tipo: reply, nota: "permitido sem happens-before" }
+animacao:
+  - legenda: "A thread 1 grava o saldo e depois a flag pronto, um campo comum"
+    ate: 2
+  - legenda: "A thread 2 lê pronto e vê true"
+    ate: 4
+  - legenda: "Sem happens-before, ela ainda pode ler o saldo velho: nada garante a ordem"
+    ate: 6
