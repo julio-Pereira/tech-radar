@@ -561,6 +561,78 @@ timeout passou a 30 s mais 1 s por passo animado da trilha, sem pular nenhuma ve
 
 Nenhum. O caso de `cr-perda-esperada` foi resolvido no conteúdo, com a correção do tipo.
 
+## `go-fintech` (onda 1, aguarda revisão do Julio)
+
+### Re-auditoria
+
+A trilha tem 4 arquivos, todos citados por marcos, e nenhum walkthrough. Já estava abaixo do
+mínimo de diagramas (4 contra 8), mas criar diagramas é autoria e fica fora deste plano.
+
+| | Antes | Depois |
+|---|---|---|
+| Ícones (`cmd/cobertura`) | 0% (0/18) | 100% (18/18) |
+| Natureza | — (nenhum `estados`) | — |
+| Animados (citados por marco) | 0 | 2 |
+
+### Triagem
+
+| Diagrama | Marco | Tipo | Classe | Motivo |
+|---|---|---|---|---|
+| `go-sharding-por-conta` | 06 | topologia | estático | A lição é a forma: uma conta, um worker |
+| `go-bff-errgroup` | 08 | sequencia | **animar** | A lição está na ordem: as três chamadas saem em paralelo, o erro do KYC cancela as outras, e o erro volta ao app |
+| `go-fail-open-ou-closed` | 10 | fluxo | **animar** | O caminho tomado é a lição: score, timeout, e a escolha entre fail-open e fail-closed |
+| `go-observabilidade` | 12 | topologia | estático | Estrutura: o context propagado e os três sinais emitidos |
+
+Resultado: 2 animações novas, uma no marco 08 e outra no marco 10. São 2 de 4 diagramas: 50%, no
+limite, sem passar dele. Nenhum candidato a walkthrough.
+
+### Ícones
+
+| Diagrama | Nó | Ícone | Raciocínio |
+|---|---|---|---|
+| `go-bff-errgroup` | app | `cliente` | Quem pede a home |
+| `go-bff-errgroup` | payments-bff | `gateway` | O BFF é a borda do app |
+| `go-bff-errgroup` | payments-api, KYC, cotação | `servico` | Serviços chamados. A cotação é de fora, e quem diz isso é o papel `externo` |
+| `go-observabilidade` | payments-bff | `gateway` | Idem |
+| `go-observabilidade` | payments-api, fraud-check | `servico` | Serviços |
+| `go-observabilidade` | stdout JSON, /metrics, spans | `arquivo` | **Contorno:** os três nós são sinais emitidos, e o catálogo não tem ícone de sinal de telemetria (ver "Pedidos ao player"). `arquivo` lê como "registro emitido", o que serve aos logs e, com folga, aos outros dois |
+| `go-sharding-por-conta` | CSV de 100 mil tx | `arquivo` | Arquivo de entrada |
+| `go-sharding-por-conta` | fnv32(conta) % 3 | `servico` | O roteador, código no processo |
+| `go-sharding-por-conta` | w0, w1, w2 | `job` | Goroutines que consomem a própria fila em lote |
+| `go-sharding-por-conta` | saldo + outbox | `banco` | Onde saldo e evento são gravados na mesma transação |
+| `go-sharding-por-conta` | débitos = créditos? | `job` | A reconciliação no fim do lote |
+
+**Largura.** Com o ícone, `go-sharding-por-conta` chegaria a 1131 px. "worker 0 · contas A, D"
+virou "w0 · contas A, D", e o mesmo nos outros dois workers. O diagrama ficou com 955 px. A prosa
+continua dizendo "worker".
+
+### Animações e fontes
+
+**`go-bff-errgroup`** (marco 08). Todas as legendas saem da `descricao`:
+
+- "pede a home ao payments-bff";
+- "dispara as três em paralelo com errgroup, todas com o mesmo context";
+- a anotação, "que carrega o deadline da requisição";
+- "o serviço de KYC falha, o context é cancelado";
+- "as chamadas ainda em curso são interrompidas";
+- "RFC 7807, um contrato estável e auditável".
+
+**`go-fail-open-ou-closed`** (marco 10). Todas as legendas saem da `descricao`:
+
+- "por gRPC e com o deadline do context";
+- "risco baixo aprova, risco alto recusa";
+- "não responde dentro do prazo";
+- "fail-open [...] aprovada e revisada depois, priorizando disponibilidade";
+- "fail-closed [...] recusada, priorizando segurança";
+- a anotação, "registrada e auditada".
+
+Nenhum dos dois diagramas tem `indicadores` ou `foco`.
+
+### Pedidos ao player
+
+- **`go-observabilidade`:** falta um ícone de **sinal de telemetria** (log, métrica, trace). O
+  contorno foi `arquivo`. O mesmo pedido vai servir a `obs-saltos-de-correlacao`, na onda 3.
+
 ## `lideranca-tecnica` (onda 4)
 
 ### Re-auditoria
@@ -628,6 +700,7 @@ congelamento. Para cada caso: o diagrama, o que faltou e o contorno usado.
 | Trilha | Diagrama | O que faltou | Contorno |
 |---|---|---|---|
 | `ledger-e-contabilidade` | `lg-partida` | Ícones de conta contábil e de lançamento | `banco` e `arquivo` |
+| `go-fintech` | `go-observabilidade` | Ícone de sinal de telemetria (log, métrica, trace) | `arquivo` |
 
 ## Resumo final
 
@@ -635,13 +708,11 @@ Escrito com as 23 trilhas do plano retrofitadas, em 5 de dezembro de 2026.
 
 Estado das trilhas:
 
-- **Mergeadas:** `pagamentos-e-liquidacao`, `open-finance-brasil`, `ledger-e-contabilidade` e
-  `credito-e-risco`.
-- **Em PR aberto:** as outras 19. Os números abaixo assumem que todas entram como estão nos PRs.
+- **Mergeadas:** as 5 da onda 1 (`pagamentos-e-liquidacao`, `open-finance-brasil`,
+  `ledger-e-contabilidade`, `credito-e-risco` e `go-fintech`), revisadas pelo Julio.
+- **Em PR aberto:** as outras 18. Os números abaixo assumem que todas entram como estão nos PRs.
 - **Na catraca:** 22 trilhas. `arquitetura-eventos` fica fora por decisão do Julio: ESCALADA sem
   natureza até fechar o risco do fin-flow.
-- **Aguarda revisão do Julio:** `go-fintech`, a última trilha de domínio regulado da onda 1 ainda
-  aberta.
 
 Fora do plano ficam as 6 trilhas `aws-para-backend`, `azure-para-backend`, `ia-na-engenharia`,
 `kotlin-backend`, `redis-em-producao` e `terraform-e-iac`.
