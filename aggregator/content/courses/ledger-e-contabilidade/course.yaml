@@ -10,6 +10,8 @@ lang: pt-BR
 # conteúdo completo; os demais marcos chegam em PRs subsequentes.
 estimatedHours: 20
 glossary: GLOSSARIO.md
+# Catraca do retrofit de visuais (PLANO-retrofit-visuais §3): todo nó/participante com ícone e todo estado com natureza, ou o build falha. Só entra, nunca sai.
+cobertura_completa: true
 prerequisites: [dados-distribuidos, concorrencia-e-recursos]
 sources:
   - { title: "Accounting for Computer Scientists (Martin Kleppmann)", url: https://martin.kleppmann.com/2011/03/07/accounting-for-computer-scientists.html }

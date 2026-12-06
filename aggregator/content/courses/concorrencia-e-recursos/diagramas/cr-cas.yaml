@@ -8,9 +8,9 @@ descricao: >
   de novo, de 120 para 170, e consegue. Ninguém bloqueou ninguém: o custo da contenção é a
   retentativa, e sob contenção alta um LongAdder distribui o contador.
 participantes:
-  - { id: t1, rotulo: "thread 1 (+50)" }
-  - { id: atom, rotulo: "AtomicLong", papel: destaque }
-  - { id: t2, rotulo: "thread 2 (+20)" }
+  - { id: t1, rotulo: "thread 1 (+50)", icone: job }
+  - { id: atom, rotulo: "AtomicLong", papel: destaque, icone: cache }
+  - { id: t2, rotulo: "thread 2 (+20)", icone: job }
 mensagens:
   - { de: t1, para: atom, rotulo: "get" }
   - { de: atom, para: t1, rotulo: "100", tipo: reply }
