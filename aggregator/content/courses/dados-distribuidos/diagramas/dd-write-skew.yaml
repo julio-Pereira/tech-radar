@@ -8,9 +8,9 @@ descricao: >
   escrita, porque cada sessão escreveu numa linha diferente; a leitura que sustentava a
   decisão é que ficou obsoleta.
 participantes:
-  - { id: a, rotulo: "sessão A (6.000)" }
-  - { id: pg, rotulo: "Postgres", papel: destaque }
-  - { id: b, rotulo: "sessão B (6.000)" }
+  - { id: a, rotulo: "sessão A (6.000)", icone: servico }
+  - { id: pg, rotulo: "Postgres", papel: destaque, icone: banco }
+  - { id: b, rotulo: "sessão B (6.000)", icone: servico }
 mensagens:
   - { de: a, para: pg, rotulo: "SELECT sum(uso)" }
   - { de: pg, para: a, rotulo: "0", tipo: reply }
@@ -18,3 +18,12 @@ mensagens:
   - { de: pg, para: b, rotulo: "0", tipo: reply }
   - { de: a, para: pg, rotulo: "INSERT 6000, COMMIT" }
   - { de: b, para: pg, rotulo: "INSERT 6000, COMMIT", nota: "12.000 num limite de 10.000" }
+animacao:
+  - legenda: "A sessão A soma o uso do grupo e lê zero"
+    ate: 2
+  - legenda: "A sessão B soma o mesmo grupo e também lê zero"
+    ate: 4
+  - legenda: "A insere os 6.000 e faz commit sem erro"
+    ate: 5
+  - legenda: "B insere outra linha e faz commit: o grupo usou 12.000 num limite de 10.000"
+    ate: 6
