@@ -568,7 +568,11 @@ drawing reads whenever the camera is off.
 **Budgets: per file and per route.** Each module of the front has a gzip ceiling of its own
 (`web/tests/diagram-budget.spec.js`), and each kind of route has one for everything it
 downloads (`web/tests/route-budget.spec.js`: code, the player's share of it, and data apart,
-each the measure of its date plus 10%). **A module may be extracted only if it loads on
+each the measure of its date plus 10%). A route is one milestone: a course opens with every
+milestone's HTML built but no figure drawn, and a milestone's renderer and players are
+downloaded when it is first opened (`sections.js` `hydrateMilestone`, 06/dez/2026). Opening a
+course with no milestone expanded downloads no diagram module, and the route "trilha aberta
+sem marco expandido" holds that. **A module may be extracted only if it loads on
 demand**: it must stay off some route where the file it came from loads. Extracting code
 just to fit a per-file ceiling does not count; the route ceiling decides. Raise a ceiling
 only with a date and a reason.

@@ -22,3 +22,20 @@ arestas:
   - { de: sql, para: porta }
   - { de: memoria, para: porta, rotulo: "implementa" }
   - { de: acl, para: porta }
+animacao:
+  - legenda: "Um núcleo com caso de uso e porta de saída, e adaptadores do lado de fora"
+  - legenda: "O adaptador HTTP chama o caso de uso e mapeia o DTO para o domínio"
+    estados: { http: ativo, caso: ativo }
+    fluxos: [ { de: http, para: caso } ]
+  - legenda: "O núcleo usa a porta de saída, uma interface que ele mesmo declara"
+    estados: { porta: destaque }
+    fluxos: [ { de: caso, para: porta } ]
+  - legenda: "O adaptador SQL implementa a porta: ele importa o núcleo, nunca o contrário"
+    estados: { sql: ativo }
+    fluxos: [ { de: sql, para: porta } ]
+  - legenda: "O adaptador em memória implementa a mesma porta e passa no mesmo teste de contrato"
+    estados: { memoria: ativo }
+    fluxos: [ { de: memoria, para: porta } ]
+  - legenda: "A ACL do legado é só mais um adaptador: o vocabulário do legado fica contido nela"
+    estados: { acl: ativo }
+    fluxos: [ { de: acl, para: porta } ]

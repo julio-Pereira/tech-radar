@@ -25,6 +25,9 @@ const BLOCK_LABELS = {
  * @param {string} slug
  * @param {Milestone} milestone
  * @returns {HTMLElement} a ".milestone-body" ready to drop into a node body.
+ *   Its figures are still static (title and textual description): the
+ *   renderer and the players are downloaded by hydrateMilestone, when the
+ *   milestone is opened.
  */
 export function buildMilestoneBody(slug, milestone) {
   const article = document.createElement('div');
@@ -33,7 +36,6 @@ export function buildMilestoneBody(slug, milestone) {
   if (!milestone.sections || milestone.sections.length === 0) {
     setBuildHTML(article, milestone.html); // pre-sanitized at build time (bluemonday)
     addCopyButtons(article);
-    hydrateDiagrams(article);
     return article;
   }
 
@@ -57,8 +59,29 @@ export function buildMilestoneBody(slug, milestone) {
   // One pass over the whole assembled body, same as the fallback path —
   // finds every <pre> regardless of which section/block it ended up in.
   addCopyButtons(article);
-  hydrateDiagrams(article);
   return article;
+}
+
+/** @type {WeakMap<HTMLElement, Promise<void>>} */
+export const diagramsReady = new WeakMap();
+
+/** @type {WeakSet<HTMLElement>} */
+const hydrated = new WeakSet();
+
+/**
+ * Draws a milestone's figures the first time it is opened (pós-retrofit,
+ * 06/dez/2026). Before, every milestone of the course was hydrated when the
+ * timeline was built, so opening a course downloaded the renderer for any
+ * milestone that had a figure, closed or not. Building the HTML stays eager:
+ * it is cheap (about 13 ms for the largest course) and keeps every anchor,
+ * concept point and textual description in the page. Only the import()
+ * waits. Idempotent: closing and reopening does not draw twice.
+ * @param {HTMLElement} article a ".milestone-body" from buildMilestoneBody
+ */
+export function hydrateMilestone(article) {
+  if (hydrated.has(article)) return;
+  hydrated.add(article);
+  hydrateDiagrams(article);
 }
 
 /**
@@ -66,9 +89,6 @@ export function buildMilestoneBody(slug, milestone) {
  * diagram; the figure already carries its title and textual description.
  * @param {HTMLElement} article
  */
-/** @type {WeakMap<HTMLElement, Promise<void>>} */
-export const diagramsReady = new WeakMap();
-
 function hydrateDiagrams(article) {
   // Walkthroughs (Fase 1.7): the player is downloaded only for a milestone
   // that has one; the figure already carries the full textual description.

@@ -134,6 +134,26 @@ test('a return point that no longer exists falls back to the marco', async ({ pa
   await expect(page.locator('.timeline-node[data-id="federacao-e-sso"] .node-toggle')).toHaveAttribute('aria-expanded', 'true');
 });
 
+// Pós-retrofit (06 dez 2026): a milestone is drawn only when opened. The
+// return point here (observabilidade/opentelemetry, term ADOT) sits below a
+// figure of the same milestone, which is closed and not yet hydrated when the
+// return lands: opening it starts the draw, and the term is centered again
+// once the figure has its height (desvio.js returnToPoint, diagramsReady).
+test('returning into a milestone not yet hydrated lands on the term after its figures are drawn', async ({ page }) => {
+  await page.goto('/#/learn/observabilidade');
+  const marco = page.locator('.timeline-node[data-id="opentelemetry"]');
+  await expect(marco.locator('.node-toggle')).toHaveAttribute('aria-expanded', 'false');
+  await expect(marco.locator('figure.diagrama svg')).toHaveCount(0);
+
+  await page.evaluate(() => { location.hash = '#/learn/observabilidade/opentelemetry/adot'; });
+  const term = page.locator('#c-opentelemetry-adot');
+  await expect(marco.locator('.node-toggle')).toHaveAttribute('aria-expanded', 'true');
+  await expect(term).toBeFocused();
+  // The figure above the term was drawn by this return, and did not push it out.
+  await expect(marco.locator('figure.diagrama svg').first()).toBeAttached();
+  await expect(term).toBeInViewport();
+});
+
 test('axe: the return banner has no serious/critical violations', async ({ page }) => {
   await detourFromA(page);
   await expect(banner(page)).toBeVisible();

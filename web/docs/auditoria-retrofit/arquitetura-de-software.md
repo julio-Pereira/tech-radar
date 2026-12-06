@@ -94,6 +94,23 @@ Nenhuma animação nova (ver a divergência acima), logo nenhuma afirmação nov
 
 Nenhum. Os pares ficam estáticos, então a câmera não entra, como já registrado em `spring-boot`.
 
+## Pós-retrofit: animação de `as-portas-e-adaptadores` de volta (#249)
+
+Com os marcos montados sob demanda, a rota "marco com diagrama estático" mede o marco
+`estilos-arquiteturais`, e não a trilha inteira. A animação retirada em `d86086a` foi reaplicada de
+`30fd6a8`, com as mesmas seis legendas, conferidas contra o marco 04 ("Hexagonal e clean na
+prática"):
+
+1. o núcleo com caso de uso e porta de saída, e os adaptadores do lado de fora;
+2. o adaptador HTTP mapeia o DTO para o domínio (seção "Onde ficam DTOs, mapeamento e transações");
+3. o núcleo usa a porta que ele mesmo declara (seção "A regra de dependência e a inversão");
+4. o adaptador SQL implementa a porta e importa o núcleo, nunca o contrário;
+5. o adaptador em memória passa no mesmo teste de contrato, como diz a descrição;
+6. a ACL é só mais um adaptador (seção "ACL como adaptador").
+
+Os nós e as arestas não mudaram. O nó `memoria` agora usa o ícone `memoria` (#248). Com isso, a
+trilha tem 1 animado (topologia).
+
 ## Pós-retrofit: ícones novos (#248)
 
 O primeiro descongelamento (Julio, 06/dez/2026) ampliou o catálogo com `thread`, `memoria`,
