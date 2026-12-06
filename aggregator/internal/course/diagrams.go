@@ -246,8 +246,9 @@ type DiagramasFile struct {
 
 // loadDiagramas reads and validates every diagram of one course. A missing
 // diagramas/ directory is a valid, empty set. Any invalid diagram fails the
-// whole course, like an invalid quiz does.
-func loadDiagramas(courseDir, slug string, conceitos *conceitoSet) (map[string]Diagrama, error) {
+// whole course, like an invalid quiz does. With catraca (the course.yaml sets
+// cobertura_completa), a diagram missing an icon or a natureza fails too.
+func loadDiagramas(courseDir string, catraca bool, conceitos *conceitoSet) (map[string]Diagrama, error) {
 	dir := filepath.Join(courseDir, "diagramas")
 	entries, err := os.ReadDir(dir)
 	if os.IsNotExist(err) {
@@ -270,7 +271,7 @@ func loadDiagramas(courseDir, slug string, conceitos *conceitoSet) (map[string]D
 		if err != nil {
 			return nil, fmt.Errorf("diagrama %s: %w", path, err)
 		}
-		if trilhasComCoberturaCompleta[slug] {
+		if catraca {
 			if falta := coberturaCompleta(d); falta != "" {
 				return nil, fmt.Errorf("diagrama %s: %s", path, falta)
 			}
