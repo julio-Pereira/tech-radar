@@ -9,9 +9,9 @@ descricao: >
   mostra débito e depois estorno, como aconteceu; ordenado por occurredAt, o dinheiro
   voltaria antes de sair.
 participantes:
-  - { id: gateway, rotulo: "pix-gateway" }
-  - { id: psp, rotulo: "PSP", papel: externo }
-  - { id: store, rotulo: "fin-store (ledger)", papel: destaque }
+  - { id: gateway, rotulo: "pix-gateway", icone: servico }
+  - { id: psp, rotulo: "PSP", papel: externo, icone: instituicao }
+  - { id: store, rotulo: "fin-store (ledger)", papel: destaque, icone: banco }
 mensagens:
   - { de: gateway, para: store, rotulo: "débito, às 10:00:40", nota: "seq 101" }
   - { de: psp, para: store, rotulo: "estorno, às 10:00:00", nota: "relógio de alguém mente; seq 102" }
