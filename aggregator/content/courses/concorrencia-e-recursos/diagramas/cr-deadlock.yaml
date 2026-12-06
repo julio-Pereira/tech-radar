@@ -7,10 +7,10 @@ descricao: >
   thread 2, e a thread 2 pede a A, que está com a thread 1. As quatro condições de Coffman
   estão presentes, e a espera é circular: nenhuma das duas progride, para sempre.
 nos:
-  - { id: t1, rotulo: "thread 1: A→B", col: 0, row: 0 }
-  - { id: a, rotulo: "conta A", col: 1, row: 0 }
-  - { id: b, rotulo: "conta B", col: 0, row: 1 }
-  - { id: t2, rotulo: "thread 2: B→A", col: 1, row: 1 }
+  - { id: t1, rotulo: "thread 1: A→B", col: 0, row: 0, icone: job }
+  - { id: a, rotulo: "conta A", col: 1, row: 0, icone: banco }
+  - { id: b, rotulo: "conta B", col: 0, row: 1, icone: banco }
+  - { id: t2, rotulo: "thread 2: B→A", col: 1, row: 1, icone: job }
 arestas:
   - { de: t1, para: a, rotulo: "segura" }
   - { de: t2, para: b, rotulo: "segura" }
