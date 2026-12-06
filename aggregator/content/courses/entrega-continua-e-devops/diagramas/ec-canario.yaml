@@ -9,11 +9,11 @@ descricao: >
   do SLO já está gasto, a tolerância fica mais apertada. Os pesos e o AnalysisTemplate no
   cluster estão desenhados em kubernetes/13.
 estados:
-  - { id: implantado, rotulo: "IMPLANTADO", col: 0, row: 0 }
-  - { id: observando, rotulo: "OBSERVANDO", col: 1, row: 0, papel: destaque }
-  - { id: promovido, rotulo: "PROMOVIDO", col: 2, row: 0 }
-  - { id: segurado, rotulo: "SEGURADO", col: 1, row: 1 }
-  - { id: revertido, rotulo: "REVERTIDO", col: 2, row: 1 }
+  - { id: implantado, rotulo: "IMPLANTADO", col: 0, row: 0, natureza: neutro }
+  - { id: observando, rotulo: "OBSERVANDO", col: 1, row: 0, papel: destaque, natureza: neutro }
+  - { id: promovido, rotulo: "PROMOVIDO", col: 2, row: 0, natureza: sucesso }
+  - { id: segurado, rotulo: "SEGURADO", col: 1, row: 1, natureza: indeterminado }
+  - { id: revertido, rotulo: "REVERTIDO", col: 2, row: 1, natureza: falha }
 inicial: implantado
 finais: [promovido, revertido]
 transicoes:
