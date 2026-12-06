@@ -108,8 +108,89 @@ os consolida.
 
 ## Resumo final
 
-A preencher quando as 23 trilhas estiverem na catraca, com três partes:
+Escrito com as 23 trilhas do plano retrofitadas, em 5 de dezembro de 2026.
 
-- os animados antes e depois, por tipo;
-- os candidatos a walkthrough, com o motivo de cada um;
-- o total de "Pedidos ao player".
+Estado das trilhas:
+
+- **PRs:** um por trilha, #221 a #244. As 5 trilhas da onda 1, de domínio regulado
+  (`pagamentos-e-liquidacao`, `open-finance-brasil`, `ledger-e-contabilidade`, `credito-e-risco` e
+  `go-fintech`), entraram depois da revisão do Julio. O estado de cada PR fica no GitHub. Os números
+  abaixo assumem as 23 trilhas como estão nos seus PRs.
+- **Orçamento de rotas:** `arquitetura-de-software` segue sendo a rota "marco com diagrama estático".
+  Por isso ficou sem animação, e o player dessa rota foi remedido com o sprite de ícones (+1088 B),
+  por decisão do Julio. Os detalhes estão na seção da trilha.
+- **Na catraca:** 22 trilhas. `arquitetura-eventos` fica fora por decisão do Julio: ESCALADA sem
+  natureza até fechar o risco do fin-flow.
+
+Fora do plano ficam as 6 trilhas `aws-para-backend`, `azure-para-backend`, `ia-na-engenharia`,
+`kotlin-backend`, `redis-em-producao` e `terraform-e-iac`.
+
+### Animados antes e depois, por tipo
+
+A contagem é das especificações com `animacao` nas 23 trilhas do plano. As camadas de walkthrough não
+entram. O "antes" é a `main` no congelamento (merge do #220).
+
+| Tipo | Antes | Depois | Novos |
+|---|---|---|---|
+| sequencia | 18 | 31 | 13 |
+| estados | 8 | 17 | 9 |
+| fluxo | 3 | 9 | 6 |
+| topologia | 6 | 19 | 13 |
+| **Total** | **35** | **76** | **41** |
+
+| Trilha | Antes | Depois |
+|---|---|---|
+| `pagamentos-e-liquidacao` | 2 | 3 |
+| `open-finance-brasil` | 2 | 4 |
+| `ledger-e-contabilidade` | 1 | 3 |
+| `credito-e-risco` | 0 | 7 |
+| `go-fintech` | 0 | 2 |
+| `arquitetura-eventos` | 3 | 3 |
+| `dados-distribuidos` | 4 | 7 |
+| `concorrencia-e-recursos` | 2 | 5 |
+| `seguranca-aplicacao` | 2 | 4 |
+| `system-design` | 2 | 3 |
+| `kubernetes` | 5 | 6 |
+| `kafka` | 2 | 5 |
+| `spring-boot` | 3 | 5 |
+| `observabilidade` | 2 | 3 |
+| `conectividade-multicloud` | 2 | 4 |
+| `entrega-continua-e-devops` | 2 | 3 |
+| `engenharia-de-plataforma` | 0 | 2 |
+| `engenharia-de-dados` | 1 | 3 |
+| `ml-em-producao` | 0 | 2 |
+| `arquitetura-de-software` | 0 | 0 |
+| `arquitetura-de-solucoes` | 0 | 1 |
+| `java-e-jvm` | 0 | 1 |
+| `lideranca-tecnica` | 0 | 0 |
+
+### Candidatos a walkthrough
+
+Ficam só registrados: criar walkthrough é autoria, fora do congelamento.
+
+| Trilha | Candidato | Motivo |
+|---|---|---|
+| `credito-e-risco` | `cr-ciclo` com `cr-saga`, `cr-buckets` e `cr-estagios` | Contam um contrato da proposta à baixa, com mudança de escala do contrato para a carteira |
+| `concorrencia-e-recursos` | `cr-debito-ponta-a-ponta` | O débito atravessa todas as camadas da trilha, e cada uma cobre uma falha: a lição é o caminho inteiro |
+
+### Pedidos ao player
+
+São **10 linhas** na tabela "Pedidos ao player", sobre **6 pedidos distintos**: 5 de ícone e 1 de
+comportamento do player.
+
+| Pedido | Trilhas | Contorno |
+|---|---|---|
+| Ícone de thread, goroutine ou frame | `concorrencia-e-recursos`, `spring-boot`, `java-e-jvm` | `job` |
+| Ícone de estado ou objeto em memória | `concorrencia-e-recursos`, `java-e-jvm` | `cache` |
+| Ícone de sinal de telemetria | `go-fintech`, `observabilidade` | `arquivo` |
+| Ícone de evento ou mensagem | `arquitetura-eventos` | `arquivo` |
+| Ícones de conta contábil e de lançamento | `ledger-e-contabilidade` | `banco` e `arquivo` |
+| Animar um diagrama de par lado a lado sem acionar a câmera | `spring-boot` | Fica estático |
+
+Antes de qualquer trabalho de player, depois do congelamento, a prioridade sugerida é:
+
+1. thread (3 trilhas);
+2. memória (2 trilhas);
+3. telemetria (2 trilhas);
+4. a câmera em pares, que hoje deixa estáticos diagramas de par em `spring-boot`, `ml-em-producao`,
+   `arquitetura-de-software` e `arquitetura-de-solucoes`.

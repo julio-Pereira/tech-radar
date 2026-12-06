@@ -8,11 +8,11 @@ descricao: >
   problemas críticos e ambíguos, sem domínio fixo. O braço direito estende a agenda de um
   diretor ou VP. O erro comum é tentar ser os quatro de uma vez.
 nos:
-  - { id: staff, rotulo: "ambiguidade → escopo", col: 1, row: 1, papel: destaque }
-  - { id: lider, rotulo: "líder técnico: um domínio", col: 0, row: 0 }
-  - { id: arquiteto, rotulo: "arquiteto: coerência", col: 2, row: 0 }
-  - { id: resolvedor, rotulo: "resolvedor: o crítico", col: 0, row: 2 }
-  - { id: braco, rotulo: "braço direito: a liderança", col: 2, row: 2 }
+  - { id: staff, rotulo: "ambiguidade → escopo", col: 1, row: 1, papel: destaque, icone: pessoa }
+  - { id: lider, rotulo: "líder técnico: um domínio", col: 0, row: 0, icone: pessoa }
+  - { id: arquiteto, rotulo: "arquiteto: coerência", col: 2, row: 0, icone: pessoa }
+  - { id: resolvedor, rotulo: "resolvedor: o crítico", col: 0, row: 2, icone: pessoa }
+  - { id: braco, rotulo: "braço direito: a liderança", col: 2, row: 2, icone: pessoa }
 arestas:
   - { de: staff, para: lider }
   - { de: staff, para: arquiteto }
