@@ -7,9 +7,9 @@ descricao: >
   cópia ou consulta do ledger-core, nunca o contrário. O princípio todo dado tem um sistema
   de registro único passa a ser verificável: ou tem, ou não tem.
 nos:
-  - { id: ledger, rotulo: "ledger-core (registro)", col: 0, row: 1, papel: destaque }
-  - { id: core, rotulo: "core bancário", col: 1, row: 0, papel: externo }
-  - { id: planilha, rotulo: "planilha da tesouraria", col: 1, row: 2, papel: externo }
+  - { id: ledger, rotulo: "ledger-core (registro)", col: 0, row: 1, papel: destaque, icone: servico }
+  - { id: core, rotulo: "core bancário", col: 1, row: 0, papel: externo, icone: plataforma }
+  - { id: planilha, rotulo: "planilha da tesouraria", col: 1, row: 2, papel: externo, icone: arquivo }
 arestas:
   - { de: ledger, para: core, rotulo: "copia" }
   - { de: ledger, para: planilha, rotulo: "copia" }

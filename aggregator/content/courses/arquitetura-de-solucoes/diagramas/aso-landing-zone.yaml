@@ -10,12 +10,12 @@ descricao: >
 grupos:
   - { id: fundacao, rotulo: "fundação", col: 0, row: 0, cols: 2, rows: 2 }
 nos:
-  - { id: iam, rotulo: "identidade e acesso", grupo: fundacao, col: 0, row: 0 }
-  - { id: rede, rotulo: "rede", grupo: fundacao, col: 1, row: 0 }
-  - { id: log, rotulo: "registro central", grupo: fundacao, col: 0, row: 1 }
-  - { id: politica, rotulo: "política como código", grupo: fundacao, col: 1, row: 1, papel: destaque }
-  - { id: prod, rotulo: "conta de produção", col: 2, row: 0 }
-  - { id: dev, rotulo: "conta de dev", col: 2, row: 1 }
+  - { id: iam, rotulo: "identidade e acesso", grupo: fundacao, col: 0, row: 0, icone: identidade }
+  - { id: rede, rotulo: "rede", grupo: fundacao, col: 1, row: 0, icone: rede }
+  - { id: log, rotulo: "registro central", grupo: fundacao, col: 0, row: 1, icone: arquivo }
+  - { id: politica, rotulo: "política como código", grupo: fundacao, col: 1, row: 1, papel: destaque, icone: arquivo }
+  - { id: prod, rotulo: "conta de produção", col: 2, row: 0, icone: plataforma }
+  - { id: dev, rotulo: "conta de dev", col: 2, row: 1, icone: plataforma }
 arestas:
   - { de: politica, para: dev, rotulo: "nega por padrão" }
   - { de: politica, para: prod }

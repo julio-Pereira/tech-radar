@@ -9,12 +9,12 @@ descricao: >
   plataforma são reconciliados, e cada diferença é classificada. Substituir o core usa o
   strangler e a execução em paralelo de system-design/14.
 nos:
-  - { id: core, rotulo: "core bancário", col: 0, row: 0, papel: externo }
-  - { id: ponte, rotulo: "CDC ou arquivo", col: 1, row: 0, conceito: cdc }
-  - { id: acl, rotulo: "ACL", col: 2, row: 0, papel: destaque }
-  - { id: plataforma, rotulo: "plataforma", col: 3, row: 0 }
-  - { id: cache, rotulo: "D-1 marcado defasado", col: 3, row: 1 }
-  - { id: reconc, rotulo: "reconciliação", col: 1, row: 1 }
+  - { id: core, rotulo: "core bancário", col: 0, row: 0, papel: externo, icone: plataforma }
+  - { id: ponte, rotulo: "CDC ou arquivo", col: 1, row: 0, conceito: cdc, icone: arquivo }
+  - { id: acl, rotulo: "ACL", col: 2, row: 0, papel: destaque, icone: gateway }
+  - { id: plataforma, rotulo: "plataforma", col: 3, row: 0, icone: servico }
+  - { id: cache, rotulo: "D-1 defasado", col: 3, row: 1, icone: cache }
+  - { id: reconc, rotulo: "reconciliação", col: 1, row: 1, icone: job }
 arestas:
   - { de: core, para: ponte }
   - { de: ponte, para: acl }
@@ -22,3 +22,21 @@ arestas:
   - { de: plataforma, para: cache, rotulo: "core caiu" }
   - { de: core, para: reconc, rotulo: "totais", estilo: tracejada }
   - { de: plataforma, para: reconc, rotulo: "totais", estilo: tracejada }
+animacao:
+  - legenda: "O core fala com a plataforma por uma ponte, com a ACL no meio"
+  - legenda: "A ponte é CDC ou arquivo posicional, conforme o que o core de fato oferece"
+    estados: { core: ativo, ponte: ativo }
+    fluxos: [ { de: core, para: ponte } ]
+  - legenda: "A ACL traduz o formato, e nenhum tipo do legado passa adiante"
+    estados: { acl: destaque }
+    fluxos: [ { de: ponte, para: acl } ]
+    anotacao: "campo desconhecido: ignora com um alerta"
+  - legenda: "A plataforma recebe o dado já traduzido para o próprio modelo"
+    estados: { plataforma: ativo }
+    fluxos: [ { de: acl, para: plataforma } ]
+  - legenda: "O core cai: a plataforma serve o dado do dia anterior, marcado como defasado"
+    estados: { core: falha, cache: ativo }
+    fluxos: [ { de: plataforma, para: cache } ]
+  - legenda: "Periodicamente os totais são reconciliados, e cada diferença é classificada"
+    estados: { core: ativo, cache: inativo, reconc: ativo }
+    fluxos: [ { de: core, para: reconc }, { de: plataforma, para: reconc } ]

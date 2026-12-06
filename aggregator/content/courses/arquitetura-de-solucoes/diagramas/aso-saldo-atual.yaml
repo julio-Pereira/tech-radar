@@ -7,10 +7,10 @@ descricao: >
   ninguém tenha decidido qual é o sistema de registro, então a pergunta sobre qual valor está
   certo quando dois discordam não tem resposta.
 nos:
-  - { id: saldo, rotulo: "capacidade: saldo", col: 0, row: 1, papel: destaque }
-  - { id: core, rotulo: "core bancário", col: 1, row: 0, papel: externo }
-  - { id: ledger, rotulo: "ledger-core", col: 1, row: 1 }
-  - { id: planilha, rotulo: "planilha da tesouraria", col: 1, row: 2, papel: externo }
+  - { id: saldo, rotulo: "capacidade: saldo", col: 0, row: 1, papel: destaque, icone: arquivo }
+  - { id: core, rotulo: "core bancário", col: 1, row: 0, papel: externo, icone: plataforma }
+  - { id: ledger, rotulo: "ledger-core", col: 1, row: 1, icone: servico }
+  - { id: planilha, rotulo: "planilha da tesouraria", col: 1, row: 2, papel: externo, icone: arquivo }
 arestas:
   - { de: saldo, para: core, estilo: tracejada }
   - { de: saldo, para: ledger, estilo: tracejada }

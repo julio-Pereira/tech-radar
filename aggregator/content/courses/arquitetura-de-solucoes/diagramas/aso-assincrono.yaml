@@ -7,9 +7,9 @@ descricao: >
   consumidor volta, ela é entregue. A indisponibilidade é absorvida, ao custo de a resposta
   não ser imediata, e o consumidor precisa ser um idempotent receiver.
 participantes:
-  - { id: pag, rotulo: "pagamentos" }
-  - { id: fila, rotulo: "fila" }
-  - { id: conc, rotulo: "conciliação", papel: externo }
+  - { id: pag, rotulo: "pagamentos", icone: servico }
+  - { id: fila, rotulo: "fila", icone: fila }
+  - { id: conc, rotulo: "conciliação", papel: externo, icone: job }
 mensagens:
   - { de: pag, para: fila, rotulo: "publica", tipo: async }
   - { de: fila, para: pag, rotulo: "ack", tipo: reply, nota: "consumidor fora" }
