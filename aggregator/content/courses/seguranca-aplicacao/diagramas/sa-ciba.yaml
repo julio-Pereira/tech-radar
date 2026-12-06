@@ -8,10 +8,10 @@ descricao: >
   aprova. Enquanto isso, o client consulta o resultado com o auth_req_id, no modo poll, até
   receber os tokens. O canal onde a transação nasce não é o canal onde o titular autoriza.
 participantes:
-  - { id: atendente, rotulo: "atendente", papel: externo }
-  - { id: client, rotulo: "sistema interno", papel: destaque }
-  - { id: as, rotulo: "servidor de autorização" }
-  - { id: celular, rotulo: "celular do titular", papel: externo }
+  - { id: atendente, rotulo: "atendente", papel: externo, icone: pessoa }
+  - { id: client, rotulo: "sistema interno", papel: destaque, icone: servico }
+  - { id: as, rotulo: "servidor de autorização", icone: identidade }
+  - { id: celular, rotulo: "celular do titular", papel: externo, icone: cliente }
 mensagens:
   - { de: atendente, para: client, rotulo: "inicia o Pix" }
   - { de: client, para: as, rotulo: "pedido (back-channel)" }
