@@ -8,6 +8,8 @@ lang: pt-BR
 # 13 marcos, 825 min. A regra é ~2x a soma dos estimatedMinutes: 825 x 2 / 60 = 27,5 -> 28.
 estimatedHours: 28
 glossary: GLOSSARIO.md
+# Catraca do retrofit de visuais (PLANO-retrofit-visuais §3): todo nó/participante com ícone e todo estado com natureza, ou o build falha. Só entra, nunca sai.
+cobertura_completa: true
 sources:
   - { title: "Equinix Fabric Cloud Router — documentação", url: https://docs.equinix.com/fabric-cloud-router }
   - { title: "Equinix Fabric — Terraform guide (cloud providers)", url: https://docs.equinix.com/terraform/guides/equinix_fabric_cloud_providers }

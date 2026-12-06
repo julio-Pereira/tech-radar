@@ -8,6 +8,8 @@ lang: pt-BR
 # 12 marcos, Σ 720 min. A regra é ~2x a soma dos estimatedMinutes: 720 x 2 / 60 = 24.
 estimatedHours: 24
 glossary: GLOSSARIO.md
+# Catraca do retrofit de visuais (PLANO-retrofit-visuais §3): todo nó/participante com ícone e todo estado com natureza, ou o build falha. Só entra, nunca sai.
+cobertura_completa: true
 prerequisites: [ledger-e-contabilidade, ml-em-producao]
 sources:
   - { title: "Banco Central do Brasil — Sistema de Informações de Crédito (SCR)", url: https://www.bcb.gov.br/estabilidadefinanceira/scr }
