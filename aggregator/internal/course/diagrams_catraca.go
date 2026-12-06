@@ -11,6 +11,7 @@ import "strings"
 var trilhasComCoberturaCompleta = map[string]bool{
 	"arquitetura-de-solucoes": true,
 	"credito-e-risco":         true,
+	"dados-distribuidos":      true,
 	"go-fintech":              true,
 	"ledger-e-contabilidade":  true,
 	"open-finance-brasil":     true,
