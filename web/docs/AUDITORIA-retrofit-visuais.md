@@ -138,6 +138,9 @@ entram. O "antes" é a `main` no congelamento (merge do #220).
 | topologia | 6 | 19 | 13 |
 | **Total** | **35** | **76** | **41** |
 
+**Pós-retrofit (#249):** a animação de `as-portas-e-adaptadores` voltou, quando o orçamento por rota
+passou a medir o marco. São **77** animados, e 20 em `topologia`.
+
 | Trilha | Antes | Depois |
 |---|---|---|
 | `pagamentos-e-liquidacao` | 2 | 3 |
@@ -258,4 +261,95 @@ largura são os mesmos. Nenhum layout mudou.
 
 **Legibilidade.** Os 19 ícones foram conferidos em 16 px e 32 px, sobre fundo claro e escuro, e nas
 figuras reais, no tema do site.
+
+### Marcos montados sob demanda (#249)
+
+**Problema.** Ao abrir uma trilha, `buildMilestoneBody` montava todos os marcos, e `hydrateDiagrams`
+disparava o `import()` do renderer e dos players para todo marco com figura, mesmo fechado. Quem abria
+um marco sem diagrama baixava o renderer por causa de outro marco, e o orçamento por rota media a
+trilha. Por isso a animação de `as-portas-e-adaptadores` tinha saído (`d86086a`, `975433a`): um teste
+decidia conteúdo.
+
+**Re-auditoria e escolha.**
+
+- Todo caminho que abre um marco passa pelo clique em `.node-toggle`:
+  - o toggle;
+  - `expandMilestone` e `scrollToMilestone` (deep link, "Continuar", anterior/próximo);
+  - o retorno do desvio (`course-view.js`, que chama `expandMilestone` antes de `returnToPoint`).
+
+  A hidratação foi para esse clique, na primeira abertura, de forma síncrona. Assim, `diagramsReady`
+  já existe quando `returnToPoint` o lê.
+- **O HTML continua montado na hora; só o `import()` espera.** Montar todos os corpos da maior trilha
+  custa cerca de 12 a 14 ms (`dados-distribuidos`, 18 marcos: 11,9 ms; `redis-em-producao`: 13,7 ms;
+  `spring-boot`: 12,4 ms; Chromium). Montar sob demanda tiraria da página as âncoras de conceito,
+  os pontos de retorno e as descrições textuais dos marcos fechados, e não compensa esse custo.
+- `hydrateMilestone` é idempotente: fechar e reabrir não baixa de novo nem duplica figura.
+
+**Divergências com a task.**
+
+- **"Zero módulo de diagrama".** `diagram-svg.js` (2053 B) é o helper de SVG que `minimap.js`,
+  `paths-view.js` e `capstone-view.js` importam estaticamente, em toda rota, inclusive o início. Ele
+  conta no "player" pela regra do orçamento, mas não é renderer nem player. A rota nova exige zero
+  módulo além dele: nem `diagram.js`, nem `diagram-*`, nem `walkthrough*`, nem o sprite.
+- **Deep link para "passo de diagrama".** Não existe hash de passo para diagramas animados. Existem:
+  - o evento de walkthrough (`#/learn/<slug>/<marco>/wt/<id>/<evento>`);
+  - o ponto de conceito dentro de um diagrama (`#/learn/<slug>/<marco>/<conceito>`, que
+    `diagram.js resumeReturnPoint` resolve depois de desenhar).
+
+  Os dois seguem cobertos por `walkthrough.spec.js`, `diagram-stepper.spec.js` e `diagram.spec.js`.
+- **Impressão.** O site não tem CSS de impressão. Um marco fechado tem `.hidden` e não sai na
+  impressão, hoje e antes. Um marco aberto está hidratado. Nada muda.
+
+**Medidas por rota** (Chromium, gzip do arquivo servido; código = js + svg; dados sem o feed). O
+"antes" é a cabeça do #248 com o spec e os dados dela; o "depois" é este PR. O código cresce 197 B
+em toda rota: `hydrateMilestone` e o seu `WeakSet`.
+
+| Rota | Antes: código · player | Depois: código · player | Teto |
+|---|---|---|---|
+| início | 79165 · 2053 | 79362 · 2053 | igual |
+| trilha sem diagrama (`kotlin-backend`) | 79165 · 2053 | 79362 · 2053 | igual |
+| **trilha aberta sem marco expandido** (`system-design`, nova) | **101765 · 24653** | **79362 · 2053** | novo: medido + 10%, e zero módulo |
+| marco com diagrama estático (`arquitetura-de-software/estilos-arquiteturais`) | 86427 · 9315 | 86624 · 9315 | igual |
+| caso Pix (`system-design/caso-pix-ponta-a-ponta`) | 101765 · 24653 | 101962 · 24653 | igual |
+| walkthrough e métricas (`dados-distribuidos/transacoes-distribuidas`) | 101765 · 24653 | 101962 · 24653 | igual |
+| gráfico (`lideranca-tecnica/planejar-e-prever-com-dados`) | 89559 · 12447 | 88659 · 11350 | igual |
+
+O "antes" da rota nova é a mesma página sem este PR: abrir `system-design` baixava o renderer, os
+players, a câmera, as métricas e o sprite, sem nenhum marco aberto.
+
+**Leitura da tabela:**
+
+- **As rotas de marco com animação e walkthrough medem o mesmo player.** Os seus marcos já usavam
+  todos os módulos das suas trilhas.
+- **A rota de gráfico cai 1097 B de player.** Antes, a trilha baixava o sprite por causa dos ícones
+  de outros marcos; o marco do gráfico não tem ícone. O teto fica: a base dele já era 11350, de
+  03/dez.
+- **Nenhum teto subiu.** Onde a medida nova passou da base antiga (código de 79165 para 79362 B,
+  dentro dos 10%), a base antiga ficou.
+- **O ganho vira catraca na rota nova.** Ela tem teto de medido + 10% e, além disso, um `expect`
+  explícito de zero módulo.
+- **A rota estática continua no marco `estilos-arquiteturais`,** que só tem topologias estáticas.
+  Com a animação de `as-portas-e-adaptadores` de volta, abrir a trilha inteira, como antes, baixaria
+  16382 B de player. Medindo o marco, são 9315 B, dentro do teto de 9306 + 10%.
+
+**Animação de `as-portas-e-adaptadores`.** Reaplicada de `30fd6a8`, com as seis legendas. Conferi
+cada uma contra o marco 04:
+
+- o DTO mapeado no adaptador de entrada;
+- a porta declarada pelo núcleo;
+- o teste de contrato nos dois adaptadores;
+- a ACL como mais um adaptador.
+
+O registro está na auditoria da trilha.
+
+**Testes.**
+
+- `marcos-sob-demanda.spec.js` cobre:
+  - abrir a trilha não baixa módulo, e abrir o marco baixa;
+  - fechar e reabrir não baixa de novo nem duplica figura;
+  - "Continuar";
+  - deep link que desenha só o seu marco;
+  - falha no `import()`, que deixa título e descrição (C8).
+- `desvio.spec.js` ganhou o retorno para um marco ainda não hidratado, com figura acima do termo
+  (`observabilidade/opentelemetry`, ADOT).
 

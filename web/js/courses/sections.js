@@ -24,7 +24,7 @@ const BLOCK_LABELS = {
 /**
  * @param {string} slug
  * @param {Milestone} milestone
- * @returns {HTMLElement} a ".milestone-body" ready to drop into a node body.
+ * @returns {HTMLElement} a ".milestone-body"; its figures are drawn by hydrateMilestone.
  */
 export function buildMilestoneBody(slug, milestone) {
   const article = document.createElement('div');
@@ -33,7 +33,6 @@ export function buildMilestoneBody(slug, milestone) {
   if (!milestone.sections || milestone.sections.length === 0) {
     setBuildHTML(article, milestone.html); // pre-sanitized at build time (bluemonday)
     addCopyButtons(article);
-    hydrateDiagrams(article);
     return article;
   }
 
@@ -57,8 +56,23 @@ export function buildMilestoneBody(slug, milestone) {
   // One pass over the whole assembled body, same as the fallback path —
   // finds every <pre> regardless of which section/block it ended up in.
   addCopyButtons(article);
-  hydrateDiagrams(article);
   return article;
+}
+
+/** @type {WeakMap<HTMLElement, Promise<void>>} */
+export const diagramsReady = new WeakMap();
+
+/** @type {WeakSet<HTMLElement>} */
+const hydrated = new WeakSet();
+
+/**
+ * Draws a milestone's figures on its first opening, once (AUDITORIA-retrofit-visuais.md, Pós-retrofit).
+ * @param {HTMLElement} article
+ */
+export function hydrateMilestone(article) {
+  if (hydrated.has(article)) return;
+  hydrated.add(article);
+  hydrateDiagrams(article);
 }
 
 /**
@@ -66,9 +80,6 @@ export function buildMilestoneBody(slug, milestone) {
  * diagram; the figure already carries its title and textual description.
  * @param {HTMLElement} article
  */
-/** @type {WeakMap<HTMLElement, Promise<void>>} */
-export const diagramsReady = new WeakMap();
-
 function hydrateDiagrams(article) {
   // Walkthroughs (Fase 1.7): the player is downloaded only for a milestone
   // that has one; the figure already carries the full textual description.
