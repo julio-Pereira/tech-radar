@@ -8,9 +8,9 @@ descricao: >
   race e o detector não acusa nada; mas a sequência ler, decidir, escrever não é atômica, e
   um débito de 100 sumiu do controle de limite. É race condition lógica, não data race.
 participantes:
-  - { id: t1, rotulo: "thread 1 (débito 100)" }
-  - { id: mapa, rotulo: "ConcurrentHashMap", papel: destaque }
-  - { id: t2, rotulo: "thread 2 (débito 100)" }
+  - { id: t1, rotulo: "thread 1 (débito 100)", icone: job }
+  - { id: mapa, rotulo: "ConcurrentHashMap", papel: destaque, icone: cache }
+  - { id: t2, rotulo: "thread 2 (débito 100)", icone: job }
 mensagens:
   - { de: t1, para: mapa, rotulo: "get: usado" }
   - { de: mapa, para: t1, rotulo: "900", tipo: reply, nota: "cabe 100" }
@@ -18,3 +18,12 @@ mensagens:
   - { de: mapa, para: t2, rotulo: "900", tipo: reply, nota: "cabe 100" }
   - { de: t1, para: mapa, rotulo: "put: 1.000" }
   - { de: t2, para: mapa, rotulo: "put: 1.000", nota: "um débito sumiu do limite" }
+animacao:
+  - legenda: "A thread 1 lê o uso do dia, 900, e conclui que o débito de 100 cabe"
+    ate: 2
+  - legenda: "A thread 2 lê o mesmo 900 antes de qualquer escrita e também conclui que cabe"
+    ate: 4
+  - legenda: "A thread 1 grava 1.000"
+    ate: 5
+  - legenda: "A thread 2 grava 1.000 por cima: um débito de 100 sumiu do limite"
+    ate: 6
