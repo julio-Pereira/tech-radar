@@ -8,10 +8,10 @@ descricao: >
   de segurar qualquer coisa. Não existe espera circular, e quebrar essa condição, a mais
   barata das quatro de Coffman, elimina o deadlock.
 nos:
-  - { id: t1, rotulo: "thread 1: A→B", col: 0, row: 0, icone: job }
+  - { id: t1, rotulo: "thread 1: A→B", col: 0, row: 0, icone: thread }
   - { id: a, rotulo: "conta A (1º)", col: 1, row: 0, papel: destaque, icone: banco }
   - { id: b, rotulo: "conta B (2º)", col: 0, row: 1, icone: banco }
-  - { id: t2, rotulo: "thread 2: B→A", col: 1, row: 1, icone: job }
+  - { id: t2, rotulo: "thread 2: B→A", col: 1, row: 1, icone: thread }
 arestas:
   - { de: t1, para: a, rotulo: "segura" }
   - { de: t1, para: b, rotulo: "depois" }

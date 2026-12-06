@@ -92,7 +92,25 @@ Nenhum dos dois diagramas tem `indicadores` ou `foco`.
 
 ## Pedidos ao player
 
-| Diagrama | O que faltou | Contorno |
-|---|---|---|
-| `sb-thread-de-plataforma`, `sb-virtual-threads` | Ícone de thread (o mesmo pedido de `concorrencia-e-recursos`) | `job` |
-| `sb-proxy-self-invocation` | Animar um diagrama de um par lado a lado sem acionar a câmera em 1280 px: a coluna estreita põe o menor rótulo abaixo de 10 px, a câmera recorta o passo, e os rótulos dos passos seguintes saem do viewBox | Fica estático. `sb-lost-update` e `sb-virtual-threads`, também em pares, passaram porque os rótulos cabem na coluna |
+| Diagrama | O que faltou | Contorno | Situação |
+|---|---|---|---|
+| `sb-thread-de-plataforma`, `sb-virtual-threads` | Ícone de thread (o mesmo pedido de `concorrencia-e-recursos`) | `job` | Atendido em #248 (`thread`) |
+| `sb-proxy-self-invocation` | Animar um diagrama de um par lado a lado sem acionar a câmera em 1280 px: a coluna estreita põe o menor rótulo abaixo de 10 px, a câmera recorta o passo, e os rótulos dos passos seguintes saem do viewBox | Fica estático. `sb-lost-update` e `sb-virtual-threads`, também em pares, passaram porque os rótulos cabem na coluna | Em aberto: comportamento de player, segue congelado |
+
+## Pós-retrofit: ícones novos (#248)
+
+O primeiro descongelamento (Julio, 06/dez/2026) ampliou o catálogo com `thread`, `memoria`,
+`telemetria`, `mensagem`, `conta` e `lancamento`. Nesta trilha, os contornos trocados foram:
+
+| Diagrama | Nó | Antes | Depois | Motivo |
+|---|---|---|---|---|
+| `sb-thread-de-plataforma` | `t1` | `job` | `thread` | É uma thread, goroutine ou frame; `job` sugere temporizador ou batch |
+| `sb-thread-de-plataforma` | `t2` | `job` | `thread` | É uma thread, goroutine ou frame; `job` sugere temporizador ou batch |
+| `sb-thread-de-plataforma` | `t200` | `job` | `thread` | É uma thread, goroutine ou frame; `job` sugere temporizador ou batch |
+| `sb-virtual-threads` | `c1` | `job` | `thread` | É uma thread, goroutine ou frame; `job` sugere temporizador ou batch |
+| `sb-virtual-threads` | `c2` | `job` | `thread` | É uma thread, goroutine ou frame; `job` sugere temporizador ou batch |
+| `sb-virtual-threads` | `vt1` | `job` | `thread` | É uma thread, goroutine ou frame; `job` sugere temporizador ou batch |
+| `sb-virtual-threads` | `prontas` | `job` | `thread` | É uma thread, goroutine ou frame; `job` sugere temporizador ou batch |
+
+O ícone novo tem o tamanho do antigo, e a forma é desenhada no mesmo retângulo: o JSON compilado
+muda só em `icone` e `forma`, e nenhum layout mudou.

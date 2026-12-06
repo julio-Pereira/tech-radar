@@ -14,7 +14,7 @@ nos:
   - { id: caso, rotulo: "caso de uso", grupo: nucleo, col: 1, row: 0, icone: servico }
   - { id: porta, rotulo: "porta de saída", grupo: nucleo, col: 2, row: 0, papel: destaque, icone: arquivo }
   - { id: sql, rotulo: "adaptador SQL", col: 1, row: 1, papel: externo, icone: banco }
-  - { id: memoria, rotulo: "adaptador em memória", col: 2, row: 1, papel: externo, icone: cache }
+  - { id: memoria, rotulo: "adaptador em memória", col: 2, row: 1, papel: externo, icone: memoria }
   - { id: acl, rotulo: "ACL do legado", col: 3, row: 1, papel: externo, icone: gateway }
 arestas:
   - { de: http, para: caso, rotulo: "DTO" }

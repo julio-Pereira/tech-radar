@@ -75,3 +75,21 @@ Nenhum dos dois diagramas tem `indicadores` ou `foco`.
 
 - **`go-observabilidade`:** falta um ícone de **sinal de telemetria** (log, métrica, trace). O
   contorno foi `arquivo`. O mesmo pedido vai servir a `obs-saltos-de-correlacao`, na onda 3.
+  **Atendido em #248** (`telemetria`).
+
+## Pós-retrofit: ícones novos (#248)
+
+O primeiro descongelamento (Julio, 06/dez/2026) ampliou o catálogo com `thread`, `memoria`,
+`telemetria`, `mensagem`, `conta` e `lancamento`. Nesta trilha, os contornos trocados foram:
+
+| Diagrama | Nó | Antes | Depois | Motivo |
+|---|---|---|---|---|
+| `go-sharding-por-conta` | `w0` | `job` | `thread` | Cada worker é uma goroutine (descrição do diagrama) |
+| `go-sharding-por-conta` | `w1` | `job` | `thread` | É uma thread, goroutine ou frame; `job` sugere temporizador ou batch |
+| `go-sharding-por-conta` | `w2` | `job` | `thread` | É uma thread, goroutine ou frame; `job` sugere temporizador ou batch |
+| `go-observabilidade` | `logs` | `arquivo` | `telemetria` | É um sinal de telemetria; `arquivo` sugere arquivo em storage |
+| `go-observabilidade` | `metricas` | `arquivo` | `telemetria` | É um sinal de telemetria; `arquivo` sugere arquivo em storage |
+| `go-observabilidade` | `spans` | `arquivo` | `telemetria` | É um sinal de telemetria; `arquivo` sugere arquivo em storage |
+
+O ícone novo tem o tamanho do antigo, e a forma é desenhada no mesmo retângulo: o JSON compilado
+muda só em `icone` e `forma`, e nenhum layout mudou.

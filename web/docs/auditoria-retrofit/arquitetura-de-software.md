@@ -93,3 +93,19 @@ Nenhuma animação nova (ver a divergência acima), logo nenhuma afirmação nov
 ## Pedidos ao player
 
 Nenhum. Os pares ficam estáticos, então a câmera não entra, como já registrado em `spring-boot`.
+
+## Pós-retrofit: ícones novos (#248)
+
+O primeiro descongelamento (Julio, 06/dez/2026) ampliou o catálogo com `thread`, `memoria`,
+`telemetria`, `mensagem`, `conta` e `lancamento`. Nesta trilha, os contornos trocados foram:
+
+| Diagrama | Nó | Antes | Depois | Motivo |
+|---|---|---|---|---|
+| `as-agregado` | `lancamentos` | `arquivo` | `lancamento` | É um lançamento (débito e crédito); `arquivo` sugere arquivo em storage |
+| `as-agregado` | `conta` | `arquivo` | `conta` | É a conta, conceito contábil; `arquivo` sugere arquivo em storage |
+| `as-portas-e-adaptadores` | `memoria` | `cache` | `memoria` | O adaptador guarda os dados na memória do processo; `cache` sugere um componente de cache |
+
+O ícone novo tem o tamanho do antigo, e a forma é desenhada no mesmo retângulo: o JSON compilado
+muda só em `icone` e `forma`, e nenhum layout mudou.
+
+Estes nós não estavam em "Pedidos ao player": o retrofit usou o contorno sem registrar.

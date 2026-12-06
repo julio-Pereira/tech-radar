@@ -73,6 +73,21 @@ O diagrama não tem `indicadores` nem `foco`.
 
 ## Pedidos ao player
 
-| Diagrama | O que faltou | Contorno |
-|---|---|---|
-| `obs-saltos-de-correlacao` | Ícone de sinal de telemetria (alerta, trace, log, profile), o mesmo pedido de `go-fintech` | `arquivo` |
+| Diagrama | O que faltou | Contorno | Situação |
+|---|---|---|---|
+| `obs-saltos-de-correlacao` | Ícone de sinal de telemetria (alerta, trace, log, profile), o mesmo pedido de `go-fintech` | `arquivo` | Atendido em #248 (`telemetria`) |
+
+## Pós-retrofit: ícones novos (#248)
+
+O primeiro descongelamento (Julio, 06/dez/2026) ampliou o catálogo com `thread`, `memoria`,
+`telemetria`, `mensagem`, `conta` e `lancamento`. Nesta trilha, os contornos trocados foram:
+
+| Diagrama | Nó | Antes | Depois | Motivo |
+|---|---|---|---|---|
+| `obs-saltos-de-correlacao` | `alerta` | `arquivo` | `telemetria` | É um sinal de telemetria; `arquivo` sugere arquivo em storage |
+| `obs-saltos-de-correlacao` | `trace` | `arquivo` | `telemetria` | É um sinal de telemetria; `arquivo` sugere arquivo em storage |
+| `obs-saltos-de-correlacao` | `logs` | `arquivo` | `telemetria` | É um sinal de telemetria; `arquivo` sugere arquivo em storage |
+| `obs-saltos-de-correlacao` | `profile` | `arquivo` | `telemetria` | É um sinal de telemetria; `arquivo` sugere arquivo em storage |
+
+O ícone novo tem o tamanho do antigo, e a forma é desenhada no mesmo retângulo: o JSON compilado
+muda só em `icone` e `forma`, e nenhum layout mudou.

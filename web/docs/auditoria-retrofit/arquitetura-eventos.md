@@ -93,4 +93,24 @@ teto:
 ## Pedidos ao player
 
 - **`ae-arvore-causal` e `ae-cqrs`:** falta um ícone de **evento ou mensagem** (comando, evento de
-  domínio). O contorno foi `arquivo`.
+  domínio). O contorno foi `arquivo`. **Atendido em #248** (`mensagem`).
+
+## Pós-retrofit: ícones novos (#248)
+
+O primeiro descongelamento (Julio, 06/dez/2026) ampliou o catálogo com `thread`, `memoria`,
+`telemetria`, `mensagem`, `conta` e `lancamento`. Nesta trilha, os contornos trocados foram:
+
+| Diagrama | Nó | Antes | Depois | Motivo |
+|---|---|---|---|---|
+| `ae-arvore-causal` | `cmd` | `arquivo` | `mensagem` | É um evento ou comando como dado; `arquivo` sugere arquivo em storage |
+| `ae-arvore-causal` | `iniciado` | `arquivo` | `mensagem` | É um evento ou comando como dado; `arquivo` sugere arquivo em storage |
+| `ae-arvore-causal` | `risco` | `arquivo` | `mensagem` | É um evento ou comando como dado; `arquivo` sugere arquivo em storage |
+| `ae-arvore-causal` | `solicitada` | `arquivo` | `mensagem` | É um evento ou comando como dado; `arquivo` sugere arquivo em storage |
+| `ae-arvore-causal` | `envio1` | `arquivo` | `mensagem` | É um evento ou comando como dado; `arquivo` sugere arquivo em storage |
+| `ae-arvore-causal` | `envio2` | `arquivo` | `mensagem` | É um evento ou comando como dado; `arquivo` sugere arquivo em storage |
+| `ae-arvore-causal` | `confirmada` | `arquivo` | `mensagem` | É um evento ou comando como dado; `arquivo` sugere arquivo em storage |
+| `ae-arvore-causal` | `notificado` | `arquivo` | `mensagem` | É um evento ou comando como dado; `arquivo` sugere arquivo em storage |
+| `ae-cqrs` | `comando` | `arquivo` | `mensagem` | É um evento ou comando como dado; `arquivo` sugere arquivo em storage |
+
+O ícone novo tem o tamanho do antigo, e a forma é desenhada no mesmo retângulo: o JSON compilado
+muda só em `icone` e `forma`, e nenhum layout mudou.

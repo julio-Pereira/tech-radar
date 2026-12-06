@@ -103,3 +103,18 @@ Os estados, as transições e a animação não mudaram.
 ## Pedidos ao player
 
 Nenhum.
+
+## Pós-retrofit: ícones novos (#248)
+
+O primeiro descongelamento (Julio, 06/dez/2026) ampliou o catálogo com `thread`, `memoria`,
+`telemetria`, `mensagem`, `conta` e `lancamento`. Nesta trilha, os contornos trocados foram:
+
+| Diagrama | Nó | Antes | Depois | Motivo |
+|---|---|---|---|---|
+| `pg-fluxos` | `resa` | `banco` | `conta` | É a conta de reserva da instituição no BACEN, não um banco de dados |
+| `pg-fluxos` | `resb` | `banco` | `conta` | É a conta de reserva da instituição no BACEN, não um banco de dados |
+
+O ícone novo tem o tamanho do antigo, e a forma é desenhada no mesmo retângulo: o JSON compilado
+muda só em `icone` e `forma`, e nenhum layout mudou.
+
+Estes nós não estavam em "Pedidos ao player": o retrofit usou o contorno sem registrar.

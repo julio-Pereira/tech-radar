@@ -12,10 +12,10 @@ grupos:
   - { id: agregado, rotulo: "agregado Transferencia", col: 0, row: 0, cols: 2, rows: 2 }
 nos:
   - { id: raiz, rotulo: "Transferencia (raiz)", grupo: agregado, col: 0, row: 0, papel: destaque, icone: gateway }
-  - { id: lancamentos, rotulo: "débito e crédito", grupo: agregado, col: 1, row: 0, icone: arquivo }
+  - { id: lancamentos, rotulo: "débito e crédito", grupo: agregado, col: 1, row: 0, icone: lancamento }
   - { id: money, rotulo: "Money (centavos)", grupo: agregado, col: 0, row: 1, icone: arquivo }
   - { id: estado, rotulo: "estado + invariante", grupo: agregado, col: 1, row: 1, icone: arquivo }
-  - { id: conta, rotulo: "Conta (outro agregado)", col: 2, row: 0, papel: externo, icone: arquivo }
+  - { id: conta, rotulo: "Conta (outro agregado)", col: 2, row: 0, papel: externo, icone: conta }
   - { id: evento, rotulo: "TransferenciaConcluida", col: 2, row: 1, icone: fila }
 arestas:
   - { de: raiz, para: lancamentos }
