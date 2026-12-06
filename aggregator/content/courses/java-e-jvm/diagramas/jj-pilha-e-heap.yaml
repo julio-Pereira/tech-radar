@@ -12,15 +12,30 @@ grupos:
   - { id: pilha, rotulo: "pilha da thread", col: 0, row: 0, cols: 1, rows: 3 }
   - { id: heap, rotulo: "heap", col: 1, row: 0, cols: 2, rows: 3 }
 nos:
-  - { id: fmain, rotulo: "frame: main", grupo: pilha, col: 0, row: 0 }
-  - { id: fautorizar, rotulo: "frame: autorizar", grupo: pilha, col: 0, row: 1, papel: destaque }
-  - { id: local, rotulo: "long limite = 50_000", grupo: pilha, col: 0, row: 2 }
-  - { id: pagamento, rotulo: "Pagamento", grupo: heap, col: 1, row: 1 }
-  - { id: money, rotulo: "Money (valor)", grupo: heap, col: 2, row: 1 }
-  - { id: cache, rotulo: "cache de chaves DICT", grupo: heap, col: 1, row: 0 }
-  - { id: lixo, rotulo: "Money antigo (inalcançável)", grupo: heap, col: 2, row: 2, papel: externo }
-  - { id: estatico, rotulo: "campo estático (raiz)", grupo: heap, col: 2, row: 0 }
+  - { id: fmain, rotulo: "frame: main", grupo: pilha, col: 0, row: 0, icone: job }
+  - { id: fautorizar, rotulo: "frame: autorizar", grupo: pilha, col: 0, row: 1, papel: destaque, icone: job }
+  - { id: local, rotulo: "long limite = 50_000", grupo: pilha, col: 0, row: 2, icone: cache }
+  - { id: pagamento, rotulo: "Pagamento", grupo: heap, col: 1, row: 1, icone: cache }
+  - { id: money, rotulo: "Money (valor)", grupo: heap, col: 2, row: 1, icone: cache }
+  - { id: cache, rotulo: "cache de chaves DICT", grupo: heap, col: 1, row: 0, icone: cache }
+  - { id: lixo, rotulo: "Money antigo (inalcançável)", grupo: heap, col: 2, row: 2, papel: externo, icone: cache }
+  - { id: estatico, rotulo: "campo estático (raiz)", grupo: heap, col: 2, row: 0, icone: arquivo }
 arestas:
   - { de: fautorizar, para: pagamento, rotulo: "referência" }
   - { de: pagamento, para: money }
   - { de: estatico, para: cache, estilo: tracejada }
+animacao:
+  - legenda: "A pilha é da thread; o heap é compartilhado por todas as threads"
+  - legenda: "Cada chamada de método empilha um frame: main, depois autorizar"
+    estados: { fmain: ativo, fautorizar: destaque }
+  - legenda: "O long local fica dentro do próprio frame"
+    estados: { local: ativo }
+  - legenda: "A variável Pagamento guarda só a referência: o objeto e o Money moram no heap"
+    estados: { pagamento: ativo, money: ativo }
+    fluxos: [ { de: fautorizar, para: pagamento }, { de: pagamento, para: money } ]
+  - legenda: "O GC parte das raízes, frames vivos e campos estáticos, e marca o que alcança"
+    estados: { estatico: ativo, cache: ativo }
+    fluxos: [ { de: estatico, para: cache } ]
+    anotacao: "no HotSpot, o estático fica no heap, no objeto Class"
+  - legenda: "O Money antigo, que nenhuma raiz alcança, é lixo: a próxima coleta o recupera"
+    estados: { lixo: removido }
