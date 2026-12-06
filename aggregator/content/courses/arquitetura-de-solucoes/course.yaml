@@ -7,6 +7,8 @@ level: advanced
 lang: pt-BR
 estimatedHours: 18
 glossary: GLOSSARIO.md
+# Catraca do retrofit de visuais (PLANO-retrofit-visuais §3): todo nó/participante com ícone e todo estado com natureza, ou o build falha. Só entra, nunca sai.
+cobertura_completa: true
 sources:
   - { title: "Enterprise Integration Patterns (Hohpe & Woolf)", url: https://www.enterpriseintegrationpatterns.com/ }
   - { title: "Software Architecture: The Hard Parts (Ford et al.)", url: https://www.oreilly.com/library/view/software-architecture-the/9781492086888/ }
