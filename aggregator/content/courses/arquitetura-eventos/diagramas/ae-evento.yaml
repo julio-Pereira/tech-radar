@@ -8,9 +8,9 @@ descricao: >
   notificações, e o antifraude não sabe quem são. Um evento com zero consumidores continua correto: o fato aconteceu e ninguém
   se interessou.
 participantes:
-  - { id: antifraude, rotulo: "antifraude", papel: destaque }
-  - { id: topico, rotulo: "tópico" }
-  - { id: consumidores, rotulo: "consumidores" }
+  - { id: antifraude, rotulo: "antifraude", papel: destaque, icone: servico }
+  - { id: topico, rotulo: "tópico", icone: fila }
+  - { id: consumidores, rotulo: "consumidores", icone: servico }
 mensagens:
   - { de: antifraude, para: topico, rotulo: "PaymentAuthorized", tipo: async, nota: "não sabe quem vai ouvir" }
   - { de: topico, para: consumidores, rotulo: "ledger-core", tipo: async }
