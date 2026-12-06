@@ -512,7 +512,8 @@ not new ones). A panel that shows tool output that was not captured from a real 
 so in its `nota` ("Saída ilustrativa").
 
 **Icons by component type** (Fase 1.8). A node of a `topologia` or a participant of a
-`sequencia` can carry `icone:` from a closed catalog of 13. Each icon fixes the node's shape,
+`sequencia` can carry `icone:` from a closed catalog of 19 (13 of Fase 1.8, 6 from the
+unfreeze of 06/dez/2026). Each icon fixes the node's shape,
 so the author picks only the icon:
 
 | `icone` | For | Shape |
@@ -530,14 +531,27 @@ so the author picks only the icon:
 | `identidade` | IdP, authorization server, HSM, KMS | box |
 | `plataforma` | control-plane components, scheduler, kubelet, runtime | box |
 | `instituicao` | SPI/BACEN, a third-party PSP, DICT, a data holder seen from outside | double border |
+| `thread` | thread, goroutine, virtual thread, execution frame | box |
+| `memoria` | variable, field, shared structure, heap, in-memory object | box |
+| `telemetria` | metric, trace, span, log as a **signal** | box |
+| `mensagem` | event, command, message as **data** | folded corner |
+| `conta` | accounting account (asset, liability, transitory…) | box |
+| `lancamento` | journal entry, posting, movement | folded corner |
 
 The catalog lives in `aggregator/internal/course/diagrams_icones.go`; the icons are authored
 symbols in `web/assets/icones.svg`, drawn in `currentColor` and decorative (the label stays
-the accessible name).
+the accessible name). Each symbol is `i-<icone>`, on a 24×24 grid with a 1.5 stroke, round caps
+and joins, `path`/`circle`/`rect` only and no text, and must read at 16 px. The sprite carries no
+comments: every byte counts on the player's route budget (`web/tests/route-budget.spec.js`).
 
 - **What an icon is not:** an icon says **what** the component is; `papel` says **how** it takes part in that figure. The two coexist.
 - **Where icons are refused:** in a `fluxo` (nodes are activities) or in `estados` (nodes are states), `icone` is a build error. So is an icon outside the catalog, and a walkthrough actor drawn with different icons in two layers. A walkthrough has no icon field of its own: actors inherit it from their layer node.
-- **Choosing between two icons:** the icon describes the component's role **in that figure**. In a diagram about storage the ledger is `banco`; in a diagram of services it is `servico`.
+- **Choosing between two icons:** the icon describes the component's role **in that figure**. In a diagram about storage the ledger is `banco`; in a diagram of services it is `servico`. The ambiguous pairs:
+  - `mensagem` × `fila`: the data × the medium. The event is `mensagem`; the broker or topic that carries it is `fila`.
+  - `telemetria` × `servico`/`banco`: the signal × who collects or keeps it. The metric is `telemetria`; the collector is `servico`; Prometheus or Loki is `banco`.
+  - `memoria` × `cache`: inside the process × a cache component. A field or an `AtomicLong` is `memoria`; Redis is `cache`.
+  - `conta` × `banco`: the accounting concept × the storage. The payer's account in a posting is `conta`; the ledger's database is `banco`.
+  - `thread` × `job`: who executes × what runs on a schedule. A goroutine is `thread`; a nightly reconciliation is `job`.
 - **Width:** a diagram with icons is 20 px wider per cell. If that crosses the 1,100 px warning, shorten a label; never raise the ceiling.
 - **Convention:** every **new** `topologia` and `sequencia` has an icon on every node. The older diagrams get them track by track, when the track is revisited; the "Ícones" and "Natureza" columns of `go run ./cmd/cobertura` show how far each track is.
 - **Ratchet** (visual retrofit, `web/docs/AUDITORIA-retrofit-visuais.md`): a track enters it by setting `cobertura_completa: true` in its `course.yaml` (checked by `aggregator/internal/course/diagrams_catraca.go`) in the PR that completes it, and never leaves. For a track in the ratchet, a `topologia` node or a `sequencia` participant without `icone`, or an `estados` state without `natureza`, fails the build. When no icon of the catalog fits, the case goes to "Pedidos ao player" in the track's audit file (`web/docs/auditoria-retrofit/<trilha>.md`), never to a node without an icon.
@@ -569,6 +583,11 @@ track (`web/docs/AUDITORIA-retrofit-visuais.md`, one file per track in
 `web/docs/auditoria-retrofit/`), guided by `go run ./cmd/cobertura`. When a track needs
 something the player doesn't do, it is not built: it goes to "Pedidos ao player" in that
 track's file, and the diagram stays static.
+
+**First unfreeze, 06/dez/2026 (approved by Julio).** Scope: only the icon catalog and the sprite
+grow, by six icons (`thread`, `memoria`, `telemetria`, `mensagem`, `conta`, `lancamento`), with
+shapes that already exist, no renderer change and no new schema field. Everything else above
+stays frozen, including animating a side-by-side pair without the camera (`spring-boot`).
 
 **Illustrations** (what isn't a graph — the anatomy of a log record, say) are authored
 images in `content/courses/<trilha>/assets/` (`svg`, `png` or `webp`, at most 200 KB),

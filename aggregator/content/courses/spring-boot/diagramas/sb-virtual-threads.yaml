@@ -10,10 +10,10 @@ descricao: >
 grupos:
   - { id: carriers, rotulo: "carriers (≈ núcleos)", col: 0, row: 0, cols: 1, rows: 2 }
 nos:
-  - { id: c1, rotulo: "carrier 1 · roda VT2", grupo: carriers, col: 0, row: 0, icone: job }
-  - { id: c2, rotulo: "carrier 2 · roda VT5", grupo: carriers, col: 0, row: 1, icone: job }
-  - { id: vt1, rotulo: "VT1 · espera o PSP", col: 1, row: 0, papel: destaque, icone: job }
-  - { id: prontas, rotulo: "VTs prontas (milhares)", col: 1, row: 1, icone: job }
+  - { id: c1, rotulo: "carrier 1 · roda VT2", grupo: carriers, col: 0, row: 0, icone: thread }
+  - { id: c2, rotulo: "carrier 2 · roda VT5", grupo: carriers, col: 0, row: 1, icone: thread }
+  - { id: vt1, rotulo: "VT1 · espera o PSP", col: 1, row: 0, papel: destaque, icone: thread }
+  - { id: prontas, rotulo: "VTs prontas (milhares)", col: 1, row: 1, icone: thread }
 arestas:
   - { de: c1, para: vt1, rotulo: "desmonta no I/O" }
   - { de: vt1, para: prontas, rotulo: "I/O voltou" }

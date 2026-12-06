@@ -11,9 +11,9 @@ descricao: >
 nos:
   - { id: pspa, rotulo: "PSP do pagador", col: 0, row: 0, icone: instituicao }
   - { id: pspb, rotulo: "PSP do recebedor", col: 2, row: 0, icone: instituicao }
-  - { id: resa, rotulo: "reserva do pagador", col: 0, row: 1, icone: banco }
+  - { id: resa, rotulo: "reserva do pagador", col: 0, row: 1, icone: conta }
   - { id: infra, rotulo: "liquidação", col: 1, row: 1, papel: destaque, icone: plataforma }
-  - { id: resb, rotulo: "reserva do recebedor", col: 2, row: 1, icone: banco }
+  - { id: resb, rotulo: "reserva do recebedor", col: 2, row: 1, icone: conta }
 arestas:
   - { de: pspa, para: pspb, rotulo: "informação: autorizado" }
   - { de: resa, para: infra, rotulo: "fundos" }

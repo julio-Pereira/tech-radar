@@ -98,7 +98,34 @@ Nenhum dos três diagramas tem `indicadores` ou `foco`.
 
 ## Pedidos ao player
 
-| Diagrama | O que faltou | Contorno |
-|---|---|---|
-| `cr-cas`, `cr-check-then-act`, `cr-com-volatile`, `cr-sem-happens-before`, `cr-deadlock`, `cr-ordem-de-aquisicao` | Ícone de thread ou goroutine | `job` |
-| `cr-cas`, `cr-check-then-act`, `cr-com-volatile`, `cr-sem-happens-before` | Ícone de estado em memória (variável, estrutura compartilhada) | `cache` |
+| Diagrama | O que faltou | Contorno | Situação |
+|---|---|---|---|
+| `cr-cas`, `cr-check-then-act`, `cr-com-volatile`, `cr-sem-happens-before`, `cr-deadlock`, `cr-ordem-de-aquisicao` | Ícone de thread ou goroutine | `job` | Atendido em #248 (`thread`) |
+| `cr-cas`, `cr-check-then-act`, `cr-com-volatile`, `cr-sem-happens-before` | Ícone de estado em memória (variável, estrutura compartilhada) | `cache` | Atendido em #248 (`memoria`) |
+
+## Pós-retrofit: ícones novos (#248)
+
+O primeiro descongelamento (Julio, 06/dez/2026) ampliou o catálogo com `thread`, `memoria`,
+`telemetria`, `mensagem`, `conta` e `lancamento`. Nesta trilha, os contornos trocados foram:
+
+| Diagrama | Nó | Antes | Depois | Motivo |
+|---|---|---|---|---|
+| `cr-cas` | `t1` | `job` | `thread` | É uma thread, goroutine ou frame; `job` sugere temporizador ou batch |
+| `cr-cas` | `atom` | `cache` | `memoria` | É estado dentro do processo; `cache` sugere um componente de cache, como o Redis |
+| `cr-cas` | `t2` | `job` | `thread` | É uma thread, goroutine ou frame; `job` sugere temporizador ou batch |
+| `cr-check-then-act` | `t1` | `job` | `thread` | É uma thread, goroutine ou frame; `job` sugere temporizador ou batch |
+| `cr-check-then-act` | `mapa` | `cache` | `memoria` | É estado dentro do processo; `cache` sugere um componente de cache, como o Redis |
+| `cr-check-then-act` | `t2` | `job` | `thread` | É uma thread, goroutine ou frame; `job` sugere temporizador ou batch |
+| `cr-com-volatile` | `t1` | `job` | `thread` | É uma thread, goroutine ou frame; `job` sugere temporizador ou batch |
+| `cr-com-volatile` | `mem` | `cache` | `memoria` | É estado dentro do processo; `cache` sugere um componente de cache, como o Redis |
+| `cr-com-volatile` | `t2` | `job` | `thread` | É uma thread, goroutine ou frame; `job` sugere temporizador ou batch |
+| `cr-sem-happens-before` | `t1` | `job` | `thread` | É uma thread, goroutine ou frame; `job` sugere temporizador ou batch |
+| `cr-sem-happens-before` | `mem` | `cache` | `memoria` | É estado dentro do processo; `cache` sugere um componente de cache, como o Redis |
+| `cr-sem-happens-before` | `t2` | `job` | `thread` | É uma thread, goroutine ou frame; `job` sugere temporizador ou batch |
+| `cr-deadlock` | `t1` | `job` | `thread` | É uma thread, goroutine ou frame; `job` sugere temporizador ou batch |
+| `cr-deadlock` | `t2` | `job` | `thread` | É uma thread, goroutine ou frame; `job` sugere temporizador ou batch |
+| `cr-ordem-de-aquisicao` | `t1` | `job` | `thread` | É uma thread, goroutine ou frame; `job` sugere temporizador ou batch |
+| `cr-ordem-de-aquisicao` | `t2` | `job` | `thread` | É uma thread, goroutine ou frame; `job` sugere temporizador ou batch |
+
+O ícone novo tem o tamanho do antigo, e a forma é desenhada no mesmo retângulo: o JSON compilado
+muda só em `icone` e `forma`, e nenhum layout mudou.

@@ -8,9 +8,9 @@ descricao: >
   saldo antigo. O compilador e o processador podem reordenar, e x86 esconde o que ARM
   revela.
 participantes:
-  - { id: t1, rotulo: "thread 1", icone: job }
-  - { id: mem, rotulo: "memória", papel: destaque, icone: cache }
-  - { id: t2, rotulo: "thread 2", icone: job }
+  - { id: t1, rotulo: "thread 1", icone: thread }
+  - { id: mem, rotulo: "memória", papel: destaque, icone: memoria }
+  - { id: t2, rotulo: "thread 2", icone: thread }
 mensagens:
   - { de: t1, para: mem, rotulo: "saldo = 500" }
   - { de: t1, para: mem, rotulo: "pronto = true" }

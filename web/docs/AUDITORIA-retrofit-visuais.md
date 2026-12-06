@@ -178,6 +178,11 @@ Ficam só registrados: criar walkthrough é autoria, fora do congelamento.
 São **10 linhas** na tabela "Pedidos ao player", sobre **6 pedidos distintos**: 5 de ícone e 1 de
 comportamento do player.
 
+**Atualização de 06/dez/2026 (#248, primeiro descongelamento):** os 5 pedidos de ícone foram
+atendidos com `thread`, `memoria`, `telemetria`, `mensagem`, `conta` e `lancamento`. Das 10 linhas,
+**9 estão atendidas** e **1 segue em aberto**: animar um par lado a lado sem acionar a câmera
+(`spring-boot`), que é comportamento de player e continua congelado.
+
 | Pedido | Trilhas | Contorno |
 |---|---|---|
 | Ícone de thread, goroutine ou frame | `concorrencia-e-recursos`, `spring-boot`, `java-e-jvm` | `job` |
@@ -194,3 +199,63 @@ Antes de qualquer trabalho de player, depois do congelamento, a prioridade suger
 3. telemetria (2 trilhas);
 4. a câmera em pares, que hoje deixa estáticos diagramas de par em `spring-boot`, `ml-em-producao`,
    `arquitetura-de-software` e `arquitetura-de-solucoes`.
+
+## Pós-retrofit
+
+Trabalho feito depois do retrofit (#221 a #244), sob a revisão de 06/dez/2026.
+
+### Ícones novos (#248)
+
+**Escopo.** Primeiro descongelamento, aprovado pelo Julio em 06/dez/2026: só o catálogo de ícones e
+o sprite crescem, sem forma nova, sem mudança no renderer e sem campo novo no esquema. O catálogo
+passa de 13 para 19 ícones, e o sprite, de 1088 B para 1097 B gzip (teto: 4 KB).
+
+**Orçamento por rota.** Com o comentário de cabeçalho, o sprite chegava a 1291 B, e o player da rota
+"marco com gráfico" passava de 12486 B para 12641 B, acima do teto. Nenhum teto sobe: o comentário
+saiu do sprite, e o seu conteúdo (grade, traço, `currentColor`) foi para o README. Com isso, os 19
+ícones custam só 9 B a mais que os 13, e todas as rotas passam com os tetos atuais.
+
+**Divergências com a task.**
+
+- A task cita a `main` em `1c852cd`, mas esse é o commit do #245. A base real é `3615b4b`, o merge
+  do #244.
+- A task fala em "a tabela 'Pedidos ao player'" de cada trilha. Em `arquitetura-eventos`,
+  `go-fintech` e `ledger-e-contabilidade` os pedidos são itens de lista, não tabela, e foram
+  marcados no mesmo formato.
+- A task pede os ícones "legíveis em 16 px nos dois temas". O site tem **um** tema, o escuro, como
+  já registrado em `AUDITORIA-icones-e-metricas.md`. Conferi o sprite em `currentColor` sobre fundo
+  claro e escuro, e as figuras reais (`lg-partida`, `cr-deadlock`, `ae-arvore-causal`) no tema do
+  site.
+
+**Trocas.** São 60 nós em 10 trilhas: 6 para `conta`, 2 para `lancamento`, 12 para `memoria`, 9 para `mensagem`, 7 para `telemetria`, 24 para `thread`.
+A tabela de cada troca, com o motivo, está no arquivo da trilha, na seção "Pós-retrofit: ícones
+novos". Destas, 10 não estavam em "Pedidos ao player", e o retrofit usou o contorno sem
+registrar:
+
+- os workers de `go-sharding-por-conta`, que são goroutines;
+- as contas de reserva de `pg-fluxos`;
+- `conta` e `lancamentos` de `as-agregado`;
+- o adaptador em memória de `as-portas-e-adaptadores`;
+- o cálculo em memória de `ml-skew-dois`;
+- o campo estático de `jj-pilha-e-heap`.
+
+**Mantidos de propósito** (o ícone atual descreve o nó, ou não há motivo claro para trocar):
+
+- `cr-deadlock` e `cr-ordem-de-aquisicao`, "conta A" e "conta B" em `banco`: são o recurso travado
+  pela thread, não o conceito contábil;
+- `lg-conta-quente`, sub-contas em `banco`: a figura é sobre contenção de escrita numa linha, isto é,
+  armazenamento;
+- `as-agregado`, `money` e `estado` em `arquivo`: nenhum dos seis descreve um objeto de valor ou um
+  invariante melhor;
+- `aso-core-legado`, "D-1 defasado" em `cache`: é de fato uma cópia em cache;
+- `aso-landing-zone`, "registro central" em `arquivo`: é o armazenamento dos logs, não o sinal;
+- `obs-saltos-de-correlacao`, `runbook` em `arquivo`: é um documento;
+- os `job` que são temporizador, reconciliação, pipeline ou batch.
+
+**Layout.** O ícone novo tem o tamanho do antigo, e a forma é desenhada no mesmo retângulo. Compilei
+as 23 trilhas antes e depois: os JSON de diagrama diferem só em `icone` e `forma`, e os avisos de
+largura são os mesmos. Nenhum layout mudou.
+
+**Legibilidade.** Os 19 ícones foram conferidos em 16 px e 32 px, sobre fundo claro e escuro, e nas
+figuras reais, no tema do site.
+

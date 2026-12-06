@@ -9,7 +9,7 @@ descricao: >
   é métrica de produto. A tela lê da projeção, não do modelo de escrita. Este é o degrau
   mais caro da escada; a maioria dos casos deveria parar no degrau 2.
 nos:
-  - { id: comando, rotulo: "comando", col: 0, row: 0, papel: externo, icone: arquivo }
+  - { id: comando, rotulo: "comando", col: 0, row: 0, papel: externo, icone: mensagem }
   - { id: escrita, rotulo: "modelo de escrita", col: 1, row: 0, papel: destaque, icone: servico }
   - { id: eventos, rotulo: "eventos", col: 1, row: 1, icone: fila }
   - { id: extrato, rotulo: "extrato 90 dias", col: 2, row: 1, icone: banco }

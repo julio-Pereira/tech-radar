@@ -12,14 +12,14 @@ grupos:
   - { id: pilha, rotulo: "pilha da thread", col: 0, row: 0, cols: 1, rows: 3 }
   - { id: heap, rotulo: "heap", col: 1, row: 0, cols: 2, rows: 3 }
 nos:
-  - { id: fmain, rotulo: "frame: main", grupo: pilha, col: 0, row: 0, icone: job }
-  - { id: fautorizar, rotulo: "frame: autorizar", grupo: pilha, col: 0, row: 1, papel: destaque, icone: job }
-  - { id: local, rotulo: "long limite = 50_000", grupo: pilha, col: 0, row: 2, icone: cache }
-  - { id: pagamento, rotulo: "Pagamento", grupo: heap, col: 1, row: 1, icone: cache }
-  - { id: money, rotulo: "Money (valor)", grupo: heap, col: 2, row: 1, icone: cache }
-  - { id: cache, rotulo: "cache de chaves DICT", grupo: heap, col: 1, row: 0, icone: cache }
-  - { id: lixo, rotulo: "Money antigo (inalcançável)", grupo: heap, col: 2, row: 2, papel: externo, icone: cache }
-  - { id: estatico, rotulo: "campo estático (raiz)", grupo: heap, col: 2, row: 0, icone: arquivo }
+  - { id: fmain, rotulo: "frame: main", grupo: pilha, col: 0, row: 0, icone: thread }
+  - { id: fautorizar, rotulo: "frame: autorizar", grupo: pilha, col: 0, row: 1, papel: destaque, icone: thread }
+  - { id: local, rotulo: "long limite = 50_000", grupo: pilha, col: 0, row: 2, icone: memoria }
+  - { id: pagamento, rotulo: "Pagamento", grupo: heap, col: 1, row: 1, icone: memoria }
+  - { id: money, rotulo: "Money (valor)", grupo: heap, col: 2, row: 1, icone: memoria }
+  - { id: cache, rotulo: "cache de chaves DICT", grupo: heap, col: 1, row: 0, icone: memoria }
+  - { id: lixo, rotulo: "Money antigo (inalcançável)", grupo: heap, col: 2, row: 2, papel: externo, icone: memoria }
+  - { id: estatico, rotulo: "campo estático (raiz)", grupo: heap, col: 2, row: 0, icone: memoria }
 arestas:
   - { de: fautorizar, para: pagamento, rotulo: "referência" }
   - { de: pagamento, para: money }

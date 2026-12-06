@@ -98,4 +98,19 @@ Nenhum dos dois diagramas tem `indicadores` ou `foco`.
 - **`lg-partida`:** falta um ícone de **conta contábil** e outro de **lançamento**. Os nós são
   pernas e um lançamento, não componentes. Contorno: `banco` nas contas e `arquivo` no
   lançamento, que leem razoavelmente bem. Um ícone novo no sprite é recurso de player, e fica
-  para quando o congelamento for revisto.
+  para quando o congelamento for revisto. **Atendido em #248** (`conta` e `lancamento`).
+
+## Pós-retrofit: ícones novos (#248)
+
+O primeiro descongelamento (Julio, 06/dez/2026) ampliou o catálogo com `thread`, `memoria`,
+`telemetria`, `mensagem`, `conta` e `lancamento`. Nesta trilha, os contornos trocados foram:
+
+| Diagrama | Nó | Antes | Depois | Motivo |
+|---|---|---|---|---|
+| `lg-partida` | `pagador` | `banco` | `conta` | É uma conta (conceito contábil); `banco` sugere banco de dados |
+| `lg-partida` | `lancamento` | `arquivo` | `lancamento` | É um lançamento (débito e crédito); `arquivo` sugere arquivo em storage |
+| `lg-partida` | `recebedor` | `banco` | `conta` | É uma conta (conceito contábil); `banco` sugere banco de dados |
+| `lg-partida` | `tarifa` | `banco` | `conta` | É uma conta (conceito contábil); `banco` sugere banco de dados |
+
+O ícone novo tem o tamanho do antigo, e a forma é desenhada no mesmo retângulo: o JSON compilado
+muda só em `icone` e `forma`, e nenhum layout mudou.

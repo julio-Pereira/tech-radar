@@ -71,7 +71,26 @@ O diagrama não tem `indicadores` nem `foco`.
 
 ## Pedidos ao player
 
-| Diagrama | O que faltou | Contorno |
-|---|---|---|
-| `jj-pilha-e-heap` | Ícone de frame ou thread | `job` |
-| `jj-pilha-e-heap` | Ícone de valor ou objeto em memória | `cache` |
+| Diagrama | O que faltou | Contorno | Situação |
+|---|---|---|---|
+| `jj-pilha-e-heap` | Ícone de frame ou thread | `job` | Atendido em #248 (`thread`) |
+| `jj-pilha-e-heap` | Ícone de valor ou objeto em memória | `cache` | Atendido em #248 (`memoria`) |
+
+## Pós-retrofit: ícones novos (#248)
+
+O primeiro descongelamento (Julio, 06/dez/2026) ampliou o catálogo com `thread`, `memoria`,
+`telemetria`, `mensagem`, `conta` e `lancamento`. Nesta trilha, os contornos trocados foram:
+
+| Diagrama | Nó | Antes | Depois | Motivo |
+|---|---|---|---|---|
+| `jj-pilha-e-heap` | `fmain` | `job` | `thread` | É uma thread, goroutine ou frame; `job` sugere temporizador ou batch |
+| `jj-pilha-e-heap` | `fautorizar` | `job` | `thread` | É uma thread, goroutine ou frame; `job` sugere temporizador ou batch |
+| `jj-pilha-e-heap` | `local` | `cache` | `memoria` | É estado dentro do processo; `cache` sugere um componente de cache, como o Redis |
+| `jj-pilha-e-heap` | `pagamento` | `cache` | `memoria` | É estado dentro do processo; `cache` sugere um componente de cache, como o Redis |
+| `jj-pilha-e-heap` | `money` | `cache` | `memoria` | É estado dentro do processo; `cache` sugere um componente de cache, como o Redis |
+| `jj-pilha-e-heap` | `cache` | `cache` | `memoria` | É estado dentro do processo; `cache` sugere um componente de cache, como o Redis |
+| `jj-pilha-e-heap` | `lixo` | `cache` | `memoria` | É estado dentro do processo; `cache` sugere um componente de cache, como o Redis |
+| `jj-pilha-e-heap` | `estatico` | `arquivo` | `memoria` | É um campo em memória; `arquivo` sugere arquivo ou objeto em storage |
+
+O ícone novo tem o tamanho do antigo, e a forma é desenhada no mesmo retângulo: o JSON compilado
+muda só em `icone` e `forma`, e nenhum layout mudou.

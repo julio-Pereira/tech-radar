@@ -8,12 +8,12 @@ descricao: >
   de log colada no chat de volta ao trace. Do span lento cujos filhos não somam o tempo,
   o salto vai para o flame graph do profile. Cada salto que falta é feito à mão.
 nos:
-  - { id: alerta, rotulo: "alerta", col: 0, row: 0, papel: externo, icone: arquivo }
+  - { id: alerta, rotulo: "alerta", col: 0, row: 0, papel: externo, icone: telemetria }
   - { id: runbook, rotulo: "runbook", col: 1, row: 0, icone: arquivo }
   - { id: painel, rotulo: "painel (métrica)", col: 2, row: 0, icone: cliente }
-  - { id: trace, rotulo: "trace", col: 2, row: 1, papel: destaque, icone: arquivo }
-  - { id: logs, rotulo: "logs", col: 1, row: 2, icone: arquivo }
-  - { id: profile, rotulo: "profile", col: 3, row: 2, icone: arquivo }
+  - { id: trace, rotulo: "trace", col: 2, row: 1, papel: destaque, icone: telemetria }
+  - { id: logs, rotulo: "logs", col: 1, row: 2, icone: telemetria }
+  - { id: profile, rotulo: "profile", col: 3, row: 2, icone: telemetria }
 arestas:
   - { de: alerta, para: runbook }
   - { de: runbook, para: painel }

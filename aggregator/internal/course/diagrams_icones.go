@@ -29,7 +29,8 @@ const (
 	formaBordaDupla    = "borda-dupla"    // another institution
 )
 
-// diagramaIcones maps each icon to its shape.
+// diagramaIcones maps each icon to its shape. Each key needs a symbol
+// i-<icone> in web/assets/icones.svg (TestIconeSprite).
 var diagramaIcones = map[string]string{
 	"cliente":     formaArredondada,
 	"pessoa":      formaArredondada,
@@ -44,6 +45,14 @@ var diagramaIcones = map[string]string{
 	"identidade":  formaCaixa,
 	"plataforma":  formaCaixa,
 	"instituicao": formaBordaDupla,
+	// First unfreeze of the player (Julio, 06/dez/2026): six icons that
+	// replace the retrofit's misleading stand-ins, with existing shapes only.
+	"thread":     formaCaixa,        // thread, goroutine, frame (not job: a timer or batch)
+	"memoria":    formaCaixa,        // in-process state (not cache: a cache component)
+	"telemetria": formaCaixa,        // a signal (the collector is servico, the backend banco)
+	"mensagem":   formaCantoDobrado, // an event or command as data (the broker is fila)
+	"conta":      formaCaixa,        // an accounting account (not banco: storage)
+	"lancamento": formaCantoDobrado, // a journal entry or movement
 }
 
 // diagramaIconesLista is the catalog in the error messages, sorted.

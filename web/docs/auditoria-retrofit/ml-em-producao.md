@@ -125,3 +125,17 @@ Nenhum dos dois tem `indicadores` nem `foco`.
 ## Pedidos ao player
 
 Nenhum. A câmera em pares já está registrada em `spring-boot`, e aqui nenhum par precisou de animação.
+
+## Pós-retrofit: ícones novos (#248)
+
+O primeiro descongelamento (Julio, 06/dez/2026) ampliou o catálogo com `thread`, `memoria`,
+`telemetria`, `mensagem`, `conta` e `lancamento`. Nesta trilha, os contornos trocados foram:
+
+| Diagrama | Nó | Antes | Depois | Motivo |
+|---|---|---|---|---|
+| `ml-skew-dois` | `mem` | `cache` | `memoria` | O serviço recalcula a feature na memória do processo; `cache` sugere um componente de cache |
+
+O ícone novo tem o tamanho do antigo, e a forma é desenhada no mesmo retângulo: o JSON compilado
+muda só em `icone` e `forma`, e nenhum layout mudou.
+
+Estes nós não estavam em "Pedidos ao player": o retrofit usou o contorno sem registrar.

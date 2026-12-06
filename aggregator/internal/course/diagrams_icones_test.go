@@ -2,6 +2,9 @@ package course
 
 import (
 	"encoding/json"
+	"os"
+	"path/filepath"
+	"regexp"
 	"strings"
 	"testing"
 )
@@ -9,12 +12,15 @@ import (
 // Fase 1.8, plan §3.2: icons by component type.
 
 func TestIconeCatalogo(t *testing.T) {
-	// The plan's 13 icons, each with its fixed shape.
+	// The plan's 13 icons plus the 6 of the first unfreeze (06/dez/2026),
+	// each with its fixed shape.
 	want := map[string]string{
 		"cliente": "arredondada", "pessoa": "arredondada", "servico": "caixa", "gateway": "caixa",
 		"rede": "hexagono", "banco": "cilindro", "cache": "cilindro-baixo", "fila": "tubo",
 		"job": "caixa", "arquivo": "canto-dobrado", "identidade": "caixa", "plataforma": "caixa",
 		"instituicao": "borda-dupla",
+		"thread":      "caixa", "memoria": "caixa", "telemetria": "caixa", "mensagem": "canto-dobrado",
+		"conta": "caixa", "lancamento": "canto-dobrado",
 	}
 	if len(diagramaIcones) != len(want) {
 		t.Fatalf("catalog has %d icons, want %d", len(diagramaIcones), len(want))
@@ -23,6 +29,43 @@ func TestIconeCatalogo(t *testing.T) {
 		if diagramaIcones[icone] != forma {
 			t.Errorf("icone %q: forma %q, want %q", icone, diagramaIcones[icone], forma)
 		}
+	}
+}
+
+// The six icons of 06/dez/2026 compile on a topologia node; a near miss
+// (the English spelling) is refused.
+func TestIconeNovos(t *testing.T) {
+	base := topologiaYAML("")
+	old := `{ id: kafka, rotulo: "Kafka", col: 1, row: 1, papel: externo }`
+	for _, ic := range []string{"thread", "memoria", "telemetria", "mensagem", "conta", "lancamento"} {
+		d := mustParse(t, strings.Replace(base, old, `{ id: kafka, rotulo: "Kafka", col: 1, row: 1, icone: `+ic+` }`, 1), nil)
+		if d.Nos[2].Icone != ic || d.Nos[2].Forma != diagramaIcones[ic] {
+			t.Errorf("icone %q: %+v", ic, d.Nos[2])
+		}
+	}
+	mustFail(t, strings.Replace(base, old, `{ id: kafka, rotulo: "Kafka", col: 1, row: 1, icone: memory }`, 1), `icone "memory" fora do catálogo`, nil)
+}
+
+// Every icon of the catalog has its symbol in the sprite, and the sprite has
+// no component icon outside the catalog.
+func TestIconeSprite(t *testing.T) {
+	b, err := os.ReadFile(filepath.Join("..", "..", "..", "web", "assets", "icones.svg"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	ids := map[string]bool{}
+	for _, m := range regexp.MustCompile(`<symbol id="i-([a-z-]+)"`).FindAllStringSubmatch(string(b), -1) {
+		if !strings.HasPrefix(m[1], "est-") {
+			ids[m[1]] = true
+		}
+	}
+	for ic := range diagramaIcones {
+		if !ids[ic] {
+			t.Errorf("icone %q sem <symbol id=\"i-%s\"> no sprite", ic, ic)
+		}
+	}
+	if len(ids) != len(diagramaIcones) {
+		t.Errorf("sprite tem %d ícones de componente, o catálogo %d", len(ids), len(diagramaIcones))
 	}
 }
 
