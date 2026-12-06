@@ -8,16 +8,31 @@ descricao: >
   apagadas sem reescrever o arquivo. Consultar como a tabela estava ontem é ler o S1. Confira a
   versão da especificação do Iceberg em uso para saber se há vetores de deleção ou delete files.
 nos:
-  - { id: catalogo, rotulo: "catálogo", col: 0, row: 0, papel: externo }
-  - { id: s2, rotulo: "snapshot S2 (atual)", col: 1, row: 0, papel: destaque }
-  - { id: s1, rotulo: "snapshot S1 (ontem)", col: 1, row: 1 }
-  - { id: fa, rotulo: "arquivo A.parquet", col: 2, row: 1 }
-  - { id: fb, rotulo: "arquivo B.parquet", col: 2, row: 0 }
-  - { id: dv, rotulo: "vetor de deleção sobre A", col: 2, row: 2 }
+  - { id: catalogo, rotulo: "catálogo", col: 0, row: 0, papel: externo, icone: servico }
+  - { id: s2, rotulo: "snapshot S2 (atual)", col: 1, row: 0, papel: destaque, icone: arquivo }
+  - { id: s1, rotulo: "snapshot S1 (ontem)", col: 1, row: 2, icone: arquivo }
+  - { id: fa, rotulo: "arquivo A.parquet", col: 2, row: 2, icone: arquivo }
+  - { id: fb, rotulo: "arquivo B.parquet", col: 2, row: 0, icone: arquivo }
+  - { id: dv, rotulo: "vetor de deleção sobre A", col: 2, row: 1, icone: arquivo }
 arestas:
   - { de: catalogo, para: s2 }
   - { de: s2, para: fb }
-  - { de: s2, para: fa }
+  - { de: s2, para: fa, via: [{ col: 1.5, row: 1.5 }] }
   - { de: s2, para: dv }
   - { de: s1, para: fa }
   - { de: s2, para: s1, rotulo: "pai", estilo: tracejada }
+animacao:
+  - legenda: "O formato de tabela é uma camada de metadado sobre arquivos Parquet"
+  - legenda: "O catálogo aponta para o snapshot atual da tabela"
+    estados: { catalogo: ativo, s2: destaque }
+    fluxos: [ { de: catalogo, para: s2 } ]
+  - legenda: "O snapshot S2, imutável, lista os arquivos válidos agora: A e B"
+    estados: { fa: ativo, fb: ativo }
+    fluxos: [ { de: s2, para: fb }, { de: s2, para: fa } ]
+  - legenda: "Um vetor de deleção marca as linhas apagadas de A, sem reescrever o arquivo"
+    estados: { dv: ativo }
+    fluxos: [ { de: s2, para: dv } ]
+  - legenda: "Time travel: consultar como a tabela estava ontem é ler o S1, que só tem o A"
+    estados: { catalogo: inativo, s2: inativo, fb: inativo, dv: inativo, s1: destaque }
+    fluxos: [ { de: s1, para: fa } ]
+    anotacao: "confira a versão da spec: vetor de deleção ou delete file"
