@@ -10,12 +10,12 @@ descricao: >
 grupos:
   - { id: nucleo, rotulo: "núcleo", col: 1, row: 0, cols: 2, rows: 1 }
 nos:
-  - { id: http, rotulo: "adaptador HTTP", col: 0, row: 0, papel: externo }
-  - { id: caso, rotulo: "caso de uso", grupo: nucleo, col: 1, row: 0 }
-  - { id: porta, rotulo: "porta de saída", grupo: nucleo, col: 2, row: 0, papel: destaque }
-  - { id: sql, rotulo: "adaptador SQL", col: 1, row: 1, papel: externo }
-  - { id: memoria, rotulo: "adaptador em memória", col: 2, row: 1, papel: externo }
-  - { id: acl, rotulo: "ACL do legado", col: 3, row: 1, papel: externo }
+  - { id: http, rotulo: "adaptador HTTP", col: 0, row: 0, papel: externo, icone: gateway }
+  - { id: caso, rotulo: "caso de uso", grupo: nucleo, col: 1, row: 0, icone: servico }
+  - { id: porta, rotulo: "porta de saída", grupo: nucleo, col: 2, row: 0, papel: destaque, icone: arquivo }
+  - { id: sql, rotulo: "adaptador SQL", col: 1, row: 1, papel: externo, icone: banco }
+  - { id: memoria, rotulo: "adaptador em memória", col: 2, row: 1, papel: externo, icone: cache }
+  - { id: acl, rotulo: "ACL do legado", col: 3, row: 1, papel: externo, icone: gateway }
 arestas:
   - { de: http, para: caso, rotulo: "DTO" }
   - { de: caso, para: porta, rotulo: "usa" }

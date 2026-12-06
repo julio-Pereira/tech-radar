@@ -7,10 +7,10 @@ descricao: >
   implementam essas portas e dependem dele. Trocar o banco é trocar um adaptador, sem tocar
   o domínio; o preço é a indireção extra, cara para um CRUD simples.
 nos:
-  - { id: http, rotulo: "adaptador HTTP", col: 0, row: 0, papel: externo }
-  - { id: dominio, rotulo: "domínio + portas", col: 0, row: 1, papel: destaque }
-  - { id: sql, rotulo: "adaptador SQL", col: 0, row: 2, papel: externo }
-  - { id: fila, rotulo: "adaptador de fila", col: 1, row: 1, papel: externo }
+  - { id: http, rotulo: "adaptador HTTP", col: 0, row: 0, papel: externo, icone: gateway }
+  - { id: dominio, rotulo: "domínio + portas", col: 0, row: 1, papel: destaque, icone: servico }
+  - { id: sql, rotulo: "adaptador SQL", col: 0, row: 2, papel: externo, icone: banco }
+  - { id: fila, rotulo: "adaptador de fila", col: 1, row: 1, papel: externo, icone: fila }
 arestas:
   - { de: http, para: dominio, rotulo: "depende" }
   - { de: sql, para: dominio, rotulo: "implementa porta" }
