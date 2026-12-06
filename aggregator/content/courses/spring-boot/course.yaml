@@ -9,6 +9,8 @@ lang: pt-BR
 # horas: ~2x a soma dos estimatedMinutes -> 625 x 2 / 60 = 20,8 -> 21.
 estimatedHours: 21
 glossary: GLOSSARIO.md
+# Catraca do retrofit de visuais (PLANO-retrofit-visuais §3): todo nó/participante com ícone e todo estado com natureza, ou o build falha. Só entra, nunca sai.
+cobertura_completa: true
 sources:
   - title: "Spring Boot Reference Documentation"
     url: https://docs.spring.io/spring-boot/index.html
