@@ -9,6 +9,8 @@ lang: pt-BR
 # a soma dos estimatedMinutes: 640 x 2 / 60 = 21,3 -> 21.
 estimatedHours: 21
 glossary: GLOSSARIO.md
+# Catraca do retrofit de visuais (PLANO-retrofit-visuais §3): todo nó/participante com ícone e todo estado com natureza, ou o build falha. Só entra, nunca sai.
+cobertura_completa: true
 sources:
   - { title: "Accelerate (Forsgren, Humble, Kim)", url: https://itrevolution.com/product/accelerate/ }
   - { title: "DORA — pesquisa e as métricas de entrega", url: https://dora.dev/ }
