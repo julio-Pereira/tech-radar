@@ -8,12 +8,12 @@ descricao: >
   de log colada no chat de volta ao trace. Do span lento cujos filhos não somam o tempo,
   o salto vai para o flame graph do profile. Cada salto que falta é feito à mão.
 nos:
-  - { id: alerta, rotulo: "alerta", col: 0, row: 0, papel: externo }
-  - { id: runbook, rotulo: "runbook", col: 1, row: 0 }
-  - { id: painel, rotulo: "painel (métrica)", col: 2, row: 0 }
-  - { id: trace, rotulo: "trace", col: 2, row: 1, papel: destaque }
-  - { id: logs, rotulo: "logs", col: 1, row: 2 }
-  - { id: profile, rotulo: "profile", col: 3, row: 2 }
+  - { id: alerta, rotulo: "alerta", col: 0, row: 0, papel: externo, icone: arquivo }
+  - { id: runbook, rotulo: "runbook", col: 1, row: 0, icone: arquivo }
+  - { id: painel, rotulo: "painel (métrica)", col: 2, row: 0, icone: cliente }
+  - { id: trace, rotulo: "trace", col: 2, row: 1, papel: destaque, icone: arquivo }
+  - { id: logs, rotulo: "logs", col: 1, row: 2, icone: arquivo }
+  - { id: profile, rotulo: "profile", col: 3, row: 2, icone: arquivo }
 arestas:
   - { de: alerta, para: runbook }
   - { de: runbook, para: painel }
@@ -21,3 +21,20 @@ arestas:
   - { de: trace, para: logs, rotulo: "trace_id" }
   - { de: logs, para: trace, rotulo: "trace_id" }
   - { de: trace, para: profile, rotulo: "span lento" }
+animacao:
+  - legenda: "Cada sinal guarda o identificador que leva ao próximo"
+  - legenda: "O incidente começa no alerta, que leva ao runbook e ao painel"
+    estados: { alerta: destaque, runbook: ativo, painel: ativo }
+    fluxos: [ { de: alerta, para: runbook }, { de: runbook, para: painel } ]
+  - legenda: "No painel, o pico do p99 tem um exemplar que abre o trace da requisição"
+    estados: { trace: destaque }
+    fluxos: [ { de: painel, para: trace } ]
+  - legenda: "Do span com erro, o trace_id leva às linhas de log de todos os serviços"
+    estados: { logs: ativo }
+    fluxos: [ { de: trace, para: logs } ]
+  - legenda: "O caminho inverso também existe: da linha de log colada no chat ao trace"
+    fluxos: [ { de: logs, para: trace } ]
+  - legenda: "Do span lento cujos filhos não somam o tempo, o salto vai ao profile"
+    estados: { profile: ativo }
+    fluxos: [ { de: trace, para: profile } ]
+    anotacao: "cada salto que falta é feito à mão"

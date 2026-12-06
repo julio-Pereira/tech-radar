@@ -26,6 +26,8 @@ sources:
   - title: "Brendan Gregg — The USE Method"
     url: https://www.brendangregg.com/usemethod.html
 glossary: GLOSSARIO.md
+# Catraca do retrofit de visuais (PLANO-retrofit-visuais §3): todo nó/participante com ícone e todo estado com natureza, ou o build falha. Só entra, nunca sai.
+cobertura_completa: true
 milestones:
   - 01-observabilidade-vs-monitoramento.md
   - 02-vocabulario-de-confiabilidade.md
