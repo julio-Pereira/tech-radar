@@ -12,6 +12,8 @@ lang: pt-BR
 # os marcos 01, 05, 07, 08, 09 e 13 sem mudar nenhum id.
 estimatedHours: 28
 glossary: GLOSSARIO.md
+# Catraca do retrofit de visuais (PLANO-retrofit-visuais §3): todo nó/participante com ícone e todo estado com natureza, ou o build falha. Só entra, nunca sai.
+cobertura_completa: true
 prerequisites: [arquitetura-de-solucoes, system-design]
 sources:
   - { title: "StaffEng — Staff archetypes (Will Larson)", url: https://staffeng.com/guides/staff-archetypes/ }
