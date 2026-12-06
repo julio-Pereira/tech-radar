@@ -8,9 +8,9 @@ descricao: >
   recebem o mesmo valor. Jitter no TTL e refresh antecipado somam-se a isso, para que as
   chaves não expirem todas ao mesmo tempo.
 participantes:
-  - { id: reqs, rotulo: "200 requisições", papel: externo }
-  - { id: cache, rotulo: "cache", papel: destaque }
-  - { id: banco, rotulo: "banco" }
+  - { id: reqs, rotulo: "200 requisições", papel: externo, icone: cliente }
+  - { id: cache, rotulo: "cache", papel: destaque, icone: cache }
+  - { id: banco, rotulo: "banco", icone: banco }
 mensagens:
   - { de: cache, para: cache, rotulo: "a chave expira" }
   - { de: reqs, para: cache, rotulo: "200 leituras" }
