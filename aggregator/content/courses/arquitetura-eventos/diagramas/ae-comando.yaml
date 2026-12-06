@@ -7,8 +7,8 @@ descricao: >
   saldo não dá, a resposta é não. Quem envia sabe para quem enviou e espera que alguém
   decida; um comando sem destinatário é um bug.
 participantes:
-  - { id: app, rotulo: "app", papel: externo }
-  - { id: gateway, rotulo: "pix-gateway", papel: destaque }
+  - { id: app, rotulo: "app", papel: externo, icone: cliente }
+  - { id: gateway, rotulo: "pix-gateway", papel: destaque, icone: servico }
 mensagens:
   - { de: app, para: gateway, rotulo: "IniciarPagamento" }
   - { de: gateway, para: gateway, rotulo: "valida o saldo" }
