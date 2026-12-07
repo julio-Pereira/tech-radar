@@ -40,6 +40,10 @@ automática). O *receive-and-delete* apaga na entrega: se o consumidor cair, a m
 **Contagem de entrega e DLQ.** Cada entrega soma 1 no `delivery count`. No `MaxDeliveryCount` (padrão **10**),
 a mensagem vai para a **DLQ** da fila. Ela fica lá até alguém reprocessá-la.
 
+```diagrama
+az-peek-lock
+```
+
 **Sessões.** Com sessão, as mensagens do mesmo `SessionId` saem em ordem, e a sessão fica presa a um receptor por
 vez. É a ordem por conta, como o `MessageGroupId` da FIFO da AWS.
 

@@ -94,6 +94,10 @@ a chave para mostrar os dados.
 É por isso que o marco 08 desliga a *shared key*. Com ela ligada, o papel de controle é, na prática, papel de
 dados.
 
+```diagrama
+az-controle-e-dados
+```
+
 **Papéis do Entra × papéis do Azure.** O papel do Entra (*Global Administrator*, *Application Administrator*)
 age sobre o diretório: usuários, aplicações, consentimentos. O papel do Azure (RBAC) age sobre os recursos. Um
 *Global Administrator* pode se elevar para *User Access Administrator* na raiz da árvore, e esse é o caminho de

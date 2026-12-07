@@ -1,0 +1,24 @@
+id: az-computacao-decisao
+tipo: fluxo
+titulo: "Computação no Azure: quanta plataforma você quer operar"
+descricao: >
+  A tabela de decisão do marco, em ordem. Trabalho intermitente, por evento e de duração curta vai para o
+  Functions. Muitos serviços, operadores, service mesh ou controle fino de rede e de nó vão para o AKS, de
+  preferência o Automatic. Uma API web simples, sem escala por evento, fica no App Service. O resto, que é a
+  maioria dos serviços de uma fintech de porte médio, inclusive os escalados por fila, vai para o Container
+  Apps. A escolha vai numa ADR, com o custo de operar ao lado do custo de rodar.
+passos:
+  - { id: q1, rotulo: "intermitente e curto?", col: 0, row: 0 }
+  - { id: fn, rotulo: "Functions", col: 0, row: 1 }
+  - { id: q2, rotulo: "muitos serviços, mesh?", col: 1, row: 0 }
+  - { id: aks, rotulo: "AKS (Automatic)", col: 1, row: 1 }
+  - { id: q3, rotulo: "API web simples?", col: 2, row: 0 }
+  - { id: app, rotulo: "App Service", col: 2, row: 1 }
+  - { id: aca, rotulo: "Container Apps", col: 3, row: 0, papel: destaque }
+arestas:
+  - { de: q1, para: fn, rotulo: "sim" }
+  - { de: q1, para: q2, rotulo: "não" }
+  - { de: q2, para: aks, rotulo: "sim" }
+  - { de: q2, para: q3, rotulo: "não" }
+  - { de: q3, para: app, rotulo: "sim" }
+  - { de: q3, para: aca, rotulo: "não" }

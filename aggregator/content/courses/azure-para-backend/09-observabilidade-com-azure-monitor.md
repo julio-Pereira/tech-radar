@@ -112,6 +112,10 @@ Para servir de auditoria, ele precisa de um *diagnostic setting* **na assinatura
 central, com a tabela `AzureActivity` na retenção da política. O *log* de acesso ao Key Vault (`AZKVAuditLogs`)
 completa: o Activity Log diz quem mudou o cofre; o *log* do recurso diz quem leu a chave.
 
+```diagrama
+az-diagnostic-settings
+```
+
 ## Os alertas que só o Azure tem
 
 | Sinal | Serviço | O que ele diz antes do cliente |

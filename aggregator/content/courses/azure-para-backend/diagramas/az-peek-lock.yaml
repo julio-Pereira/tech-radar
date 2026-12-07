@@ -1,0 +1,36 @@
+id: az-peek-lock
+tipo: sequencia
+titulo: "Peek-lock: o que não é completado dentro do lock volta, e a décima entrega vai à DLQ"
+descricao: >
+  O pix-gateway envia o comando de liquidação à fila do Service Bus. O ledger-core recebe a mensagem em
+  peek-lock: ela fica travada, por 1 minuto por padrão, até 5. Processada, ele a completa, e ela sai da fila.
+  Se ele cai antes de completar, o lock expira, a mensagem volta para a fila e a contagem de entregas sobe.
+  No MaxDeliveryCount, 10 por padrão, ela vai para a DLQ da fila e fica lá até alguém reprocessá-la. A
+  detecção de duplicidade olha o envio, não o processamento: o consumidor continua precisando ser idempotente.
+participantes:
+  - { id: gw, rotulo: "pix-gateway", icone: servico }
+  - { id: fila, rotulo: "fila do Service Bus", papel: destaque, icone: fila, conceito: azure-service-bus }
+  - { id: lc, rotulo: "ledger-core", icone: servico }
+  - { id: dlq, rotulo: "DLQ da fila", icone: fila }
+mensagens:
+  - { de: gw, para: fila, rotulo: "liquide este Pix" }
+  - { de: lc, para: fila, rotulo: "receive (peek-lock)" }
+  - { de: fila, para: lc, rotulo: "mensagem + lock de 1 min", tipo: reply }
+  - { de: lc, para: fila, rotulo: "complete", nota: "processou dentro do lock: sai da fila" }
+  - { de: lc, para: fila, rotulo: "receive (peek-lock)" }
+  - { de: lc, para: lc, rotulo: "cai antes do complete" }
+  - { de: fila, para: fila, rotulo: "lock expira: volta", nota: "delivery count + 1" }
+  - { de: fila, para: dlq, rotulo: "MaxDeliveryCount (10)", nota: "fica até alguém reprocessar" }
+animacao:
+  - legenda: "O comando de liquidação entra na fila do Service Bus"
+    ate: 1
+  - legenda: "O ledger-core recebe em peek-lock: a mensagem fica travada, por 1 minuto por padrão"
+    ate: 3
+  - legenda: "Processada dentro do lock, ela é completada e sai da fila"
+    ate: 4
+  - legenda: "Outra mensagem: o consumidor cai antes de completar"
+    ate: 6
+  - legenda: "O lock expira, a mensagem volta e a contagem de entregas sobe"
+    ate: 7
+  - legenda: "Na décima entrega, ela vai para a DLQ e espera reprocessamento"
+    ate: 8

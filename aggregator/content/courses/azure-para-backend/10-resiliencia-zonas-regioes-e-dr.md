@@ -84,6 +84,10 @@ A norma sobre nuvem e transferência de dado (a referência usual é a Resoluç�
 na versão vigente) está em `conectividade-multicloud/09`. Este marco não a repete; ele faz o código e a ADR
 cobrarem a decisão.
 
+```diagrama
+az-zonas-e-regiao
+```
+
 ## As estratégias de DR
 
 As quatro estratégias são as do marco gêmeo (*backup and restore*, *pilot light*, *warm standby* e

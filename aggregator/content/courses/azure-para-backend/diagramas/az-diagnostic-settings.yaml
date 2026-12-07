@@ -1,0 +1,25 @@
+id: az-diagnostic-settings
+tipo: topologia
+titulo: "No Azure, o log do recurso só existe depois do diagnostic setting"
+descricao: >
+  O log de auditoria do Key Vault não é coletado por padrão: só depois de um diagnostic setting, criado no
+  código ou por uma política deployIfNotExists, ele vai para o workspace central do Log Analytics, e só a
+  partir de então. O Activity Log registra o plano de controle e some em 90 dias; para servir de auditoria,
+  vai para o workspace por um diagnostic setting na assinatura. O ledger-core instrumenta com o SDK do
+  OpenTelemetry e exporta por OTLP para o Collector, que manda para o Application Insights, com os dados em
+  tabelas do workspace; o mesmo Collector manda também para o Tempo, fora do Azure.
+nos:
+  - { id: kv, rotulo: "Key Vault", col: 0, row: 0, icone: identidade }
+  - { id: ds, rotulo: "diagnostic setting", col: 1, row: 0, papel: destaque, icone: plataforma }
+  - { id: act, rotulo: "Activity Log (90 d)", col: 0, row: 1, icone: telemetria }
+  - { id: law, rotulo: "Log Analytics", col: 2, row: 1, icone: banco }
+  - { id: lc, rotulo: "ledger-core (OTel)", col: 0, row: 2, icone: servico }
+  - { id: col, rotulo: "OTel Collector", col: 1, row: 2, icone: servico }
+  - { id: ai, rotulo: "Application Insights", col: 2, row: 2, icone: servico, conceito: application-insights }
+arestas:
+  - { de: kv, para: ds, rotulo: "allLogs" }
+  - { de: ds, para: law, rotulo: "AZKVAuditLogs" }
+  - { de: act, para: law, rotulo: "AzureActivity" }
+  - { de: lc, para: col, rotulo: "OTLP" }
+  - { de: col, para: ai }
+  - { de: ai, para: law, rotulo: "AppRequests" }

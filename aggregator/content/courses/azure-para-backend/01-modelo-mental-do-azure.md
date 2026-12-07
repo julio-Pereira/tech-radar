@@ -43,6 +43,10 @@ para *sandboxes*.
 **O *resource group* não é fronteira de segurança forte.** Ele é uma unidade de ciclo de vida e um escopo de
 permissão conveniente. Quem tem papel na assinatura alcança todos os grupos dela.
 
+```diagrama
+az-escopos
+```
+
 ## Azure Policy: avaliar o recurso, não a chamada
 
 O **Azure Policy** avalia as **propriedades do recurso** que está sendo criado ou alterado (a região, o SKU, o

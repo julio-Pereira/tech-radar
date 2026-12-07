@@ -42,6 +42,10 @@ conexões precisam ser refeitas. O *pool* do lado da aplicação precisa se recu
 `aws-para-backend/07`, medido lá: sem verificação de conexão, 4 falhas; com verificação, 1; nenhuma transação
 confirmada perdida.
 
+```diagrama
+az-postgres-ha
+```
+
 ***Backup* e PITR.** O *backup* é automático, com **recuperação a um instante** dentro de uma retenção **de 7 (o
 padrão) a 35 dias**. Restaurar cria um servidor novo.
 
