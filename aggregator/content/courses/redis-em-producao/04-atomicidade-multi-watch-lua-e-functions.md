@@ -65,6 +65,10 @@ valor, decide e abre o `MULTI`. Se **qualquer** cliente alterar a chave vigiada 
 `EXEC` não executa nada e devolve nulo. O cliente lê de novo e tenta outra vez. É o *check-and-set* de
 `concorrencia-e-recursos/03`, com o servidor fazendo o papel do CAS.
 
+```diagrama
+rd-watch-multi
+```
+
 Sob contenção, o otimismo cobra. O laboratório pôs 200 clientes concorrentes debitando de R$ 1,00 a R$ 14,99
 de um limite de R$ 1.000,00, com até 50 tentativas cada:
 

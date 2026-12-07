@@ -114,6 +114,10 @@ cliente, isso é uma escrita que pode ter acontecido ou não, que é exatamente 
 `WAITAOF numlocal numreplicas timeout` (Redis e Valkey 7.2+) espera até que a escrita anterior tenha passado por
 `fsync` no AOF local e em N réplicas. É o `always` por comando, para as escritas que precisam dele.
 
+```diagrama
+rd-rdb-aof
+```
+
 ## Memória e eviction
 
 `maxmemory` limita o dataset. Quando ele é atingido, a **política de *eviction*** decide o que acontece com a

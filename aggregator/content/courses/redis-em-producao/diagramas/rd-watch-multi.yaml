@@ -1,0 +1,34 @@
+id: rd-watch-multi
+tipo: sequencia
+titulo: "WATCH e MULTI: enfileirar não é executar, e a chave alterada anula o EXEC"
+descricao: >
+  O pix-gateway A vigia a chave do limite com WATCH e lê o disponível. Ele abre o MULTI, e o débito
+  volta QUEUED: está na fila, ainda não executou. Antes do EXEC, o pix-gateway B debita da mesma
+  chave. Como a chave vigiada mudou entre o WATCH e o EXEC, o EXEC não executa nada e devolve nulo.
+  A lê de novo e tenta outra vez, com limite de tentativas e o número de abortos como métrica: sob
+  contenção, o otimismo vira um laço de leituras desperdiçadas.
+participantes:
+  - { id: a, rotulo: "pix-gateway A", icone: servico }
+  - { id: redis, rotulo: "Redis (limite)", papel: destaque, icone: banco }
+  - { id: b, rotulo: "pix-gateway B", icone: servico }
+mensagens:
+  - { de: a, para: redis, rotulo: "WATCH pix:lim:c1" }
+  - { de: a, para: redis, rotulo: "GET pix:lim:c1" }
+  - { de: redis, para: a, rotulo: "disponível", tipo: reply }
+  - { de: a, para: redis, rotulo: "MULTI" }
+  - { de: a, para: redis, rotulo: "DECRBY pix:lim:c1", nota: "QUEUED: enfileirar não é executar" }
+  - { de: b, para: redis, rotulo: "DECRBY pix:lim:c1", nota: "outro cliente altera a chave vigiada" }
+  - { de: a, para: redis, rotulo: "EXEC" }
+  - { de: redis, para: a, rotulo: "nulo: nada executou", tipo: reply }
+  - { de: a, para: a, rotulo: "lê de novo e tenta", nota: "retry com limite; abortos viram métrica" }
+animacao:
+  - legenda: "A vigia a chave do limite e lê o disponível"
+    ate: 3
+  - legenda: "MULTI abre a fila: o débito volta QUEUED e ainda não executou"
+    ate: 5
+  - legenda: "B debita da mesma chave antes do EXEC de A"
+    ate: 6
+  - legenda: "A chave vigiada mudou: o EXEC devolve nulo e nada da fila executa"
+    ate: 8
+  - legenda: "A lê de novo e tenta; com uma chave quente, isso vira um laço"
+    ate: 9

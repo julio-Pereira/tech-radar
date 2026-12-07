@@ -92,6 +92,10 @@ A perda caiu à metade, e não a zero: tudo o que foi confirmado antes do freio 
 a janela em `max-lag` mais cerca de 1 s (o intervalo do *ping* das réplicas). O preço é de disponibilidade: um
 primário sem réplicas saudáveis para de aceitar escrita, mesmo sem partição nenhuma.
 
+```diagrama
+rd-primario-isolado
+```
+
 ## WAIT: confirmação da réplica, não persistência
 
 `WAIT numreplicas timeout` (O(1)) bloqueia o cliente até que N réplicas tenham **recebido** as escritas anteriores

@@ -1,0 +1,20 @@
+id: rd-loop-unico
+tipo: topologia
+titulo: "Um comando de cada vez: o custo de um é a espera de todos"
+descricao: >
+  O pix-gateway pede um GET, que custa microssegundos no servidor, e o tempo que ele vê é quase todo
+  a ida e volta pela rede, meio milissegundo na mesma zona. Outro serviço pede uma varredura com KEYS
+  sobre um milhão de chaves. Os dois comandos entram na mesma fila, e a execução, numa thread só,
+  roda um de cada vez: enquanto a varredura roda, o GET espera. No laboratório, outro cliente esperou
+  224 ms. As I/O threads leem e escrevem no socket, mas a execução continua serial.
+nos:
+  - { id: gw, rotulo: "pix-gateway: GET", col: 0, row: 0, icone: servico }
+  - { id: lc, rotulo: "serviço: KEYS *", col: 0, row: 1, icone: servico }
+  - { id: fila, rotulo: "comandos na fila", col: 1, row: 0, icone: fila }
+  - { id: loop, rotulo: "execução serial", col: 2, row: 0, papel: destaque, icone: thread, conceito: redis-execucao-serial }
+  - { id: dados, rotulo: "dados em memória", col: 3, row: 0, icone: memoria }
+arestas:
+  - { de: gw, para: fila, rotulo: "RTT ~0,5 ms" }
+  - { de: lc, para: fila, rotulo: "O(N): 1M chaves" }
+  - { de: fila, para: loop, rotulo: "um por vez" }
+  - { de: loop, para: dados, rotulo: "GET: µs" }

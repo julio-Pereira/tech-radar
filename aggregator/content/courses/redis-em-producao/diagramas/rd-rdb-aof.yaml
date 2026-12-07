@@ -1,0 +1,26 @@
+id: rd-rdb-aof
+tipo: sequencia
+titulo: "RDB por fork e AOF everysec: o kill -9 e a queda do host perdem coisas diferentes"
+descricao: >
+  O BGSAVE faz um fork: o filho escreve o snapshot RDB enquanto o processo segue atendendo, e o RDB perde
+  tudo o que veio depois do último snapshot. O fork copia a tabela de páginas, e cada página que o pai
+  escreve durante o save é copiada: com escrita intensa, a memória quase dobra. No AOF, o servidor faz o
+  write() do log no page cache antes de responder, e o fsync everysec grava no disco uma vez por segundo.
+  O kill -9 mata o processo e não o kernel, que ainda grava o page cache. A queda do host leva o page
+  cache junto: perde até cerca de 1 s, ou 2 s com o disco lento.
+participantes:
+  - { id: cli, rotulo: "pix-gateway", icone: servico }
+  - { id: redis, rotulo: "Redis (processo)", papel: destaque, icone: banco }
+  - { id: filho, rotulo: "filho do fork", icone: job }
+  - { id: cache, rotulo: "page cache do kernel", icone: memoria }
+  - { id: disco, rotulo: "disco", icone: arquivo, conceito: aof }
+mensagens:
+  - { de: redis, para: filho, rotulo: "fork (BGSAVE)", nota: "copia a tabela de páginas, não a memória" }
+  - { de: filho, para: disco, rotulo: "snapshot RDB", nota: "perde o que veio depois do último" }
+  - { de: cli, para: redis, rotulo: "SET" }
+  - { de: redis, para: redis, rotulo: "copy-on-write", nota: "cada página tocada é copiada: quase 2x" }
+  - { de: redis, para: cache, rotulo: "write() do AOF", nota: "a cada volta do loop, antes de responder" }
+  - { de: redis, para: cli, rotulo: "OK", tipo: reply }
+  - { de: cache, para: disco, rotulo: "fsync everysec", nota: "uma vez por segundo, em thread de fundo" }
+  - { de: redis, para: redis, rotulo: "kill -9", nota: "o kernel vive: o page cache ainda vai ao disco" }
+  - { de: cache, para: cache, rotulo: "queda do host", nota: "perde até ~1 s, ou 2 s com o disco lento" }

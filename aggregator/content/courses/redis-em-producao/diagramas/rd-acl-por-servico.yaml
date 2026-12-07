@@ -1,0 +1,25 @@
+id: rd-acl-por-servico
+tipo: topologia
+titulo: "Um usuário de ACL por serviço, sobre mTLS, e o default desligado"
+descricao: >
+  Cada serviço entra por mTLS com o seu próprio usuário de ACL. O usuário do pix-gateway lê e escreve só
+  nas chaves pix e de sessão do Open Finance, e recebe NOPERM numa chave do antifraude, em FLUSHALL,
+  CONFIG e KEYS. O usuário do antifraude fica nas chaves af. Uma conexão sem usuário é recusada, porque o
+  default está desligado. O que fica fora do Redis: CPF, e-mail ou token no nome da chave; o valor que
+  identifica a pessoa leva o HMAC do CPF, com TTL, como dado efêmero do mapa de estado.
+nos:
+  - { id: gw, rotulo: "pix-gateway", col: 0, row: 0, icone: servico }
+  - { id: anon, rotulo: "conexão sem usuário", col: 0, row: 1, papel: externo, icone: cliente }
+  - { id: af, rotulo: "antifraude", col: 0, row: 2, icone: servico }
+  - { id: ugw, rotulo: "usuário pix-gateway", col: 1, row: 0, icone: identidade }
+  - { id: def, rotulo: "usuário default: off", col: 1, row: 1, icone: identidade }
+  - { id: uaf, rotulo: "usuário antifraude", col: 1, row: 2, icone: identidade }
+  - { id: pix, rotulo: "pix:* e ofb:sess:*", col: 2, row: 0, papel: destaque, icone: banco }
+  - { id: afk, rotulo: "af:*", col: 2, row: 2, icone: banco }
+arestas:
+  - { de: gw, para: ugw, rotulo: "mTLS" }
+  - { de: anon, para: def, rotulo: "recusada", estilo: tracejada }
+  - { de: af, para: uaf, rotulo: "mTLS" }
+  - { de: ugw, para: pix, rotulo: "+@read +@write" }
+  - { de: ugw, para: afk, rotulo: "NOPERM", estilo: tracejada }
+  - { de: uaf, para: afk, rotulo: "+@read +@write" }

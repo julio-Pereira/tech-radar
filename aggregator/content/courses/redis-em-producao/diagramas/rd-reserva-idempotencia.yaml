@@ -1,0 +1,40 @@
+id: rd-reserva-idempotencia
+tipo: estados
+titulo: "A chave de idempotência no Redis: reserva curta, resposta longa, banco atrás"
+descricao: >
+  A chave começa ausente. O SET NX PX grava só se ela não existe, e entre duas requisições simultâneas
+  exatamente uma reserva, com o valor EM_PROCESSAMENTO e um prazo curto. Quem chega no meio não executa
+  nem responde sucesso: espera até 1 s e depois recebe 409. Feito o efeito no banco, o pix-gateway grava
+  CONCLUIDO com a resposta, por 25 horas, mais que a janela de repetição de 24. Se o dono morre entre o
+  efeito e a marca, a reserva expira, o reenvio reserva de novo, e a restrição de unicidade do banco barra
+  o segundo efeito.
+estados:
+  - { id: ausente, rotulo: "ausente", col: 0, row: 0, natureza: neutro }
+  - { id: reservada, rotulo: "EM_PROCESSAMENTO", col: 1, row: 0, papel: destaque, natureza: indeterminado, conceito: idempotency-key }
+  - { id: concluida, rotulo: "CONCLUIDO:<resposta>", col: 2, row: 0, natureza: sucesso }
+inicial: ausente
+finais: [concluida]
+transicoes:
+  - { de: ausente, para: reservada, evento: "SET NX PX 30000" }
+  - { de: reservada, para: concluida, evento: "efeito + marca" }
+  - { de: reservada, para: ausente, evento: "reserva expira" }
+  - { de: concluida, para: ausente, evento: "TTL de 25 h expira", via: [ { col: 2, row: 0.5 }, { col: 0, row: 0.5 } ] }
+animacao:
+  - legenda: "A chave não existe: a primeira requisição pode reservar"
+    atual: ausente
+  - legenda: "SET NX grava só se não existe: entre duas simultâneas, exatamente uma reserva"
+    atual: reservada
+    transicao: { de: ausente, para: reservada }
+    anotacao: "quem chega no meio espera até 1 s e depois recebe 409"
+  - legenda: "Efeito no banco, depois CONCLUIDO no Redis: o reenvio lê a resposta gravada"
+    atual: concluida
+    transicao: { de: reservada, para: concluida }
+  - legenda: "Passadas 25 horas, mais que a janela de 24, a chave expira; o banco segue com a operação"
+    atual: ausente
+    transicao: { de: concluida, para: ausente }
+  - legenda: "Nova reserva, e o dono morre entre o efeito e a marca"
+    atual: reservada
+    transicao: { de: ausente, para: reservada }
+  - legenda: "A reserva curta expira; o reenvio reserva de novo, e o banco barra o segundo efeito"
+    atual: ausente
+    transicao: { de: reservada, para: ausente }
