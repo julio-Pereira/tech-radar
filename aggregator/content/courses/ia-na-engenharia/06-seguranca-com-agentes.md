@@ -61,6 +61,10 @@ Na prática, a regra decide a configuração de cada sessão:
 A combinação vale por sessão, e é verificável antes de a sessão começar: o executor do laboratório confere
 a sessão antes da primeira ação, e a sessão com as três não executa nada.
 
+```diagrama
+ia-combinacao-perigosa
+```
+
 ## Permissão mínima e ambiente isolado
 
 O agente roda num **ambiente isolado**: sem credencial de produção, com um sistema de arquivos próprio e com

@@ -1,0 +1,23 @@
+id: ia-laco-do-agente
+tipo: fluxo
+titulo: "O agente trabalha em laço até achar que terminou; a pessoa entra no fim"
+descricao: >
+  O agente de código parte da tarefa e do que está escrito no repositório, como o AGENTS.md, a especificação e
+  os testes, porque não lembra nada da sessão anterior. Ele planeja, age editando arquivos e rodando comandos,
+  observa o resultado e repete até achar que terminou. O laço anda sem ninguém olhar, e o mesmo pedido pode
+  virar outro patch na próxima vez. Por isso o custo que manda é o de verificar: o resultado só vale depois da
+  revisão de uma pessoa.
+passos:
+  - { id: tarefa, rotulo: "tarefa + AGENTS.md", col: 0, row: 0 }
+  - { id: plan, rotulo: "planejar", col: 1, row: 0 }
+  - { id: agir, rotulo: "agir: edita, roda", col: 2, row: 0 }
+  - { id: obs, rotulo: "observar", col: 3, row: 0 }
+  - { id: fim, rotulo: "achou que terminou?", col: 2, row: 1, papel: destaque }
+  - { id: rev, rotulo: "revisão de uma pessoa", col: 2, row: 2 }
+arestas:
+  - { de: tarefa, para: plan }
+  - { de: plan, para: agir }
+  - { de: agir, para: obs }
+  - { de: obs, para: fim }
+  - { de: fim, para: plan, rotulo: "não" }
+  - { de: fim, para: rev, rotulo: "sim" }

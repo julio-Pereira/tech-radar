@@ -1,0 +1,35 @@
+id: ia-mcp-autorizacao
+tipo: sequencia
+titulo: "MCP sobre HTTP: o token tem de ser para este servidor, e nunca é repassado"
+descricao: >
+  Na revisão 2026-07-28, o servidor MCP responde 401 com o endereço dos metadados do recurso no
+  WWW-Authenticate. O cliente pede um token ao servidor de autorização indicando o servidor MCP como recurso,
+  pela RFC 8707, e valida o iss da resposta. O servidor MCP só aceita token cuja audiência seja ele mesmo. Para
+  chamar o ledger-core, ele não repassa o token que recebeu: pede o próprio, com a audiência do ledger-core. O
+  token vazado de outro serviço não abre as ferramentas internas.
+participantes:
+  - { id: cli, rotulo: "cliente MCP", icone: cliente }
+  - { id: mcp, rotulo: "fin-assist (MCP)", papel: destaque, icone: servico, conceito: mcp }
+  - { id: as, rotulo: "servidor de autorização", icone: identidade }
+  - { id: ledger, rotulo: "ledger-core", icone: servico }
+mensagens:
+  - { de: cli, para: mcp, rotulo: "chamada sem token" }
+  - { de: mcp, para: cli, rotulo: "401 + resource_metadata", tipo: reply }
+  - { de: cli, para: as, rotulo: "token, resource = fin-assist", nota: "RFC 8707" }
+  - { de: as, para: cli, rotulo: "token aud=fin-assist + iss", tipo: reply, nota: "o cliente valida o iss (RFC 9207)" }
+  - { de: cli, para: mcp, rotulo: "chamada com o token" }
+  - { de: mcp, para: mcp, rotulo: "confere a audiência", nota: "token de outra audiência: 401" }
+  - { de: mcp, para: as, rotulo: "o próprio token", nota: "nada de token passthrough" }
+  - { de: as, para: mcp, rotulo: "token aud=ledger-core", tipo: reply }
+  - { de: mcp, para: ledger, rotulo: "chamada com o próprio token" }
+animacao:
+  - legenda: "Sem token, o servidor MCP responde 401 e aponta os metadados do recurso"
+    ate: 2
+  - legenda: "O cliente pede um token com o servidor MCP como recurso e valida o iss"
+    ate: 4
+  - legenda: "O servidor só aceita o token cuja audiência é ele mesmo"
+    ate: 6
+  - legenda: "Para chamar o ledger-core, ele pede o próprio token, sem repassar o recebido"
+    ate: 8
+  - legenda: "A chamada ao ledger-core leva um token com a audiência do ledger-core"
+    ate: 9

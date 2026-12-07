@@ -76,6 +76,10 @@ O erro clássico é o servidor que aceita qualquer *token* válido do provedor d
 audiência. Aí, um *token* vazado de qualquer outro serviço abre as ferramentas internas. O OAuth e o OIDC em
 detalhe estão em `seguranca-aplicacao/05`.
 
+```diagrama
+ia-mcp-autorizacao
+```
+
 ## Desenhar a ferramenta
 
 Uma ferramenta MCP boa é **estreita**: faz uma coisa, com entrada mínima.

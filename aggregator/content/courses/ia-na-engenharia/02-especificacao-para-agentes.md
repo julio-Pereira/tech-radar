@@ -85,6 +85,10 @@ que foi pedido.
 pode declarar, e tem um "pronto" que um comando confere. "Implementar o limite" não é tarefa; "T-002:
 janela com relógio injetado e fuso, verificação: `go test ./limite -run TestJanela`" é.
 
+```diagrama
+ia-cadeia-da-especificacao
+```
+
 ## Deriva de especificação
 
 O código muda; a especificação nem sempre acompanha. Essa é a **deriva de especificação**, e ela é o modo
