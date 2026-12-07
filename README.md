@@ -524,7 +524,7 @@ so the author picks only the icon:
 | `gateway` | API gateway, ingress, edge | box |
 | `rede` | DNS, load balancer, proxy, `kube-proxy`, CNI, Toxiproxy | hexagon |
 | `banco` | relational or document database, `etcd`, a ledger as storage | cylinder |
-| `cache` | Redis, local cache | short cylinder |
+| `cache` | Redis used as a cache, local cache | short cylinder |
 | `fila` | Kafka, queue, topic, event bus | horizontal tube |
 | `job` | timer, cron, reconciliation, batch | box |
 | `arquivo` | object, settlement file, backup | folded corner |
@@ -552,6 +552,8 @@ comments: every byte counts on the player's route budget (`web/tests/route-budge
   - `memoria` × `cache`: inside the process × a cache component. A field or an `AtomicLong` is `memoria`; Redis is `cache`.
   - `conta` × `banco`: the accounting concept × the storage. The payer's account in a posting is `conta`; the ledger's database is `banco`.
   - `thread` × `job`: who executes × what runs on a schedule. A goroutine is `thread`; a nightly reconciliation is `job`.
+  - `plataforma` × `conta`: a cloud account × an accounting account. **A cloud account is `plataforma`**: an AWS account, an Azure subscription or management group. `conta` is accounting only.
+  - `cache` × `banco` for Redis: Redis as a cache is `cache`; Redis holding state whose loss has an effect (a lock or lease, an idempotency reservation, a counter) is `banco`.
 - **Width:** a diagram with icons is 20 px wider per cell. If that crosses the 1,100 px warning, shorten a label; never raise the ceiling.
 - **Convention:** every **new** `topologia` and `sequencia` has an icon on every node. The older diagrams get them track by track, when the track is revisited; the "Ícones" and "Natureza" columns of `go run ./cmd/cobertura` show how far each track is.
 - **Ratchet** (visual retrofit, `web/docs/AUDITORIA-retrofit-visuais.md`): a track enters it by setting `cobertura_completa: true` in its `course.yaml` (checked by `aggregator/internal/course/diagrams_catraca.go`) in the PR that completes it, and never leaves. For a track in the ratchet, a `topologia` node or a `sequencia` participant without `icone`, or an `estados` state without `natureza`, fails the build. When no icon of the catalog fits, the case goes to "Pedidos ao player" in the track's audit file (`web/docs/auditoria-retrofit/<trilha>.md`), never to a node without an icon.

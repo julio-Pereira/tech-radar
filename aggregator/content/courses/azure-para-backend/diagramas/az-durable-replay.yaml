@@ -1,0 +1,34 @@
+id: az-durable-replay
+tipo: sequencia
+titulo: "Durable Functions: o orquestrador é reexecutado do início a cada passo"
+descricao: >
+  O orquestrador agenda a primeira atividade e dorme. A atividade grava o resultado no histórico, e o
+  orquestrador acorda e é reexecutado do início: a chamada à primeira atividade não roda de novo, porque o
+  histórico devolve o resultado. Ele agenda a segunda, dorme e é reexecutado outra vez. Por isso o
+  orquestrador precisa ser determinístico: um relógio, um aleatório ou um GUID lido direto dá outro valor no
+  replay, e o I/O vai nas atividades, que podem rodar mais de uma vez e precisam ser idempotentes.
+participantes:
+  - { id: orq, rotulo: "orquestrador", papel: destaque, icone: servico }
+  - { id: hist, rotulo: "histórico", icone: banco }
+  - { id: a, rotulo: "atividade: débito", icone: servico }
+  - { id: b, rotulo: "atividade: crédito", icone: servico }
+mensagens:
+  - { de: orq, para: a, rotulo: "agenda o débito", tipo: async, nota: "e dorme" }
+  - { de: a, para: hist, rotulo: "resultado do débito" }
+  - { de: hist, para: orq, rotulo: "acorda: replay do início" }
+  - { de: orq, para: orq, rotulo: "o débito de novo?", nota: "não: o histórico devolve o resultado" }
+  - { de: orq, para: b, rotulo: "agenda o crédito", tipo: async }
+  - { de: b, para: hist, rotulo: "resultado do crédito" }
+  - { de: hist, para: orq, rotulo: "replay do início, de novo" }
+  - { de: orq, para: orq, rotulo: "Instant.now() direto", nota: "outro valor no replay: use o do contexto" }
+animacao:
+  - legenda: "O orquestrador agenda a atividade de débito e dorme"
+    ate: 1
+  - legenda: "O resultado vai para o histórico, e o orquestrador é reexecutado do início"
+    ate: 3
+  - legenda: "No replay, o débito não roda de novo: o histórico devolve o resultado"
+    ate: 4
+  - legenda: "Ele agenda o crédito e, com o resultado, é reexecutado do início outra vez"
+    ate: 7
+  - legenda: "Um relógio lido direto dá outro valor no replay: o orquestrador precisa ser determinístico"
+    ate: 8

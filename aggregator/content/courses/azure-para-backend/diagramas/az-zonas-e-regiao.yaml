@@ -1,0 +1,40 @@
+id: az-zonas-e-regiao
+tipo: topologia
+titulo: "Zone-redundant absorve a queda de uma zona; o par do Brazil South fica fora do país"
+descricao: >
+  No Brazil South, o Container Apps zone-redundant tem réplicas nas três zonas, atrás do Front Door global,
+  e o Postgres tem HA zone-redundant, com o primário numa zona e a standby síncrona em outra. A zona 1 cai:
+  a réplica dela e o primário caem juntos. A standby assume em 60 a 120 segundos, sem perda, e a sonda do
+  Front Door tira a origem doente sem esperar DNS. O par do Brazil South é o South Central US, fora da
+  geografia Brasil: o backup geográfico vai para lá, e isso pede uma ADR de residência.
+grupos:
+  - { id: br, rotulo: "Brazil South", col: 1, row: 1, cols: 3, rows: 2 }
+nos:
+  - { id: fd, rotulo: "Front Door", col: 2, row: 0, icone: gateway }
+  - { id: a1, rotulo: "réplica zona 1", grupo: br, col: 1, row: 1, icone: servico }
+  - { id: a2, rotulo: "réplica zona 2", grupo: br, col: 2, row: 1, icone: servico }
+  - { id: a3, rotulo: "réplica zona 3", grupo: br, col: 3, row: 1, icone: servico }
+  - { id: pg, rotulo: "Postgres zona 1", grupo: br, col: 1, row: 2, icone: banco }
+  - { id: pgs, rotulo: "standby zona 2", grupo: br, col: 2, row: 2, icone: banco }
+  - { id: scus, rotulo: "South Central US", col: 0, row: 2, papel: externo, icone: plataforma }
+arestas:
+  - { de: fd, para: a1 }
+  - { de: fd, para: a2 }
+  - { de: fd, para: a3 }
+  - { de: pg, para: pgs, rotulo: "síncrona" }
+  - { de: pg, para: scus, rotulo: "backup geo", estilo: tracejada }
+animacao:
+  - legenda: "Brazil South com três zonas, e o Front Door global na entrada"
+  - legenda: "O Front Door distribui entre as réplicas das três zonas"
+    estados: { a1: ativo, a2: ativo, a3: ativo }
+    fluxos: [ { de: fd, para: a1 }, { de: fd, para: a2 }, { de: fd, para: a3 } ]
+  - legenda: "A zona 1 cai: a réplica dela e o primário do Postgres caem juntos"
+    estados: { a1: falha, pg: falha }
+  - legenda: "A standby síncrona da zona 2 assume em 60 a 120 s, sem perda"
+    estados: { pgs: destaque }
+    rotulos: { pgs: "primário zona 2" }
+  - legenda: "A sonda de saúde do Front Door tira a origem doente sem esperar DNS"
+    fluxos: [ { de: fd, para: a2 }, { de: fd, para: a3 } ]
+  - legenda: "O par do Brazil South é o South Central US: o backup geográfico sai do país"
+    estados: { scus: destaque }
+    fluxos: [ { de: pg, para: scus } ]

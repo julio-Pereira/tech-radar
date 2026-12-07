@@ -1,0 +1,31 @@
+id: az-escopos
+tipo: topologia
+titulo: "A árvore de escopos: política e papel atribuídos num nó herdam para baixo"
+descricao: >
+  O tenant do Entra ID é o diretório, compartilhado por todas as assinaturas dele. Abaixo da raiz, os
+  management groups separam a plataforma, com as assinaturas de identidade, gerenciamento e conectividade,
+  das landing zones de aplicação, uma assinatura por carga de trabalho e ambiente. A assinatura é a unidade
+  de custo e de cota, e o resource group é a unidade de ciclo de vida. A iniciativa de Azure Policy e a
+  atribuição de papel ficam no management group de cima e herdam para tudo abaixo; uma assinatura criada
+  fora da árvore nasce sem guardrail.
+grupos:
+  - { id: subs, rotulo: "assinaturas", col: 3, row: 0, cols: 1, rows: 2 }
+nos:
+  - { id: tenant, rotulo: "tenant Entra ID", col: 0, row: 0, icone: identidade }
+  - { id: raiz, rotulo: "management group raiz", col: 1, row: 0, papel: destaque, icone: plataforma }
+  - { id: guard, rotulo: "Policy e papéis", col: 1, row: 1, icone: identidade }
+  - { id: plat, rotulo: "MG plataforma", col: 2, row: 0, icone: plataforma }
+  - { id: prod, rotulo: "MG producao", col: 2, row: 1, icone: plataforma }
+  - { id: con, rotulo: "conectividade (hub)", grupo: subs, col: 3, row: 0, icone: plataforma }
+  - { id: pix, rotulo: "pix-gateway prod", grupo: subs, col: 3, row: 1, icone: plataforma }
+  - { id: rg, rotulo: "resource group", col: 3, row: 2, icone: plataforma }
+  - { id: rec, rotulo: "fila do Service Bus", col: 2, row: 2, icone: fila }
+arestas:
+  - { de: tenant, para: raiz }
+  - { de: guard, para: raiz, rotulo: "atribuídos aqui" }
+  - { de: raiz, para: plat }
+  - { de: raiz, para: prod, rotulo: "herda" }
+  - { de: plat, para: con }
+  - { de: prod, para: pix }
+  - { de: pix, para: rg }
+  - { de: rg, para: rec }

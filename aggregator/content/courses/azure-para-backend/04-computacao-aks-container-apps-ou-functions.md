@@ -97,6 +97,10 @@ A varredura e a assinatura de imagem estão na esteira de `entrega-continua-e-de
 
 A escolha vai numa ADR, com o custo de operar ao lado do custo de rodar.
 
+```diagrama
+az-computacao-decisao
+```
+
 ## Na AWS → no Azure
 
 | Na AWS | No Azure | O que muda de verdade |

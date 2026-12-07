@@ -89,6 +89,10 @@ Três pontos que derrubam projetos:
 - ***Split-brain*.** O mesmo nome responde um IP dentro e outro fora. Funciona, e engana: quem testa do
   *notebook* vê o IP público e acha que está tudo certo.
 
+```diagrama
+az-private-endpoint-dns
+```
+
 ## Topologia
 
 O ***hub-spoke*** é o padrão: o *hub* tem o Firewall, o Private Resolver, as zonas privadas e o *gateway* da

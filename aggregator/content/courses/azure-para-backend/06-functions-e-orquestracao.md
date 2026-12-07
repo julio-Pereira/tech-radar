@@ -88,6 +88,10 @@ que já aconteceu. Por isso ele **precisa ser determinístico**. Conferido em 12
 - nada de I/O no orquestrador: a chamada HTTP, o banco e a fila vão nas **atividades**;
 - as atividades podem rodar mais de uma vez e precisam ser **idempotentes**.
 
+```diagrama
+az-durable-replay
+```
+
 **Durable × Logic Apps.** O Durable é código, testável e versionado com o serviço. O Logic Apps é um *workflow*
 visual com centenas de conectores prontos, bom para integração com SaaS e para quem não é desenvolvedor. Para o
 processo central de um ledger, o Durable.

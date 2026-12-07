@@ -1,0 +1,23 @@
+id: az-envelope-key-vault
+tipo: sequencia
+titulo: "Envelope com o Key Vault: a chave de dados sai embrulhada, e a CMK revogada dá 403"
+descricao: >
+  O ledger-core gera uma chave de dados local e cifra o arquivo de conciliação com AES-GCM, com um AAD que diz
+  o serviço e o arquivo. Ele embrulha a chave de dados com a chave mestra do Key Vault, com wrapKey, descarta a
+  chave em claro e guarda o arquivo cifrado com a chave embrulhada ao lado. Para ler, desembrulha com
+  unwrapKey, que só funciona com o papel no vault, e abre com o mesmo AAD. No storage cifrado com CMK, a chave
+  revogada faz o storage responder 403: o dado continua cifrado e intacto, mas inacessível.
+participantes:
+  - { id: lc, rotulo: "ledger-core", icone: servico }
+  - { id: kv, rotulo: "Key Vault", papel: destaque, icone: identidade, conceito: azure-key-vault }
+  - { id: st, rotulo: "storage", icone: arquivo }
+mensagens:
+  - { de: lc, para: lc, rotulo: "chave de dados local", nota: "AES-GCM, com AAD: serviço e arquivo" }
+  - { de: lc, para: kv, rotulo: "wrapKey(chave de dados)" }
+  - { de: kv, para: lc, rotulo: "chave embrulhada", tipo: reply }
+  - { de: lc, para: lc, rotulo: "descarta a chave em claro" }
+  - { de: lc, para: st, rotulo: "arquivo + chave embrulhada" }
+  - { de: lc, para: kv, rotulo: "unwrapKey", nota: "só com o papel no vault" }
+  - { de: kv, para: lc, rotulo: "chave de dados", tipo: reply, nota: "abre só com o mesmo AAD" }
+  - { de: lc, para: st, rotulo: "lê, com a CMK revogada" }
+  - { de: st, para: lc, rotulo: "403", tipo: reply, nota: "o dado fica intacto, mas inacessível" }

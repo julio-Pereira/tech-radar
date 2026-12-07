@@ -1,0 +1,32 @@
+id: az-private-endpoint-dns
+tipo: sequencia
+titulo: "Private Endpoint: quem resolve o nome privatelink decide o IP"
+descricao: >
+  O ledger-core resolve o nome do Cosmos DB, cosmos-ledger.documents.azure.com, que tem um CNAME para o nome
+  privatelink. A VNet dele está vinculada à zona DNS privada privatelink.documents.azure.com, que devolve o IP
+  privado do Private Endpoint, e a conexão fica na rede privada. Um serviço num spoke só com peering resolve
+  o mesmo nome sem o vínculo e recebe o IP público: o peering não compartilha o vínculo da zona. O mesmo nome
+  com dois IPs é o split-brain, que engana quem testa do notebook.
+participantes:
+  - { id: lc, rotulo: "ledger-core (VNet)", icone: servico }
+  - { id: dns, rotulo: "Azure DNS", icone: rede }
+  - { id: zona, rotulo: "zona privatelink", papel: destaque, icone: rede, conceito: private-endpoint }
+  - { id: cosmos, rotulo: "cosmos-ledger", icone: banco }
+  - { id: spoke, rotulo: "spoke sem vínculo", papel: externo, icone: servico }
+mensagens:
+  - { de: lc, para: dns, rotulo: "resolve cosmos-ledger" }
+  - { de: dns, para: lc, rotulo: "CNAME privatelink", tipo: reply }
+  - { de: dns, para: zona, rotulo: "VNet vinculada à zona" }
+  - { de: zona, para: lc, rotulo: "IP privado do PE", tipo: reply }
+  - { de: lc, para: cosmos, rotulo: "conecta pelo IP privado" }
+  - { de: spoke, para: dns, rotulo: "resolve cosmos-ledger", nota: "só peering com o hub, sem vínculo à zona" }
+  - { de: dns, para: spoke, rotulo: "IP público", tipo: reply, nota: "o peering não compartilha o vínculo" }
+animacao:
+  - legenda: "O nome do serviço não muda: ele tem um CNAME para o nome privatelink"
+    ate: 2
+  - legenda: "Da VNet vinculada à zona privada, o nome resolve para o IP privado do Private Endpoint"
+    ate: 4
+  - legenda: "A conexão vai pelo IP privado"
+    ate: 5
+  - legenda: "Do spoke só com peering, sem vínculo, o mesmo nome resolve para o IP público"
+    ate: 7

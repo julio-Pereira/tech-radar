@@ -9,6 +9,8 @@ lang: pt-BR
 # a soma dos estimatedMinutes: 655 x 2 / 60 = 21,8 -> 22.
 estimatedHours: 22
 glossary: GLOSSARIO.md
+# Catraca do retrofit de visuais (PLANO-retrofit-visuais §3): todo nó/participante com ícone e todo estado com natureza, ou o build falha. Só entra, nunca sai.
+cobertura_completa: true
 sources:
   - { title: "Azure Well-Architected Framework", url: https://learn.microsoft.com/azure/well-architected/ }
   - { title: "Cloud Adoption Framework — Azure landing zones", url: https://learn.microsoft.com/azure/cloud-adoption-framework/ready/landing-zone/ }

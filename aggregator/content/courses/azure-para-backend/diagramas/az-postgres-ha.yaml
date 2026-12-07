@@ -1,0 +1,36 @@
+id: az-postgres-ha
+tipo: sequencia
+titulo: "Postgres Flexible Server com HA zone-redundant: a standby assume, e o pool refaz a conexão"
+descricao: >
+  O ledger-core fala com o Postgres pelo PgBouncer embutido, na porta 6432. Com HA zone-redundant, a standby
+  fica em outra zona e é síncrona: o commit é confirmado com ela. A zona do primário cai, e a standby é
+  promovida em 60 a 120 segundos, sem perda de dado. O PgBouncer também reinicia, e as conexões abertas
+  quebram. O pool da aplicação precisa se recuperar sozinho: medido em aws-para-backend/07, foram 4 falhas sem
+  verificação de conexão, 1 com ela, e nenhuma transação confirmada perdida.
+participantes:
+  - { id: lc, rotulo: "ledger-core (pool)", icone: servico }
+  - { id: pgb, rotulo: "PgBouncer :6432", icone: gateway }
+  - { id: prim, rotulo: "primário (zona 1)", icone: banco }
+  - { id: stby, rotulo: "standby (zona 2)", papel: destaque, icone: banco }
+mensagens:
+  - { de: lc, para: pgb, rotulo: "transação" }
+  - { de: pgb, para: prim, rotulo: "commit" }
+  - { de: prim, para: stby, rotulo: "replicação síncrona", nota: "o commit é confirmado com a standby" }
+  - { de: prim, para: prim, rotulo: "a zona 1 cai" }
+  - { de: stby, para: stby, rotulo: "promovida", nota: "60 a 120 s, sem perda de dado" }
+  - { de: pgb, para: pgb, rotulo: "PgBouncer reinicia" }
+  - { de: lc, para: pgb, rotulo: "conexão velha", nota: "falha: a conexão precisa ser refeita" }
+  - { de: lc, para: lc, rotulo: "pool valida e reconecta", nota: "sem verificação, 4 falhas; com, 1" }
+  - { de: lc, para: pgb, rotulo: "transação" }
+  - { de: pgb, para: stby, rotulo: "commit no novo primário" }
+animacao:
+  - legenda: "O commit passa pelo PgBouncer e é confirmado com a standby síncrona, em outra zona"
+    ate: 3
+  - legenda: "A zona do primário cai, e a standby é promovida em 60 a 120 s, sem perda"
+    ate: 5
+  - legenda: "O PgBouncer também reinicia, e a conexão velha falha"
+    ate: 7
+  - legenda: "O pool valida a conexão e reconecta sozinho"
+    ate: 8
+  - legenda: "A transação seguinte vai para o novo primário"
+    ate: 10

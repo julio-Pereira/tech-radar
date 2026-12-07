@@ -105,6 +105,10 @@ Para o dado que a aplicação cifra antes de gravar (o arquivo de conciliação 
 O AAD errado não abre: o arquivo cifrado para a conciliação não abre no contexto de outro serviço, mesmo com a chave
 certa.
 
+```diagrama
+az-envelope-key-vault
+```
+
 **Segredos em execução.** O segredo é lido do Key Vault em tempo de execução. No Container Apps e no Functions, as
 ***Key Vault references*** trazem o segredo pela identidade do app, sem ele aparecer no código nem na imagem. O
 **App Configuration** guarda a configuração que não é segredo, com referência ao Key Vault para o que é. O ciclo de

@@ -1,0 +1,23 @@
+id: az-controle-e-dados
+tipo: sequencia
+titulo: "O Owner não lê o blob pelo RBAC, mas lista as chaves e lê por fora dele"
+descricao: >
+  O Owner da assinatura recebe o token do Entra ID e tenta ler um blob pelo RBAC de dados: recebe 403,
+  porque o papel não tem DataActions. Mas o papel tem a ação listkeys no plano de controle, o Azure Resource
+  Manager, que devolve as chaves da conta de storage. Com a chave, ele lê o blob pela autorização Shared
+  Key, por fora do RBAC; o portal faz isso sozinho. Com a shared key ligada, o papel de controle é, na
+  prática, papel de dados, e é por isso que o marco 08 a desliga.
+participantes:
+  - { id: owner, rotulo: "Owner da assinatura", icone: pessoa }
+  - { id: entra, rotulo: "Entra ID", icone: identidade }
+  - { id: arm, rotulo: "ARM (controle)", icone: plataforma }
+  - { id: st, rotulo: "storage (dados)", papel: destaque, icone: arquivo }
+mensagens:
+  - { de: owner, para: entra, rotulo: "login" }
+  - { de: entra, para: owner, rotulo: "token", tipo: reply }
+  - { de: owner, para: st, rotulo: "GET blob (RBAC)", nota: "o Owner não tem DataActions" }
+  - { de: st, para: owner, rotulo: "403", tipo: reply }
+  - { de: owner, para: arm, rotulo: "listkeys/action", nota: "Actions: plano de controle" }
+  - { de: arm, para: owner, rotulo: "chaves da conta", tipo: reply }
+  - { de: owner, para: st, rotulo: "GET blob (Shared Key)", nota: "por fora do RBAC" }
+  - { de: st, para: owner, rotulo: "200: o blob", tipo: reply, nota: "por isso o marco 08 desliga a shared key" }
