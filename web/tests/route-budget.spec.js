@@ -32,7 +32,12 @@ const WEB = path.join(__dirname, '..');
 // Pós-retrofit).
 const ROTAS = [
   { nome: 'início', url: '/#/', medido: { codigo: 79165, player: 2053, dados: 175 } },
-  { nome: 'trilha sem diagrama', url: '/#/learn/kotlin-backend', medido: { codigo: 79165, player: 2053, dados: 70800 } },
+  // 07 dez 2026 (diagramas nas trilhas novas, PLANO §3): kotlin-backend ganhou
+  // diagramas, e "trilha sem diagrama" deixou de existir no catálogo. A rota
+  // passa a ser um marco sem diagrama aberto (kotlin-para-quem-vem-de-java),
+  // numa trilha que tem diagramas noutros marcos: abrir o marco não pode
+  // baixar nenhum módulo de diagrama. Nenhum teto de código sobe.
+  { nome: 'marco sem diagrama', url: '/#/learn/kotlin-backend', marco: 'kotlin-para-quem-vem-de-java', semDiagrama: true, semModulosDeDiagrama: true, medido: { codigo: 79165, player: 2053, dados: 70800 } },
   // 06 dez 2026: a course with every kind of figure, opened with no milestone
   // expanded, downloads no diagram module. diagram-svg.js (2053 B) is the
   // shared SVG helper that the minimap, the paths and the capstone import
@@ -75,8 +80,13 @@ for (const r of ROTAS) {
     await page.waitForLoadState('networkidle');
     if (r.marco) {
       await page.locator(`.timeline-node[data-id="${r.marco}"] .node-toggle`).click();
+      if (r.semDiagrama) {
+        // The milestone opens (its prose is hydrated) and has no figure.
+        await expect(page.locator(`.timeline-node[data-id="${r.marco}"] .milestone-body`)).toBeVisible();
+        await expect(page.locator(`.timeline-node[data-id="${r.marco}"] figure[data-diagrama], .timeline-node[data-id="${r.marco}"] figure[data-walkthrough]`)).toHaveCount(0);
+      }
       const figs = page.locator(`.timeline-node[data-id="${r.marco}"] figure[data-diagrama], .timeline-node[data-id="${r.marco}"] figure[data-walkthrough]`);
-      await expect(figs.first()).toBeVisible();
+      if (!r.semDiagrama) await expect(figs.first()).toBeVisible();
       // Every figure ready: lazy ones render once scrolled into view.
       for (let n = 0; n < (await figs.count()); n++) {
         await figs.nth(n).scrollIntoViewIfNeeded();

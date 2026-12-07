@@ -1,0 +1,27 @@
+id: kt-tipo-plataforma
+tipo: fluxo
+titulo: "O tipo de plataforma: o null do Java entra no Kotlin por onde ninguém anotou"
+descricao: >
+  O método Java sem anotação de nulidade chega ao Kotlin como tipo de plataforma, String!, que o compilador
+  deixa usar como String ou como String?, por sua conta. Atribuído a String, o null que o AssinadorLegado
+  devolve vira NullPointerException na própria atribuição. Com JSpecify no lado Java, o Kotlin vê String?, e a
+  mesma linha deixa de compilar até alguém tratar o nulo. A biblioteca de terceiros que não dá para anotar
+  entra por um adaptador que declara String?, com um teste do caso nulo.
+passos:
+  - { id: java, rotulo: "Java sem anotação", col: 0, row: 0 }
+  - { id: plat, rotulo: "tipo String!", col: 1, row: 0, papel: destaque }
+  - { id: atrib, rotulo: "val: String", col: 2, row: 0 }
+  - { id: npe, rotulo: "NPE na atribuição", col: 3, row: 0 }
+  - { id: jspec, rotulo: "Java com JSpecify", col: 0, row: 1 }
+  - { id: nulo, rotulo: "tipo String?", col: 1, row: 1 }
+  - { id: trata, rotulo: "trata o null", col: 2, row: 1 }
+  - { id: lib, rotulo: "lib sem anotação", col: 0, row: 2 }
+  - { id: adapt, rotulo: "adaptador: String?", col: 1, row: 2 }
+arestas:
+  - { de: java, para: plat }
+  - { de: plat, para: atrib }
+  - { de: atrib, para: npe, rotulo: "veio null", tipo: falha }
+  - { de: jspec, para: nulo, rotulo: "@Nullable" }
+  - { de: nulo, para: trata }
+  - { de: lib, para: adapt }
+  - { de: adapt, para: trata }

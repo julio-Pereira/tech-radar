@@ -1,0 +1,22 @@
+id: kt-estados-sealed
+tipo: estados
+titulo: "A máquina de estados do pagamento como sealed interface, sem else"
+descricao: >
+  O estado do pagamento é uma sealed interface: Criado é um data object, sem dados, e os demais são data
+  classes com os campos de cada um, como o e2eId do Autorizado e o motivo do Rejeitado. A função aplicar tem um
+  when por estado e um por evento, sem else, então cada transição inválida é escrita como inválida. Acrescentar
+  um estado, como Cancelado, faz cada when parar de compilar até que alguém decida o que ele faz em cada
+  ponto. O else é o que desliga essa proteção.
+estados:
+  - { id: criado, rotulo: "Criado", col: 0, row: 0, natureza: neutro }
+  - { id: autorizado, rotulo: "Autorizado(e2eId)", col: 1, row: 0, natureza: neutro }
+  - { id: liquidado, rotulo: "Liquidado(e2eId, em)", col: 2, row: 0, natureza: sucesso }
+  - { id: estornado, rotulo: "Estornado(motivo)", col: 2, row: 1, natureza: falha }
+  - { id: rejeitado, rotulo: "Rejeitado(motivo)", col: 0, row: 1, natureza: falha }
+inicial: criado
+finais: [liquidado, estornado, rejeitado]
+transicoes:
+  - { de: criado, para: autorizado, evento: "Autorizar" }
+  - { de: criado, para: rejeitado, evento: "Rejeitar" }
+  - { de: autorizado, para: liquidado, evento: "Liquidar" }
+  - { de: liquidado, para: estornado, evento: "Estornar" }

@@ -55,6 +55,10 @@ virtual:
 - o ledger falha (50 ms depois do início da consulta), e as duas opcionais são canceladas no mesmo
   instante.
 
+```diagrama
+kt-escopo-e-filhas
+```
+
 ## `CancellationException`: a exceção que precisa passar
 
 O cancelamento é **cooperativo**. Cancelar um `Job` marca o pedido, e a coroutine só para quando chega

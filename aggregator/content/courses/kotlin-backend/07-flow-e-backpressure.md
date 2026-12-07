@@ -48,6 +48,10 @@ espera uma pausa antes de emitir, para eventos em rajada.
 `flatMapMerge(concurrency = 8) { ... }` processa até 8 *flows* internos ao mesmo tempo. É o `flatMap`
 com limite do Reactor, com a mesma consequência: a ordem de saída deixa de ser a de entrada.
 
+```diagrama
+kt-flow-backpressure
+```
+
 ## Frio × quente: `SharedFlow` e `StateFlow`
 
 Um fluxo **quente** existe independente de quem coleta:

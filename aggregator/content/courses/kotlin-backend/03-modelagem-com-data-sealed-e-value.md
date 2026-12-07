@@ -91,6 +91,10 @@ Acrescentar `data object Cancelado : Estado` faz cada `when` sem `else` parar de
 `'when' expression must be exhaustive. Add the 'Cancelado' branch or an 'else' branch`. O `else` é o
 que desliga essa proteção, e por isso a máquina de estados não tem nenhum.
 
+```diagrama
+kt-estados-sealed
+```
+
 **`enum` × `sealed`.** `enum class` é a escolha quando cada alternativa é uma constante sem dados
 próprios, com `entries` para iterar e `valueOf` para ler de texto. Assim que uma alternativa carrega
 dados diferentes (`Rejeitado(motivo)`, `Liquidado(e2eId, em)`), é `sealed`.

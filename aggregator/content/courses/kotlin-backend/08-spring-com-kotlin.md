@@ -128,6 +128,10 @@ Testado com o *starter* de OpenTelemetry: a linha de log escrita **depois** do `
 thread, saiu com `trace_id=f0d7e37b...`, o mesmo de antes da suspensão. Sem a propriedade, o padrão
 é `limited`, como no `spring-boot/13`.
 
+```diagrama
+kt-trace-id-suspend
+```
+
 ## Exemplo numa fintech
 
 Um time migrou um serviço de conciliação para Kotlin, com Spring MVC e JPA, e marcou o método do

@@ -1,0 +1,38 @@
+id: kt-escopo-e-filhas
+tipo: topologia
+titulo: "O escopo é dono das filhas: coroutineScope derruba as irmãs, supervisorScope não"
+descricao: >
+  O agregador do pix-status busca três fontes. O ledger é obrigatório e roda no escopo de fora, um
+  coroutineScope; o antifraude e o DICT são opcionais e rodam num supervisorScope, cada um com
+  withTimeoutOrNull. Se o antifraude falha, o supervisor segura a falha, e o status sai com antifraude nulo e as
+  outras duas fontes preenchidas. Se o ledger falha, o coroutineScope cancela as irmãs no mesmo instante e a
+  exceção sobe. O cancelamento do cliente também desce pela árvore inteira.
+nos:
+  - { id: cli, rotulo: "consulta de status", col: 1, row: 0, icone: cliente }
+  - { id: ext, rotulo: "coroutineScope", col: 1, row: 1, papel: destaque, icone: thread }
+  - { id: ledger, rotulo: "ledger (obrigatório)", col: 0, row: 2, icone: thread }
+  - { id: sup, rotulo: "supervisorScope", col: 2, row: 2, icone: thread }
+  - { id: af, rotulo: "antifraude", col: 1, row: 3, icone: thread }
+  - { id: dict, rotulo: "DICT", col: 3, row: 3, icone: thread }
+arestas:
+  - { de: cli, para: ext }
+  - { de: ext, para: ledger }
+  - { de: ext, para: sup }
+  - { de: sup, para: af }
+  - { de: sup, para: dict }
+animacao:
+  - legenda: "O ledger roda no escopo de fora; as opcionais, num supervisorScope"
+  - legenda: "As três chamadas rodam juntas, e o escopo espera todas as filhas"
+    estados: { ledger: ativo, af: ativo, dict: ativo }
+    fluxos: [ { de: ext, para: ledger }, { de: ext, para: sup }, { de: sup, para: af }, { de: sup, para: dict } ]
+  - legenda: "O antifraude falha: o supervisorScope segura a falha, e as irmãs seguem"
+    estados: { af: falha }
+  - legenda: "O status sai com antifraude = null e as outras duas fontes preenchidas"
+    estados: { cli: ativo }
+    rotulos: { af: "antifraude = null" }
+  - legenda: "Outro caso: o ledger falha, 50 ms depois do início da consulta"
+    estados: { cli: inativo, af: ativo, ledger: falha }
+    rotulos: { af: "antifraude" }
+  - legenda: "O coroutineScope cancela as opcionais no mesmo instante, e a exceção sobe"
+    estados: { ext: falha, sup: removido, af: removido, dict: removido }
+    fluxos: [ { de: ext, para: sup }, { de: sup, para: af }, { de: sup, para: dict } ]
