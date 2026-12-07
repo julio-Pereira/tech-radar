@@ -100,6 +100,10 @@ de destruição é a inversa. No `fin-iac`, essa ordem não fica na cabeça de n
 dependências entre estados, o *script* da esteira deriva a ordem topológica, e um ciclo é erro. É o mesmo
 grafo do marco 01, um nível acima.
 
+```diagrama
+tf-estados-por-fronteira
+```
+
 ## Terraform × GitOps
 
 O Terraform cuida do que está **em volta** do *cluster*: rede, contas, bancos gerenciados, o *cluster* em

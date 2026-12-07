@@ -108,6 +108,10 @@ O **`removed`** (1.7) diz que um recurso deixou de ser gerenciado por este estad
 no `moto` depois do `apply`. Sem o `removed`, apagar o bloco `resource` faz o próximo plano destruir o
 objeto.
 
+```diagrama
+tf-brownfield
+```
+
 ## Dividir um estado em dois
 
 O `moved` só funciona dentro de um estado. Para mover recursos para outro estado, a documentação oficial

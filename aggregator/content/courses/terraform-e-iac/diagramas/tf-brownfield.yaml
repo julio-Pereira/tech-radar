@@ -1,0 +1,26 @@
+id: tf-brownfield
+tipo: fluxo
+titulo: "Brownfield: descobrir, importar pelo plano, revisar o rascunho e só então refatorar"
+descricao: >
+  O terraform query lista o que existe, quando o provedor declara a listagem; no Postgres, o catálogo pg_roles
+  e pg_database faz esse papel. O bloco import passa pelo plan, e o generate-config-out escreve um rascunho da
+  configuração, cheio de padrões e às vezes inválido. Revisado, ele vira o recurso como deveria ser, e o apply
+  importa: 6 imported, e o plan seguinte com código de saída 0. Só então moved e removed refatoram sem destruir,
+  com o plano em JSON sem nenhuma ação delete.
+passos:
+  - { id: query, rotulo: "terraform query", col: 0, row: 0 }
+  - { id: imp, rotulo: "bloco import", col: 1, row: 0 }
+  - { id: ger, rotulo: "rascunho gerado", col: 2, row: 0 }
+  - { id: rev, rotulo: "revisar e limpar", col: 3, row: 0, papel: destaque }
+  - { id: apply, rotulo: "apply: imported", col: 3, row: 1 }
+  - { id: zero, rotulo: "plan: código 0", col: 3, row: 2 }
+  - { id: ref, rotulo: "moved e removed", col: 3, row: 3 }
+  - { id: recusa, rotulo: "plan recusa", col: 2, row: 1 }
+arestas:
+  - { de: query, para: imp }
+  - { de: imp, para: ger }
+  - { de: ger, para: rev }
+  - { de: rev, para: apply }
+  - { de: apply, para: zero }
+  - { de: zero, para: ref }
+  - { de: ger, para: recusa, rotulo: "sem revisão", tipo: falha }

@@ -58,6 +58,10 @@ credencial do **provedor** ainda era de escrita, e o recurso já tinha sido alte
 falha. O Terraform deixou um `errored.tfstate` local, e o estado remoto ficou para trás do mundo real.
 Leitura só no estado não impede a mudança, só impede o registro dela.
 
+```diagrama
+tf-esteira
+```
+
 ## Análise estática: quem pega o quê
 
 | Ferramenta | O que pega | Exemplo no `fin-iac` |

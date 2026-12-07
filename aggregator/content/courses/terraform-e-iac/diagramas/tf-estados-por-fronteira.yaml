@@ -1,0 +1,24 @@
+id: tf-estados-por-fronteira
+tipo: topologia
+titulo: "Estados por fronteira e por ambiente, ligados por saídas publicadas"
+descricao: >
+  O fin-iac divide o estado por fronteira, rede, dados e aplicação, e por ambiente, cada um com o seu backend e
+  o seu acesso. A ordem de apply num ambiente novo é rede, dados, aplicação, e a de destruição é a inversa:
+  um arquivo declara as dependências entre estados, e a esteira deriva a ordem topológica. A aplicação lê o
+  endpoint do banco num parâmetro do SSM publicado pelo estado de dados, não pelo terraform_remote_state, que
+  daria leitura ao estado inteiro do vizinho. Produção nunca lê o estado de outro ambiente.
+grupos:
+  - { id: prod, rotulo: "produção", col: 0, row: 0, cols: 3, rows: 1 }
+  - { id: dev, rotulo: "dev", col: 0, row: 1, cols: 3, rows: 1 }
+nos:
+  - { id: prede, rotulo: "rede", grupo: prod, col: 0, row: 0, icone: arquivo }
+  - { id: pdados, rotulo: "dados", grupo: prod, col: 1, row: 0, icone: arquivo }
+  - { id: papp, rotulo: "aplicação", grupo: prod, col: 2, row: 0, papel: destaque, icone: arquivo }
+  - { id: drede, rotulo: "rede", grupo: dev, col: 0, row: 1, icone: arquivo }
+  - { id: ddados, rotulo: "dados", grupo: dev, col: 1, row: 1, icone: arquivo }
+  - { id: dapp, rotulo: "aplicação", grupo: dev, col: 2, row: 1, icone: arquivo }
+arestas:
+  - { de: prede, para: pdados, rotulo: "1º" }
+  - { de: pdados, para: papp, rotulo: "SSM" }
+  - { de: drede, para: ddados, rotulo: "1º" }
+  - { de: ddados, para: dapp, rotulo: "SSM" }
