@@ -1,0 +1,33 @@
+id: tf-grafo-substituicao
+tipo: topologia
+titulo: "O grafo decide a ordem, e um atributo ForceNew troca o banco por um vazio"
+descricao: >
+  O grant do papel de aplicação referencia postgresql_database.ledger, e o Terraform desenha a aresta sozinho:
+  o grant espera o banco existir e sai antes dele na destruição. Mudar lc_collate, um atributo ForceNew, vira
+  destruir e criar de novo, com a ação delete e create no plano em JSON. O resultado é um banco novo e vazio.
+  O prevent_destroy faz o plan falhar antes disso, e o create_before_destroy não salva um banco de nome fixo:
+  o novo falha porque o nome já existe.
+nos:
+  - { id: prov, rotulo: "provedor postgresql", col: 0, row: 0, icone: plataforma }
+  - { id: db, rotulo: "database.ledger", col: 1, row: 0, papel: destaque, icone: banco }
+  - { id: grant, rotulo: "grant do papel app", col: 2, row: 0, icone: identidade }
+  - { id: novo, rotulo: "ledger novo, vazio", col: 1, row: 1, papel: externo, icone: banco }
+arestas:
+  - { de: prov, para: db }
+  - { de: db, para: grant, rotulo: "referência" }
+  - { de: db, para: novo, rotulo: "forces replacement", estilo: tracejada }
+animacao:
+  - legenda: "O grant referencia o banco: a aresta é implícita, e ele espera o banco existir"
+  - legenda: "Mudar lc_collate, um atributo ForceNew, força a substituição: delete e create"
+    estados: { db: destaque }
+    fluxos: [ { de: db, para: novo } ]
+  - legenda: "Sem lifecycle, a substituição destrói o velho primeiro e cria o novo depois"
+    estados: { db: removido }
+  - legenda: "O resultado é um banco novo e vazio: os dados do ledger ficaram no velho"
+    estados: { novo: novo }
+  - legenda: "Com prevent_destroy, o plan falha antes: Instance cannot be destroyed"
+    estados: { db: falha, novo: inativo }
+    rotulos: { db: "prevent_destroy" }
+  - legenda: "create_before_destroy com nome fixo também falha: o banco ledger_prod já existe"
+    estados: { db: ativo, novo: falha }
+    rotulos: { db: "database.ledger" }

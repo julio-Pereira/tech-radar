@@ -1,0 +1,34 @@
+id: tf-bloqueio
+tipo: sequencia
+titulo: "Um escritor por vez: o .tflock é uma escrita condicional no S3"
+descricao: >
+  Com use_lockfile, o backend s3 grava o objeto .tflock com If-None-Match, que falha se o objeto já existe. A
+  esteira A chega primeiro e adquire o bloqueio. A esteira B, disparada 2 segundos depois, recebe 412
+  PreconditionFailed e falha com Error acquiring the state lock, sem ler nem gravar o estado. A termina, grava o
+  estado e apaga o .tflock, e o plan seguinte sai vazio. Num armazenamento que ignore a escrita condicional,
+  não há bloqueio, e nada avisa.
+participantes:
+  - { id: a, rotulo: "esteira A", icone: job }
+  - { id: b, rotulo: "esteira B", icone: job }
+  - { id: lock, rotulo: ".tflock", papel: destaque, icone: arquivo }
+  - { id: st, rotulo: "terraform.tfstate", icone: arquivo }
+mensagens:
+  - { de: a, para: lock, rotulo: "PutObject If-None-Match: *", nota: "o objeto não existe" }
+  - { de: lock, para: a, rotulo: "200: adquiriu", tipo: reply }
+  - { de: b, para: lock, rotulo: "PutObject If-None-Match: *", nota: "2 s depois" }
+  - { de: lock, para: b, rotulo: "412 PreconditionFailed", tipo: reply }
+  - { de: b, para: b, rotulo: "falha sem o bloqueio", nota: "Error acquiring the state lock" }
+  - { de: a, para: st, rotulo: "lê, aplica, grava" }
+  - { de: a, para: lock, rotulo: "apaga: libera" }
+  - { de: b, para: st, rotulo: "de novo: plan vazio", nota: "o que A criou está no estado" }
+animacao:
+  - legenda: "A esteira A grava o .tflock com escrita condicional e adquire o bloqueio"
+    ate: 2
+  - legenda: "A esteira B tenta 2 s depois: o objeto existe, e o S3 responde 412"
+    ate: 4
+  - legenda: "B falha sem ler nem gravar o estado: nada é sobrescrito"
+    ate: 5
+  - legenda: "A aplica, grava o estado e libera o bloqueio"
+    ate: 7
+  - legenda: "Rodada de novo, B vê o que A criou, e o plan sai vazio"
+    ate: 8

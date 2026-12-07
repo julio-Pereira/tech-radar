@@ -79,6 +79,10 @@ A disponibilidade é por provedor e por recurso, e precisa ser conferida no regi
 `aws_secretsmanager_random_password` e `aws_ssm_parameter`. O `postgresql` 1.27.0 não tem nenhum
 recurso efêmero, mas tem o `password_wo` no `postgresql_role`.
 
+```diagrama
+tf-onde-o-segredo-aparece
+```
+
 ## Melhor ainda: o Terraform nem ver o segredo
 
 O argumento *write-only* tira o segredo do estado. Há um passo além: o segredo não passar pelo Terraform.

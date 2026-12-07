@@ -46,6 +46,10 @@ existe, a mensagem é `Already locked for workspace creation: default`. No `s3` 
 título é o mesmo, e a mensagem mostra a causa: o `PutObject` condicional do arquivo `.tflock` voltou com
 `412 PreconditionFailed`. Nos dois casos, o primeiro `apply` terminou, e o `plan` seguinte saiu vazio.
 
+```diagrama
+tf-bloqueio
+```
+
 ### O bloqueio nativo do S3
 
 Até a 1.10, o *backend* `s3` só bloqueava com uma tabela DynamoDB. A 1.10 trouxe o bloqueio nativo, e a

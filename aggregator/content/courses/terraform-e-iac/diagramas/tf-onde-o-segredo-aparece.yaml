@@ -1,0 +1,24 @@
+id: tf-onde-o-segredo-aparece
+tipo: topologia
+titulo: "Onde o segredo aparece: sensitive esconde da tela, efêmero e write-only tiram do estado"
+descricao: >
+  A senha do papel ledger_app mora no Secrets Manager e é lida por um recurso efêmero, que existe só durante a
+  execução. O apply a entrega ao Postgres pelo argumento write-only password_wo, e o estado guarda só a
+  password_wo_version; trocar a versão reenvia a senha. A variável com sensitive é outra história: ela some da
+  saída do plan, mas o estado e o plano salvo com -out guardam o valor em texto claro. Passada por -var, a senha
+  ainda aparece no log do TF_LOG=TRACE.
+nos:
+  - { id: cofre, rotulo: "Secrets Manager", col: 0, row: 0, icone: identidade, conceito: aws-secrets-manager }
+  - { id: apply, rotulo: "terraform apply", col: 1, row: 0, papel: destaque, icone: job }
+  - { id: pg, rotulo: "papel ledger_app", col: 2, row: 0, icone: banco, conceito: argumento-write-only }
+  - { id: st, rotulo: "estado", col: 1, row: 1, icone: arquivo }
+  - { id: var, rotulo: "var sensitive", col: 0, row: 2, icone: arquivo }
+  - { id: plano, rotulo: "plano salvo (-out)", col: 1, row: 2, icone: arquivo }
+  - { id: log, rotulo: "TF_LOG=TRACE", col: 0, row: 1, icone: telemetria }
+arestas:
+  - { de: cofre, para: apply, rotulo: "efêmero" }
+  - { de: apply, para: pg, rotulo: "password_wo" }
+  - { de: apply, para: st, rotulo: "só a versão" }
+  - { de: var, para: st, rotulo: "texto claro", estilo: tracejada }
+  - { de: var, para: plano, estilo: tracejada }
+  - { de: var, para: log, rotulo: "-var", estilo: tracejada }

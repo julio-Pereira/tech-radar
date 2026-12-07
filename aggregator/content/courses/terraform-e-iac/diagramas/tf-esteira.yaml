@@ -1,0 +1,38 @@
+id: tf-esteira
+tipo: sequencia
+titulo: "A esteira da IaC: o apply executa o plano revisado, e só ele"
+descricao: >
+  No PR, o job de plan, com um papel de leitura vindo por OIDC, gera o plano e o salva com -out. O Conftest
+  avalia o plano em JSON contra as regras do negócio, e o resumo vai para o PR, com o hash do arquivo. O revisor
+  aprova, e no merge o job de apply, com o papel de escrita, confere o hash e aplica o mesmo plano salvo. Se
+  outro apply mudou o estado no meio, o Terraform recusa com Saved plan is stale, e a esteira refaz o plano. Um
+  job agendado procura drift com plan -refresh-only.
+participantes:
+  - { id: plan, rotulo: "job plan (leitura)", icone: job }
+  - { id: conf, rotulo: "Conftest", icone: servico }
+  - { id: rev, rotulo: "revisor", icone: pessoa }
+  - { id: apply, rotulo: "job apply (escrita)", papel: destaque, icone: job }
+  - { id: st, rotulo: "estado", icone: arquivo }
+mensagens:
+  - { de: plan, para: st, rotulo: "plan -out", nota: "papel de leitura, por OIDC" }
+  - { de: plan, para: conf, rotulo: "plano em JSON" }
+  - { de: conf, para: plan, rotulo: "owner, delete, mínimos", tipo: reply }
+  - { de: plan, para: rev, rotulo: "resumo no PR + hash" }
+  - { de: rev, para: apply, rotulo: "aprova; merge" }
+  - { de: apply, para: apply, rotulo: "confere o hash" }
+  - { de: apply, para: st, rotulo: "apply do plano salvo", nota: "só o revisado é executado" }
+  - { de: st, para: apply, rotulo: "Saved plan is stale", tipo: reply, nota: "outro apply veio antes: refazer e revisar" }
+  - { de: plan, para: st, rotulo: "plan -refresh-only", nota: "agendado; saída 2 = mudou fora do Terraform" }
+animacao:
+  - legenda: "No PR, o job de plan, com papel de leitura por OIDC, salva o plano com -out"
+    ate: 1
+  - legenda: "O Conftest avalia o plano em JSON contra as regras do negócio"
+    ate: 3
+  - legenda: "O resumo vai para o PR com o hash do arquivo, e o revisor aprova"
+    ate: 5
+  - legenda: "No merge, o job de apply confere o hash e aplica o mesmo plano salvo"
+    ate: 7
+  - legenda: "Se outro apply mudou o estado no meio, o plano salvo é recusado"
+    ate: 8
+  - legenda: "Um job agendado procura drift: saída 2 abre um alerta para uma pessoa decidir"
+    ate: 9

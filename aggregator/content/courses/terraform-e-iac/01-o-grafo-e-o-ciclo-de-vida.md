@@ -61,6 +61,10 @@ Saída real, com o provedor `postgresql` 1.27.0. A pessoa queria só mudar a ord
 resultado é um banco novo e vazio. No plano em JSON, a ação aparece como `["delete", "create"]`, e é
 isso que uma política pode pegar sem depender de alguém ler a linha.
 
+```diagrama
+tf-grafo-substituicao
+```
+
 ## O bloco `lifecycle`
 
 O `lifecycle` muda como o Terraform trata a troca de um recurso:
