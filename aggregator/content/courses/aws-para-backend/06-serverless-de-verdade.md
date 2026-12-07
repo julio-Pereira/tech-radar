@@ -90,6 +90,10 @@ A documentação manda a concorrência reservada ser **pelo menos a soma** das c
 fontes SQS, ou o Lambda passa a estrangular mensagens. O número certo sai do dimensionamento de
 `concorrencia-e-recursos/07`: quantas conexões o banco aguenta, menos as de quem mais usa.
 
+```diagrama
+aws-lambda-concorrencia
+```
+
 ## Processo longo e observabilidade
 
 Uma cadeia de funções que se chamam umas às outras perde o estado no meio e soma os *timeouts*. Para um

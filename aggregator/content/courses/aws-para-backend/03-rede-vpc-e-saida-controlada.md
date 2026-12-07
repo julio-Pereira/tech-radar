@@ -91,6 +91,10 @@ conferidos na documentação:
   foi mesmo resolvido para aquele domínio, com o bloqueio de DNS alternativo (a porta 53 para fora e
   DoH/DoT).
 
+```diagrama
+aws-vpc-saida
+```
+
 **Transit Gateway × *peering*.** O *VPC peering* liga duas VPCs, sem transitividade. Ele é barato e simples
 para poucos pares. O **Transit Gateway** é um roteador central, com tabelas de rota e segmentação, e é o
 que permite a saída centralizada e a inspeção. Com mais de três ou quatro VPCs, ou com qualquer exigência

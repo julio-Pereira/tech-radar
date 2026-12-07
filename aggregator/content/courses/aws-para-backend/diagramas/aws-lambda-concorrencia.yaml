@@ -1,0 +1,20 @@
+id: aws-lambda-concorrencia
+tipo: topologia
+titulo: "Lambda contra o banco: três tetos entre a fila e o Postgres"
+descricao: >
+  Cada ambiente do Lambda atende um evento por vez, então mil eventos viram até mil ambientes, e cada um com
+  conexão própria derruba o Postgres. No laboratório, 200 instâncias conectando direto num banco com
+  max_connections 100 tiveram 100 conexões recusadas; passando por um limite de 20, nenhuma. Os três tetos da
+  AWS ficam no caminho: a concorrência máxima do event source mapping do SQS, a concorrência reservada da
+  função, pelo menos a soma das fontes, e o RDS Proxy, que mantém o pool de conexões até o banco.
+nos:
+  - { id: sqs, rotulo: "fila SQS", col: 0, row: 0, icone: fila }
+  - { id: esm, rotulo: "event source mapping", col: 1, row: 0, icone: plataforma }
+  - { id: fn, rotulo: "função do lote", col: 2, row: 0, papel: destaque, icone: servico }
+  - { id: proxy, rotulo: "RDS Proxy (pool)", col: 2, row: 1, icone: gateway }
+  - { id: pg, rotulo: "Postgres", col: 1, row: 1, icone: banco }
+arestas:
+  - { de: sqs, para: esm, rotulo: "polling" }
+  - { de: esm, para: fn, rotulo: "máx. 2 a 1.000" }
+  - { de: fn, para: proxy, rotulo: "reservada ≥ soma" }
+  - { de: proxy, para: pg, rotulo: "pool limitado" }

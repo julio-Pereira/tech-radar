@@ -39,6 +39,10 @@ honesta: depende do time, da carga e do controle que o serviço precisa. Nunca d
 **EC2 ainda é a resposta** quando o *software* exige a máquina (um banco de terceiros, licença por núcleo,
 acesso a *hardware*), ou quando o custo de uma frota grande e estável pesa mais que a operação.
 
+```diagrama
+aws-computacao-decisao
+```
+
 ## ECS com Fargate
 
 O ECS é o orquestrador de contêineres da AWS, sem Kubernetes. A unidade é a **tarefa**, descrita por uma

@@ -1,0 +1,35 @@
+id: aws-kms-envelope
+tipo: sequencia
+titulo: "Criptografia envelope com o KMS: a chave mestra nunca sai, e o contexto amarra o uso"
+descricao: >
+  O ledger-core pede GenerateDataKey ao KMS, com o contexto servico=ledger-core, e recebe a chave de dados em
+  claro e cifrada. Cifra o objeto localmente com AES-GCM, descarta a chave em claro e guarda no S3 o objeto
+  cifrado com a chave de dados cifrada ao lado. Para ler, manda a chave cifrada para Decrypt, que só responde se
+  a política deixar, e cada chamada fica no CloudTrail, com o contexto. O Decrypt com o contexto errado, ou sem
+  contexto, falha com InvalidCiphertextException.
+participantes:
+  - { id: lc, rotulo: "ledger-core", icone: servico }
+  - { id: kms, rotulo: "KMS", papel: destaque, icone: identidade }
+  - { id: s3, rotulo: "S3", icone: arquivo }
+  - { id: trail, rotulo: "CloudTrail", icone: arquivo }
+mensagens:
+  - { de: lc, para: kms, rotulo: "GenerateDataKey", nota: "contexto: servico=ledger-core" }
+  - { de: kms, para: lc, rotulo: "chave em claro + cifrada", tipo: reply }
+  - { de: lc, para: lc, rotulo: "AES-GCM local", nota: "e descarta a chave em claro" }
+  - { de: lc, para: s3, rotulo: "objeto + chave cifrada" }
+  - { de: lc, para: kms, rotulo: "Decrypt(chave cifrada)", nota: "só responde se a política deixar" }
+  - { de: kms, para: trail, rotulo: "registra o Decrypt", nota: "com o contexto: para quê" }
+  - { de: kms, para: lc, rotulo: "chave de dados", tipo: reply }
+  - { de: lc, para: kms, rotulo: "Decrypt, contexto errado" }
+  - { de: kms, para: lc, rotulo: "InvalidCiphertextException", tipo: reply }
+animacao:
+  - legenda: "GenerateDataKey devolve a chave de dados em claro e cifrada"
+    ate: 2
+  - legenda: "O objeto é cifrado localmente, e a chave em claro é descartada"
+    ate: 3
+  - legenda: "O S3 guarda o objeto cifrado com a chave de dados cifrada ao lado"
+    ate: 4
+  - legenda: "Para ler, Decrypt da chave cifrada, registrado no CloudTrail com o contexto"
+    ate: 7
+  - legenda: "Com o contexto errado, o KMS recusa: a chave não serve a outro serviço"
+    ate: 9

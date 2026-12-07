@@ -74,6 +74,10 @@ consumidor que o usa para decidir "já processei isso?" depende de um detalhe qu
 implementações. A idempotência
 precisa ser pela **chave de negócio**, num *inbox* (`arquitetura-eventos/08`).
 
+```diagrama
+aws-sqs-visibilidade
+```
+
 **Mensagem grande.** O limite do SQS é **1 MiB** desde ago 2025 (era 256 KiB). O SNS chegou a 1 MiB em set
 2026, mas o padrão do tópico continua 256 KiB: o 1 MiB é ligado no `MaximumMessageSize` do tópico, e acima de
 256 KiB ele só entrega a assinantes SQS, Lambda e Firehose, com até 100 assinaturas. Para mais que isso, a carga vai para o S3, e a mensagem leva só a referência, o padrão do *Extended

@@ -8,6 +8,8 @@ lang: pt-BR
 # 11 marcos, 655 min (web/docs/AUDITORIA-aws-para-backend.md). A regra é ~2x
 # a soma dos estimatedMinutes: 655 x 2 / 60 = 21,8 -> 22.
 estimatedHours: 22
+# Catraca do retrofit de visuais (PLANO-retrofit-visuais §3): todo nó/participante com ícone e todo estado com natureza, ou o build falha. Só entra, nunca sai.
+cobertura_completa: true
 glossary: GLOSSARIO.md
 sources:
   - { title: "AWS Well-Architected Framework", url: https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html }

@@ -65,6 +65,10 @@ identidade concede. Uma política de recurso que nomeia diretamente um usuário 
 limitada pela negação implícita do *boundary*. Uma que nomeia o ARN do papel é. Essa nuance aparece em
 entrevista, e cai fácil.
 
+```diagrama
+aws-avaliacao-iam
+```
+
 ### Um avaliador didático
 
 O jeito mais rápido de aprender a lógica é escrevê-la. Um avaliador em Go para um subconjunto (identidade,

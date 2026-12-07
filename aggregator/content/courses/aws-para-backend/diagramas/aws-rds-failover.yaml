@@ -1,0 +1,36 @@
+id: aws-rds-failover
+tipo: sequencia
+titulo: "No failover, o endpoint muda de primária, e o pool descarta a conexão morta"
+descricao: >
+  O pool do ledger-core resolve o endpoint DNS do banco e conecta na primária. A primária falha, e o endpoint
+  passa a apontar para a nova primária, em 60 a 120 segundos no Multi-AZ de instância e em menos de 35 no
+  Multi-AZ de cluster. As conexões abertas morrem, e a gravação que pega uma delas falha. No laboratório, o pool
+  sem verificação de conexão teve 4 gravações falhas, uma por conexão morta; com verificação antes de entregar,
+  1. A conexão nova resolve o DNS de novo, a transação é refeita com idempotência, e nenhuma confirmada se perdeu.
+participantes:
+  - { id: lc, rotulo: "ledger-core (pool)", icone: servico }
+  - { id: dns, rotulo: "endpoint DNS", icone: rede }
+  - { id: prim, rotulo: "primária", icone: banco }
+  - { id: nova, rotulo: "nova primária", papel: destaque, icone: banco }
+mensagens:
+  - { de: lc, para: dns, rotulo: "resolve o endpoint" }
+  - { de: dns, para: lc, rotulo: "IP da primária", tipo: reply }
+  - { de: lc, para: prim, rotulo: "transação" }
+  - { de: prim, para: prim, rotulo: "falha" }
+  - { de: dns, para: dns, rotulo: "aponta para a nova", nota: "60 a 120 s na instância; < 35 s no cluster" }
+  - { de: lc, para: prim, rotulo: "conexão do pool", nota: "conexão morta: a gravação falha" }
+  - { de: lc, para: lc, rotulo: "verifica antes de entregar", nota: "sem verificação, 4 falhas; com, 1" }
+  - { de: lc, para: dns, rotulo: "resolve de novo" }
+  - { de: dns, para: lc, rotulo: "IP da nova primária", tipo: reply }
+  - { de: lc, para: nova, rotulo: "retry idempotente", nota: "nenhuma transação confirmada se perdeu" }
+animacao:
+  - legenda: "O pool resolve o endpoint e fala com a primária"
+    ate: 3
+  - legenda: "A primária falha, e o endpoint passa a apontar para a nova primária"
+    ate: 5
+  - legenda: "A conexão que o pool guardava morreu: a gravação que a pega falha"
+    ate: 6
+  - legenda: "O pool que verifica a conexão antes de entregar a descarta"
+    ate: 7
+  - legenda: "A conexão nova resolve o DNS de novo, e o retry idempotente vai à nova primária"
+    ate: 10
