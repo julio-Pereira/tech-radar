@@ -9,7 +9,7 @@ descricao: >
   exceção sobe. O cancelamento do cliente também desce pela árvore inteira.
 nos:
   - { id: cli, rotulo: "consulta de status", col: 1, row: 0, icone: cliente }
-  - { id: ext, rotulo: "coroutineScope", col: 1, row: 1, papel: destaque, icone: thread }
+  - { id: ext, rotulo: "coroutineScope", col: 1, row: 1, papel: destaque, icone: thread, conceito: concorrencia-estruturada }
   - { id: ledger, rotulo: "ledger (obrigatório)", col: 0, row: 2, icone: thread }
   - { id: sup, rotulo: "supervisorScope", col: 2, row: 2, icone: thread }
   - { id: af, rotulo: "antifraude", col: 1, row: 3, icone: thread }

@@ -77,6 +77,9 @@ máximo 1 por marco.
 | Money, PixKey, testes de caracterização, teste Java da fronteira | `arquivo` | Código-fonte, como `Money` em `ddd-tatico` |
 | serviço e *controller* Java | `servico` | Serviço de aplicação |
 
+Os links de conceito são `tipo-de-plataforma`, no `String!` de `kt-tipo-plataforma`, e
+`concorrencia-estruturada`, no `coroutineScope` de `kt-escopo-e-filhas`.
+
 **Natureza.** `Criado` e `Autorizado` são `neutro`. `Liquidado` é `sucesso`. `Rejeitado` e
 `Estornado` são `falha`, porque a rejeição e a reversão são `falha` no README.
 

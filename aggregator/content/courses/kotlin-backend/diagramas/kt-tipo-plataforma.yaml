@@ -9,7 +9,7 @@ descricao: >
   entra por um adaptador que declara String?, com um teste do caso nulo.
 passos:
   - { id: java, rotulo: "Java sem anotação", col: 0, row: 0 }
-  - { id: plat, rotulo: "tipo String!", col: 1, row: 0, papel: destaque }
+  - { id: plat, rotulo: "tipo String!", col: 1, row: 0, papel: destaque, conceito: tipo-de-plataforma }
   - { id: atrib, rotulo: "val: String", col: 2, row: 0 }
   - { id: npe, rotulo: "NPE na atribuição", col: 3, row: 0 }
   - { id: jspec, rotulo: "Java com JSpecify", col: 0, row: 1 }
