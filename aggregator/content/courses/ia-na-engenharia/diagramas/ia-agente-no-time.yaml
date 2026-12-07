@@ -1,0 +1,22 @@
+id: ia-agente-no-time
+tipo: sequencia
+titulo: "O agente entra pela mesma porta: PR pequeno, gates verdes, aprovação de outra pessoa"
+descricao: >
+  A pessoa responsável dispara a tarefa T-002 com o escopo declarado. O agente trabalha em laço, com testes de
+  segundos como freio, e abre um PR pequeno. O harness recusa o patch fora do escopo e confere que a contagem
+  de asserções e a pontuação de mutação não caíram. Com os gates verdes, outra pessoa revisa pelos modos de
+  falha, do teste alterado ao código morto plausível, e aprova. Quem pediu ao agente não aprova o PR dele, e o
+  commit traz o agente como coautor e a pessoa como responsável.
+participantes:
+  - { id: resp, rotulo: "responsável", icone: pessoa }
+  - { id: ag, rotulo: "agente", papel: destaque, icone: servico }
+  - { id: harness, rotulo: "harness", icone: job }
+  - { id: aprov, rotulo: "aprovadora", icone: pessoa }
+mensagens:
+  - { de: resp, para: ag, rotulo: "tarefa T-002 + escopo" }
+  - { de: ag, para: ag, rotulo: "planejar, agir, verificar", nota: "teste de 4 s entra no laço; de 40 min, não" }
+  - { de: ag, para: harness, rotulo: "PR pequeno" }
+  - { de: harness, para: harness, rotulo: "escopo, asserções, mutação", nota: "patch fora do escopo é recusado" }
+  - { de: harness, para: aprov, rotulo: "gates verdes" }
+  - { de: aprov, para: aprov, rotulo: "revisa os modos de falha", nota: "teste alterado, erro engolido, dependência" }
+  - { de: aprov, para: resp, rotulo: "aprova; o merge sai", tipo: reply, nota: "autor e responsável ≠ aprovadora" }

@@ -1,0 +1,29 @@
+id: ia-cadeia-da-especificacao
+tipo: fluxo
+titulo: "Do porquê ao código: o requisito tem nome, e todo critério tem um teste"
+descricao: >
+  O SDD separa o trabalho em camadas: os princípios valem para todo o projeto, a especificação diz o quê e por
+  quê, com o requisito RF-002, o plano diz como, e as tarefas, como a T-002, têm cada uma o seu comando de
+  verificação. Cada critério de aceite, como o CA-002-3 do limite noturno, é um invariante que um teste
+  confere, e o teste aponta para ele com uma anotação. Um verificador cruza as duas listas e reprova o PR com
+  critério sem teste ou com teste sem critério, o comportamento que ninguém pediu.
+passos:
+  - { id: princ, rotulo: "princípios", col: 0, row: 0 }
+  - { id: spec, rotulo: "especificação: RF-002", col: 1, row: 0 }
+  - { id: plano, rotulo: "plano", col: 2, row: 0 }
+  - { id: tarefa, rotulo: "tarefa T-002", col: 3, row: 0 }
+  - { id: crit, rotulo: "critério CA-002-3", col: 1, row: 1 }
+  - { id: teste, rotulo: "teste: spec CA-002-3", col: 2, row: 1, papel: destaque }
+  - { id: codigo, rotulo: "código", col: 3, row: 1 }
+  - { id: verif, rotulo: "verificador", col: 1, row: 2 }
+  - { id: reprova, rotulo: "PR reprovado", col: 2, row: 2 }
+arestas:
+  - { de: princ, para: spec }
+  - { de: spec, para: plano }
+  - { de: plano, para: tarefa }
+  - { de: spec, para: crit }
+  - { de: tarefa, para: codigo }
+  - { de: codigo, para: teste }
+  - { de: crit, para: verif }
+  - { de: teste, para: verif }
+  - { de: verif, para: reprova, rotulo: "órfão", tipo: falha }

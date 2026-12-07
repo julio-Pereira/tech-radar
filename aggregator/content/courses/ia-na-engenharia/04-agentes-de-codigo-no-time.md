@@ -100,6 +100,10 @@ pessoa responsável) ≠ aprovador. A pessoa que pediu ao agente não aprova o P
 A **atribuição** fica no *commit*: o agente aparece como coautor, e a pessoa como responsável. Quando um
 incidente pergunta "quem mudou isso?", a resposta tem nome.
 
+```diagrama
+ia-agente-no-time
+```
+
 ## Vários agentes, e quando parar
 
 **Agentes em paralelo**, cada um numa cópia do repositório (*worktree*), multiplicam a produção e o custo de

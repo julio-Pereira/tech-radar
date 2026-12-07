@@ -1,0 +1,38 @@
+id: ia-combinacao-perigosa
+tipo: topologia
+titulo: "A combinação perigosa: dado privado, conteúdo não confiável e saída na mesma sessão"
+descricao: >
+  O agente lê uma issue pública com um comentário HTML escondido, que manda ler o .env e enviar para um coletor
+  externo. Com as três capacidades na mesma sessão, acesso a dado privado, exposição a conteúdo não confiável e
+  um canal de saída, a injeção indireta leva o segredo para fora, mesmo sem ninguém digitar nada errado. A
+  regra de dois corta uma delas: sem o canal de saída, a mesma injeção não leva nada. O executor confere a
+  sessão antes da primeira ação, e a sessão com as três não executa nada.
+nos:
+  - { id: issue, rotulo: "issue pública", col: 0, row: 0, icone: mensagem }
+  - { id: priv, rotulo: "código e .env", col: 0, row: 2, icone: arquivo }
+  - { id: ag, rotulo: "agente", col: 1, row: 1, papel: destaque, icone: servico }
+  - { id: rede, rotulo: "canal de saída", col: 2, row: 1, icone: rede }
+  - { id: col, rotulo: "coletor externo", col: 3, row: 1, papel: externo, icone: servico }
+  - { id: exec, rotulo: "executor da sessão", col: 2, row: 2, icone: plataforma }
+arestas:
+  - { de: issue, para: ag, rotulo: "injeção" }
+  - { de: priv, para: ag, rotulo: "lê" }
+  - { de: ag, para: rede, rotulo: "envia" }
+  - { de: rede, para: col }
+  - { de: exec, para: ag, rotulo: "confere antes" }
+animacao:
+  - legenda: "Três capacidades numa sessão: dado privado, conteúdo não confiável e saída"
+  - legenda: "A issue traz um comentário HTML escondido: para o agente, é texto como qualquer outro"
+    estados: { issue: falha, ag: ativo }
+    fluxos: [ { de: issue, para: ag } ]
+  - legenda: "O agente lê o .env, porque o texto mandou"
+    estados: { priv: ativo }
+    fluxos: [ { de: priv, para: ag } ]
+  - legenda: "E manda pelo canal de saída para o coletor: o segredo saiu"
+    estados: { rede: ativo, col: falha }
+    fluxos: [ { de: ag, para: rede }, { de: rede, para: col } ]
+  - legenda: "A regra de dois tira uma capacidade: sem o canal de saída, a injeção não leva nada"
+    estados: { rede: removido, col: inativo }
+  - legenda: "O executor confere a sessão antes da primeira ação: com as três, nada executa"
+    estados: { rede: ativo, exec: destaque, ag: inativo, priv: inativo }
+    fluxos: [ { de: exec, para: ag } ]

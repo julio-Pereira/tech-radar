@@ -33,6 +33,10 @@ Duas propriedades do agente mudam o trabalho de quem o usa:
 Por isso, o que vale escrever para um agente é o que vale escrever para um colega novo que chega toda
 manhã sem lembrar de nada: o comando de teste, a convenção, o limite.
 
+```diagrama
+ia-laco-do-agente
+```
+
 ## O custo que manda é o de verificar
 
 O agente escreve depressa. O gargalo passa a ser **saber se o que ele escreveu está certo**. Esse é o
