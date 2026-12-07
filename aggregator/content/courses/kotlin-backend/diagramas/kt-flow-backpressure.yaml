@@ -1,0 +1,32 @@
+id: kt-flow-backpressure
+tipo: sequencia
+titulo: "Flow: o emit suspende até o coletor terminar; buffer adianta, conflate descarta"
+descricao: >
+  Sem operador, o produtor e o coletor rodam na mesma coroutine, e o emit só volta depois que o coletor
+  processou o valor: a suspensão é o backpressure, e há no máximo um item pendente. Com buffer(16), um Channel
+  fica no meio, e o produtor adianta até 16 itens antes de suspender, no máximo 18 pendentes com um consumidor
+  de 10 ms. Com conflate, o canal guarda só o mais recente: dez itens a cada 10 ms para um consumidor de 35 ms
+  resultaram em 0, 3, 6 e 9 coletados.
+participantes:
+  - { id: prod, rotulo: "produtor (emit)", icone: thread }
+  - { id: ch, rotulo: "Channel", icone: fila }
+  - { id: col, rotulo: "coletor (10 ms)", papel: destaque, icone: thread }
+mensagens:
+  - { de: prod, para: col, rotulo: "emit(0), sem operador", nota: "o emit suspende" }
+  - { de: col, para: prod, rotulo: "processou: o emit volta", tipo: reply, nota: "no máximo 1 pendente" }
+  - { de: prod, para: ch, rotulo: "buffer(16): emit, emit, emit" }
+  - { de: ch, para: col, rotulo: "um por vez", tipo: async }
+  - { de: prod, para: prod, rotulo: "buffer cheio: suspende", nota: "no máximo 18 pendentes" }
+  - { de: prod, para: ch, rotulo: "conflate(): sobrescreve" }
+  - { de: ch, para: col, rotulo: "coletou 0, 3, 6, 9", tipo: async, nota: "coletor de 35 ms pula os intermediários" }
+animacao:
+  - legenda: "Sem operador, o emit suspende até o coletor terminar"
+    ate: 1
+  - legenda: "Só então o emit volta: nunca há mais de um item pendente"
+    ate: 2
+  - legenda: "Com buffer(16), um Channel no meio deixa o produtor adiantar"
+    ate: 4
+  - legenda: "Cheio o buffer, o produtor suspende: o limite de memória é conhecido"
+    ate: 5
+  - legenda: "Com conflate, o canal guarda só o mais recente, e o coletor pula os intermediários"
+    ate: 7

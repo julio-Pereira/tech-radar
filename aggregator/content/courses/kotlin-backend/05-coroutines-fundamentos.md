@@ -85,6 +85,10 @@ valor; não cria concorrência. `Dispatchers.IO.limitedParallelism(10)` cria uma
 threads, que serve para isolar um recurso: o *driver* legado nunca ocupa mais que 10 threads, e não
 esvazia o IO para o resto do serviço.
 
+```diagrama
+kt-suspensao
+```
+
 ## Bloquear dentro de coroutine anula tudo
 
 `Thread.sleep`, uma chamada JDBC ou `HttpClient.send` dentro de uma coroutine no `Default` **prendem a

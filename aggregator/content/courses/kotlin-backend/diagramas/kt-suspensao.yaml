@@ -1,0 +1,36 @@
+id: kt-suspensao
+tipo: sequencia
+titulo: "A coroutine suspende, a thread fica livre, e ela retoma talvez em outra thread"
+descricao: >
+  A coroutine da consulta de status roda numa thread do Dispatchers.Default. Para a chamada JDBC, que bloqueia
+  de verdade, ela troca para o Dispatchers.IO com withContext: a Continuation guarda as variáveis locais num
+  objeto do heap, e a thread do Default fica livre para outra coroutine. A thread do IO é que espera o banco.
+  Com o resultado, a Continuation é retomada, e a coroutine continua no Default, talvez em outra thread. Um
+  Thread.sleep ou um JDBC direto no Default prenderia uma das poucas threads, e o BlockHound o acusa.
+participantes:
+  - { id: co, rotulo: "coroutine", papel: destaque, icone: thread }
+  - { id: d1, rotulo: "Default-1", icone: thread }
+  - { id: io, rotulo: "IO-7", icone: thread }
+  - { id: db, rotulo: "Postgres (JDBC)", icone: banco }
+  - { id: d2, rotulo: "Default-2", icone: thread }
+mensagens:
+  - { de: co, para: d1, rotulo: "roda no Default" }
+  - { de: co, para: io, rotulo: "withContext(IO)", nota: "a Continuation guarda as locais no heap" }
+  - { de: d1, para: d1, rotulo: "livre: outra coroutine" }
+  - { de: io, para: db, rotulo: "jdbc.query", nota: "quem bloqueia é a thread do IO" }
+  - { de: db, para: io, rotulo: "linhas", tipo: reply }
+  - { de: io, para: co, rotulo: "resume(resultado)", tipo: reply }
+  - { de: co, para: d2, rotulo: "continua no Default", nota: "talvez em outra thread" }
+animacao:
+  - legenda: "A coroutine da consulta roda numa thread do Default"
+    ate: 1
+  - legenda: "withContext(IO) suspende a coroutine: a Continuation guarda as variáveis locais"
+    ate: 2
+  - legenda: "A thread do Default fica livre e atende outra coroutine"
+    ate: 3
+  - legenda: "A thread do IO faz a chamada JDBC e espera o banco"
+    ate: 5
+  - legenda: "Com o resultado, a Continuation é retomada"
+    ate: 6
+  - legenda: "A coroutine continua no Default, talvez em outra thread"
+    ate: 7

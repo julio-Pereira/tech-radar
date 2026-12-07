@@ -113,6 +113,10 @@ enxergam. Isso permite migrar classe a classe, numa ordem segura:
 4. **Nada de `!!` para calar o conversor.** O conversor automático da IDE produz `!!` e tipos de
    plataforma em quantidade. A regra de *build* do marco 02 obriga a decidir cada um.
 
+```diagrama
+kt-migracao-gradual
+```
+
 ## O que levar para a entrevista
 
 - **"Por que Kotlin?"** O que a linguagem resolve (NPE como classe de bug, modelagem fechada, concorrência

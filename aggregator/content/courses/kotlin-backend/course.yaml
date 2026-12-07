@@ -8,6 +8,8 @@ lang: pt-BR
 # 9 marcos, 490 min (web/docs/AUDITORIA-kotlin-backend.md). A regra é ~2x a
 # soma dos estimatedMinutes: 490 x 2 / 60 = 16,3 -> 16.
 estimatedHours: 16
+# Catraca do retrofit de visuais (PLANO-retrofit-visuais §3): todo nó/participante com ícone e todo estado com natureza, ou o build falha. Só entra, nunca sai.
+cobertura_completa: true
 glossary: GLOSSARIO.md
 sources:
   - { title: "Kotlin documentation", url: https://kotlinlang.org/docs/home.html }

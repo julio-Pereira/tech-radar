@@ -1,0 +1,24 @@
+id: kt-migracao-gradual
+tipo: topologia
+titulo: "Migração gradual: Kotlin e Java no mesmo módulo, das folhas para o centro"
+descricao: >
+  O Gradle compila o Kotlin primeiro, e as duas linguagens se enxergam no mesmo módulo, então a migração é
+  classe a classe. Os testes de caracterização vêm antes e fixam o comportamento atual. As folhas migram
+  primeiro: os tipos de valor, como Money e PixKey, que ninguém chama de volta. As classes Java que muitos
+  chamam, como o serviço e o controller, ficam para o fim. Cada classe migrada que o Java ainda chama ganha as
+  anotações de interop e um teste em Java que as prova.
+grupos:
+  - { id: modulo, rotulo: "um módulo Gradle", col: 0, row: 0, cols: 3, rows: 3 }
+nos:
+  - { id: carac, rotulo: "testes de caracterização", grupo: modulo, col: 0, row: 0, icone: arquivo }
+  - { id: money, rotulo: "Money (Kotlin)", grupo: modulo, col: 0, row: 1, papel: destaque, icone: arquivo }
+  - { id: pixkey, rotulo: "PixKey (Kotlin)", grupo: modulo, col: 0, row: 2, papel: destaque, icone: arquivo }
+  - { id: svc, rotulo: "serviço (Java)", grupo: modulo, col: 1, row: 1, icone: servico }
+  - { id: ctrl, rotulo: "controller (Java)", grupo: modulo, col: 2, row: 1, icone: servico }
+  - { id: tjava, rotulo: "teste Java da fronteira", grupo: modulo, col: 1, row: 2, icone: arquivo }
+arestas:
+  - { de: carac, para: money, rotulo: "1º: fixa o atual" }
+  - { de: ctrl, para: svc }
+  - { de: svc, para: money, rotulo: "interop" }
+  - { de: svc, para: pixkey }
+  - { de: tjava, para: pixkey, rotulo: "prova" }

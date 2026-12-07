@@ -74,6 +74,10 @@ saídas:
   adaptador que declara `String?` no retorno, e o adaptador tem um teste do caso nulo. O resto do
   código nunca vê um tipo de plataforma.
 
+```diagrama
+kt-tipo-plataforma
+```
+
 ## A fronteira do JSON
 
 O evento de mudança de estado chega como JSON. O que acontece com um campo obrigatório faltando

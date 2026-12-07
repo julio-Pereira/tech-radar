@@ -1,0 +1,22 @@
+id: kt-trace-id-suspend
+tipo: sequencia
+titulo: "O trace_id através do suspend: o MDC é da thread, e a coroutine troca de thread"
+descricao: >
+  O trace_id mora no MDC, um ThreadLocal. A coroutine do controller escreve a primeira linha de log na thread
+  A, com o trace_id da requisição. No delay, ela suspende e retoma na thread B, cujo MDC não tem esse
+  trace_id, e a linha seguinte sairia sem ele. No Spring Boot 4, a propriedade
+  spring.reactor.context-propagation=auto, com o context-propagation do Micrometer no classpath, restaura o
+  MDC no contexto da coroutine: a linha escrita depois do delay saiu com o mesmo trace_id de antes.
+participantes:
+  - { id: co, rotulo: "controller suspend", papel: destaque, icone: thread }
+  - { id: ta, rotulo: "thread A", icone: thread }
+  - { id: tb, rotulo: "thread B", icone: thread }
+  - { id: log, rotulo: "linha de log", icone: telemetria }
+mensagens:
+  - { de: co, para: ta, rotulo: "roda; MDC com o trace_id" }
+  - { de: ta, para: log, rotulo: "log antes do delay", nota: "trace_id=f0d7e37b..." }
+  - { de: co, para: co, rotulo: "delay: suspende" }
+  - { de: co, para: tb, rotulo: "retoma na thread B" }
+  - { de: tb, para: log, rotulo: "sem propagação", nota: "o MDC da thread B não tem o trace_id" }
+  - { de: co, para: tb, rotulo: "context-propagation=auto", nota: "o contexto da coroutine restaura o MDC" }
+  - { de: tb, para: log, rotulo: "log depois do delay", nota: "trace_id=f0d7e37b..., o mesmo" }
