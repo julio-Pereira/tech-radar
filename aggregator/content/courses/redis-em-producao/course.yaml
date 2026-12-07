@@ -9,6 +9,8 @@ lang: pt-BR
 # soma dos estimatedMinutes: 775 x 2 / 60 = 25,8 -> 26.
 estimatedHours: 26
 glossary: GLOSSARIO.md
+# Catraca do retrofit de visuais (PLANO-retrofit-visuais §3): todo nó/participante com ícone e todo estado com natureza, ou o build falha. Só entra, nunca sai.
+cobertura_completa: true
 sources:
   - { title: "Redis — Documentation", url: https://redis.io/docs/latest/ }
   - { title: "Redis — Licenses", url: https://redis.io/legal/licenses/ }

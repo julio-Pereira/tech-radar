@@ -1,0 +1,35 @@
+id: rd-primario-isolado
+tipo: sequencia
+titulo: "O primário isolado confirma escritas que o failover descarta"
+descricao: >
+  Uma partição isola o primário das réplicas e dos sentinelas, mas o pix-gateway continua falando com ele.
+  O primário aceita as chaves de idempotência e responde OK, e nenhuma réplica as recebe. Os sentinelas,
+  do outro lado, promovem uma réplica com quórum: há dois primários. Quando a partição cura, o antigo vira
+  réplica do novo e descarta tudo o que aceitou sozinho; no laboratório, 10.200 de 10.235 escritas
+  confirmadas no Redis. Com min-replicas-to-write, o isolado passa a recusar com NOREPLICAS depois de
+  max-lag, e a perda cai à metade, não a zero.
+participantes:
+  - { id: gw, rotulo: "pix-gateway", icone: servico }
+  - { id: prim, rotulo: "primário antigo", papel: destaque, icone: banco }
+  - { id: sent, rotulo: "sentinelas (3)", icone: servico }
+  - { id: rep, rotulo: "réplica", icone: banco }
+mensagens:
+  - { de: sent, para: prim, rotulo: "ping sem resposta", nota: "partição: o primário fica isolado" }
+  - { de: gw, para: prim, rotulo: "SET chave de idempotência" }
+  - { de: prim, para: gw, rotulo: "OK", tipo: reply, nota: "nenhuma réplica recebe" }
+  - { de: sent, para: rep, rotulo: "promove (quórum)", nota: "agora há dois primários" }
+  - { de: sent, para: prim, rotulo: "REPLICAOF novo primário", nota: "a partição cura" }
+  - { de: prim, para: prim, rotulo: "descarta o que aceitou", nota: "Redis: 10.200 de 10.235 confirmadas somem" }
+  - { de: gw, para: prim, rotulo: "SET (min-replicas 1)" }
+  - { de: prim, para: gw, rotulo: "NOREPLICAS", tipo: reply, nota: "depois de max-lag + ~1 s: perde a metade" }
+animacao:
+  - legenda: "A partição isola o primário das réplicas e dos sentinelas"
+    ate: 1
+  - legenda: "O pix-gateway segue escrevendo, e o primário isolado responde OK"
+    ate: 3
+  - legenda: "Os sentinelas, do outro lado, promovem a réplica: dois primários"
+    ate: 4
+  - legenda: "A partição cura: o antigo vira réplica e descarta tudo o que aceitou sozinho"
+    ate: 6
+  - legenda: "Com min-replicas-to-write, o isolado recusa depois de max-lag: perde menos, não zero"
+    ate: 8

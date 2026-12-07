@@ -51,6 +51,10 @@ Os dois TTLs são diferentes de propósito. A reserva tem prazo curto: se o dono
 outro pode tentar, com o banco decidindo se o efeito já aconteceu. A resposta concluída dura pelo menos a
 janela em que o cliente pode reenviar.
 
+```diagrama
+rd-reserva-idempotencia
+```
+
 ## Quem chega no meio
 
 A requisição que encontra `EM_PROCESSAMENTO` não pode executar, porque seria o segundo efeito. Ela também não

@@ -1,0 +1,23 @@
+id: rd-streams-grupo
+tipo: topologia
+titulo: "Grupo de consumo: a PEL guarda o entregue até o XACK, e o órfão é reivindicado"
+descricao: >
+  Um serviço lê o pix-stream, no Kafka, e faz XADD no stream ntf:pix do Redis. O grupo de consumo app
+  entrega cada entrada a um notificador com XREADGROUP, e a entrada entra na PEL do grupo, com o
+  consumidor, o instante e a contagem de entregas. O XACK a tira da PEL. Se o notificador morre antes do
+  XACK, a entrada fica órfã, e outro notificador a reivindica com XAUTOCLAIM depois de 30 s ociosa. A
+  entrada que passa de três entregas vai para a dead-letter, feita à mão.
+nos:
+  - { id: leitor, rotulo: "lê o pix-stream", col: 0, row: 0, icone: servico }
+  - { id: stream, rotulo: "stream ntf:pix", col: 1, row: 0, papel: destaque, icone: fila }
+  - { id: n1, rotulo: "notificador 1", col: 2, row: 0, icone: servico }
+  - { id: pel, rotulo: "PEL do grupo app", col: 2, row: 1, icone: fila }
+  - { id: n2, rotulo: "notificador 2", col: 3, row: 1, icone: servico }
+  - { id: dlq, rotulo: "ntf:pix:dlq", col: 3, row: 2, icone: fila }
+arestas:
+  - { de: leitor, para: stream, rotulo: "XADD" }
+  - { de: stream, para: n1, rotulo: "XREADGROUP" }
+  - { de: stream, para: pel, rotulo: "entregue" }
+  - { de: n1, para: pel, rotulo: "XACK" }
+  - { de: pel, para: n2, rotulo: "XAUTOCLAIM" }
+  - { de: n2, para: dlq, rotulo: "entregas > 3" }

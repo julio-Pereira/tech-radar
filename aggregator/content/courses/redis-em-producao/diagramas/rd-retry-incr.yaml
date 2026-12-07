@@ -1,0 +1,21 @@
+id: rd-retry-incr
+tipo: sequencia
+titulo: "O INCR que deu timeout já tinha executado: o retry conta duas vezes"
+descricao: >
+  O ledger-core manda um INCR no contador de velocidade do antifraude. O servidor executa, mas a resposta
+  atrasa além do ReadTimeout, e o go-redis repete o comando, porque timeout de leitura é repetido, até 3
+  vezes por padrão. O servidor executa de novo, e o contador fica maior que o número de pagamentos. A
+  correção transforma o comando não seguro em seguro: um script grava o id da operação com SET NX e só então
+  incrementa; repetido com o mesmo id, devolve o valor atual sem incrementar.
+participantes:
+  - { id: cli, rotulo: "ledger-core (go-redis)", icone: servico }
+  - { id: redis, rotulo: "Redis (contador)", papel: destaque, icone: banco }
+mensagens:
+  - { de: cli, para: redis, rotulo: "INCR af:vel:c1" }
+  - { de: redis, para: redis, rotulo: "executa: +1" }
+  - { de: redis, para: cli, rotulo: "resposta atrasa", tipo: reply, nota: "passa do ReadTimeout" }
+  - { de: cli, para: redis, rotulo: "INCR af:vel:c1 (retry)", nota: "timeout de leitura é repetido" }
+  - { de: redis, para: redis, rotulo: "executa de novo: +2", nota: "um pagamento, duas contagens" }
+  - { de: redis, para: cli, rotulo: "2", tipo: reply }
+  - { de: cli, para: redis, rotulo: "script: SET op NX + INCR", nota: "a correção: id de operação" }
+  - { de: redis, para: cli, rotulo: "repetido: valor atual", tipo: reply }

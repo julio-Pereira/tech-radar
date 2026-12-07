@@ -97,6 +97,10 @@ Um teste varre o *dataset* com `SCAN`, lê chaves, valores e campos de *hash*, e
 verificadores conferidos, para não confundir com qualquer número de 11 dígitos). No laboratório, nos dois motores, o
 *dataset* de 4 mil chaves passou limpo, e uma sessão com o CPF num campo de observação foi encontrada.
 
+```diagrama
+rd-acl-por-servico
+```
+
 ## Operação: o que olhar e o que alertar
 
 Os instrumentos do servidor:

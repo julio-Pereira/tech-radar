@@ -1,0 +1,34 @@
+id: rd-del-sem-dono
+tipo: sequencia
+titulo: "DEL sem checar o dono: o processo que volta apaga o lease de outro"
+descricao: >
+  O dono-1 do job de conciliação adquire o lease com SET NX PX e o seu token. Ele pausa mais que o prazo,
+  por GC, docker pause ou uma VM migrando, e o lease expira. O dono-2 adquire o lease e trabalha. O dono-1
+  volta e libera com DEL, sem conferir o token, e apaga o lease que agora é do dono-2. O dono-3 adquire, e
+  dois donos trabalham ao mesmo tempo. A liberação segura é um script que compara o token e apaga sem
+  intercalação; o fencing token, que barra a escrita do dono antigo, está em dados-distribuidos/10.
+participantes:
+  - { id: d1, rotulo: "dono-1", icone: job }
+  - { id: redis, rotulo: "Redis (lease)", papel: destaque, icone: banco }
+  - { id: d2, rotulo: "dono-2", icone: job }
+  - { id: d3, rotulo: "dono-3", icone: job }
+mensagens:
+  - { de: d1, para: redis, rotulo: "SET NX PX 30000 (tok-1)" }
+  - { de: d1, para: d1, rotulo: "pausa além do prazo", nota: "GC, docker pause, VM migrando" }
+  - { de: redis, para: redis, rotulo: "o lease expira" }
+  - { de: d2, para: redis, rotulo: "SET NX PX 30000 (tok-2)" }
+  - { de: redis, para: d2, rotulo: "OK: dono-2", tipo: reply }
+  - { de: d1, para: redis, rotulo: "DEL job:lease", nota: "volta e libera sem conferir o token" }
+  - { de: d3, para: redis, rotulo: "SET NX PX 30000 (tok-3)" }
+  - { de: redis, para: d3, rotulo: "OK: dono-3", tipo: reply, nota: "dono-2 e dono-3 trabalham ao mesmo tempo" }
+animacao:
+  - legenda: "O dono-1 adquire o lease com o seu token"
+    ate: 1
+  - legenda: "Ele pausa além do prazo, e o lease expira sem que ele saiba"
+    ate: 3
+  - legenda: "O dono-2 adquire o lease e começa a trabalhar"
+    ate: 5
+  - legenda: "O dono-1 volta e libera com DEL, sem conferir o token: apaga o lease do dono-2"
+    ate: 6
+  - legenda: "O dono-3 adquire: dois donos ao mesmo tempo. O script que confere o token evita isso"
+    ate: 8

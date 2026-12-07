@@ -1,0 +1,32 @@
+id: rd-moved-ask
+tipo: sequencia
+titulo: "MOVED corrige o mapa do cliente; ASK desvia um comando durante a migração"
+descricao: >
+  O cliente de cluster guarda o mapa de slots e manda cada comando direto ao dono. Se o mapa está velho e o
+  slot já é de outro nó, de vez, o nó responde MOVED: o cliente atualiza o mapa e repete no dono certo.
+  Durante um resharding, o slot está no meio da migração do nó A para o nó B, e esta chave já foi. A origem
+  responde ASK: o cliente repete só esse comando no destino, precedido de ASKING, e não muda o mapa. Os
+  redirecionamentos são o mecanismo de correção, não o caminho normal.
+participantes:
+  - { id: cli, rotulo: "ClusterClient", icone: servico }
+  - { id: a, rotulo: "nó A", icone: banco }
+  - { id: b, rotulo: "nó B", icone: banco }
+mensagens:
+  - { de: cli, para: a, rotulo: "GET pix:lim:c1", nota: "mapa velho: o slot já é do nó B" }
+  - { de: a, para: cli, rotulo: "MOVED <slot> nó B", tipo: reply }
+  - { de: cli, para: cli, rotulo: "atualiza o mapa de slots" }
+  - { de: cli, para: b, rotulo: "GET pix:lim:c1" }
+  - { de: b, para: cli, rotulo: "valor", tipo: reply }
+  - { de: cli, para: a, rotulo: "GET pix:lim:c2", nota: "resharding: o slot migra de A para B" }
+  - { de: a, para: cli, rotulo: "ASK <slot> nó B", tipo: reply, nota: "esta chave já migrou" }
+  - { de: cli, para: b, rotulo: "ASKING + GET pix:lim:c2", nota: "só este comando; o mapa não muda" }
+  - { de: b, para: cli, rotulo: "valor", tipo: reply }
+animacao:
+  - legenda: "O cliente manda ao dono que conhece, mas o slot já é de outro nó: MOVED"
+    ate: 2
+  - legenda: "O cliente atualiza o mapa e repete no dono certo"
+    ate: 5
+  - legenda: "Durante o resharding, a chave já migrou, e a origem responde ASK"
+    ate: 7
+  - legenda: "O cliente repete só este comando no destino, com ASKING, sem mexer no mapa"
+    ate: 9

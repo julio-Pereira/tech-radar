@@ -33,6 +33,10 @@ As **I/O threads** não mudam isso. Os dois motores (`redis.conf` do Redis 8.10 
 satura a CPU com muitos clientes e muitos comandos baratos, e não salvam ninguém de um comando caro. O
 padrão é `io-threads 1`, ou seja, desligado. No Valkey, o valor muda em execução; no Redis, não.
 
+```diagrama
+rd-loop-unico
+```
+
 ## O tempo de ida e volta manda
 
 Para um comando O(1), o servidor gasta microssegundos. O que domina o tempo que o cliente vê é a **ida e

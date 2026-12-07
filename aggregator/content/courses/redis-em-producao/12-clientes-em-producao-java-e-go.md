@@ -126,6 +126,10 @@ garantia de entrega é *at-least-once* (`DefaultEndpoint`: "commands are ok to s
 retrigger them"). Um comando que já tinha sido escrito na conexão quando ela caiu é **reenviado** quando ela volta, e o
 servidor pode tê-lo executado antes da queda. A regra é a mesma: comando não idempotente leva id de operação.
 
+```diagrama
+rd-retry-incr
+```
+
 ## Descoberta de topologia
 
 O cliente precisa seguir o primário quando ele muda:

@@ -52,6 +52,10 @@ segundo ainda trabalha.
 > outro, e dois processos passam a trabalhar ao mesmo tempo. No laboratório, nos dois motores, o lease do
 > segundo dono desapareceu no `DEL` do primeiro.
 
+```diagrama
+rd-del-sem-dono
+```
+
 A liberação segura compara o token e apaga sem intercalação. Um script Lua faz isso nos dois motores:
 
 ```lua

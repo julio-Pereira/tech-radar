@@ -126,6 +126,10 @@ tentativas (`DialerRetries` e `DialerRetryTimeout`). Com `DialerRetries: 1`, a m
 Um limite que falha fechado em 400 ms soma esses 400 ms a toda requisição enquanto o Redis estiver fora. O marco 12
 trata das opções do cliente.
 
+```diagrama
+rd-limite-falha
+```
+
 > **Armadilha.** Limite Pix noturno aplicado só no Redis e falhando **aberto** quando o Redis cai. O limite
 > regulatório some exatamente na hora em que o golpe acontece: o atacante que derruba a instância, ou que só
 > espera a manutenção, ganha um período sem teto. Limite regulatório falha fechado, e a decisão vem escrita no

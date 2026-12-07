@@ -1,0 +1,24 @@
+id: rd-limite-falha
+tipo: fluxo
+titulo: "Quando o Redis cai, cada limite falha do jeito que o mapa de estado manda"
+descricao: >
+  O Redis não responde, e o cliente precisa desistir rápido: com as opções padrão do go-redis, cada
+  decisão levou 400 ms, e com uma única tentativa de discagem, menos de 1 ms. A política vem do mapa de
+  estado, por tipo de limite. O limite Pix noturno, regulatório, falha fechado e recusa. A velocidade do
+  antifraude vira sinal ausente, e o motor aplica a regra conservadora. A capacidade da API degrada para
+  um limite local de 10 por segundo por instância. Falhar aberto no limite regulatório é a armadilha.
+passos:
+  - { id: caiu, rotulo: "Redis não responde", col: 0, row: 1 }
+  - { id: rapido, rotulo: "erro em < 1 ms", col: 1, row: 1 }
+  - { id: politica, rotulo: "política por limite", col: 2, row: 1, papel: destaque }
+  - { id: aberto, rotulo: "aberto: sem teto", col: 2, row: 0 }
+  - { id: recusa, rotulo: "Pix noturno: recusa", col: 3, row: 0 }
+  - { id: conservador, rotulo: "regra conservadora", col: 3, row: 1 }
+  - { id: local, rotulo: "limite local 10/s", col: 3, row: 2 }
+arestas:
+  - { de: caiu, para: rapido }
+  - { de: rapido, para: politica }
+  - { de: politica, para: aberto, rotulo: "armadilha", tipo: falha }
+  - { de: politica, para: recusa, rotulo: "regulatório" }
+  - { de: politica, para: conservador, rotulo: "antifraude" }
+  - { de: politica, para: local, rotulo: "capacidade" }

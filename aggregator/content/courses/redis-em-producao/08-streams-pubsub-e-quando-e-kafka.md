@@ -74,6 +74,10 @@ No laboratório, o consumidor A leu 100 notificações, processou e confirmou 30
 `XAUTOCLAIM`: 60 eram novas, e 10 eram repetições das que A já tinha processado. O efeito idempotente descartou as
 10, a PEL terminou vazia, e houve exatamente 100 notificações, nos dois motores e nos dois clientes.
 
+```diagrama
+rd-streams-grupo
+```
+
 ### O consumidor idempotente
 
 As 10 repetições do laboratório não são um defeito: são a garantia. "Pelo menos uma vez" quer dizer que a mesma

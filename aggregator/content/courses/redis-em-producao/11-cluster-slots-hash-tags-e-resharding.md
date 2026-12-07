@@ -36,6 +36,10 @@ Um nó que recebe um comando para um *slot* que não é dele responde com redire
 Um cliente de *cluster* (o `ClusterClient` do go-redis, o `RedisClusterClient` do Lettuce) guarda o mapa de *slots* e
 manda cada comando direto ao dono. Os redirecionamentos são o mecanismo de correção, e não o caminho normal.
 
+```diagrama
+rd-moved-ask
+```
+
 ## Hash tags: desenhar o que pode ser atômico
 
 Se a chave tem `{...}`, só o trecho entre as chaves entra no CRC16. `pix:lim:{conta:42}` e `pix:lim:uso:{conta:42}`
