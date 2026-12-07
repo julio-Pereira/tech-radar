@@ -1,0 +1,30 @@
+id: aws-vpc-saida
+tipo: topologia
+titulo: "Por onde o dado sai: endpoints para a AWS, e a internet num lugar só"
+descricao: >
+  O ledger-core roda numa sub-rede privada, sem rota para o internet gateway. O DynamoDB e o S3 vêm pelo
+  gateway endpoint, uma entrada na tabela de rotas, sem custo, com uma política que só deixa passar a tabela
+  ledger-lancamentos. SQS, KMS e Secrets Manager vêm por interface endpoints, cobrados por hora e por GB. O que
+  precisa da internet, como o DICT do Pix, sai pelo Transit Gateway até a VPC de saída da conta de rede, onde o
+  Network Firewall filtra domínios pelo SNI e o NAT Gateway fica atrás dele.
+grupos:
+  - { id: saida, rotulo: "VPC de saída (rede)", col: 2, row: 1, cols: 2, rows: 1 }
+nos:
+  - { id: lc, rotulo: "ledger-core", col: 0, row: 1, papel: destaque, icone: servico }
+  - { id: gwe, rotulo: "gateway endpoint", col: 1, row: 0, icone: rede }
+  - { id: ddb, rotulo: "DynamoDB", col: 2, row: 0, icone: banco }
+  - { id: tgw, rotulo: "Transit Gateway", col: 1, row: 1, icone: rede }
+  - { id: fw, rotulo: "Network Firewall", grupo: saida, col: 2, row: 1, icone: gateway }
+  - { id: nat, rotulo: "NAT Gateway", grupo: saida, col: 3, row: 1, icone: rede }
+  - { id: dict, rotulo: "DICT do Pix", col: 3, row: 2, papel: externo, icone: instituicao }
+  - { id: ie, rotulo: "interface endpoint", col: 1, row: 2, icone: rede }
+  - { id: sqs, rotulo: "SQS, KMS, Secrets", col: 2, row: 2, icone: servico }
+arestas:
+  - { de: lc, para: gwe, rotulo: "grátis" }
+  - { de: gwe, para: ddb }
+  - { de: lc, para: tgw }
+  - { de: tgw, para: fw, rotulo: "inspeção" }
+  - { de: fw, para: nat }
+  - { de: nat, para: dict, rotulo: "internet" }
+  - { de: lc, para: ie, rotulo: "pago" }
+  - { de: ie, para: sqs }

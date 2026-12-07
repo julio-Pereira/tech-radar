@@ -1,0 +1,39 @@
+id: aws-avaliacao-iam
+tipo: fluxo
+titulo: "A avaliação do IAM: negação explícita, depois os cortes, depois quem concede"
+descricao: >
+  A ordem da documentação. Um Deny explícito aplicável, em qualquer política, encerra com negação. Depois, os
+  cortes: com RCP, SCP, permissions boundary ou session policy presentes, todos precisam ter um Allow para a
+  ação, e a falta de um é negação implícita. Só então alguém precisa conceder: na mesma conta, basta a
+  política de identidade ou a de recurso; entre contas, as duas. Sem nenhum Allow, a resposta é a negação
+  implícita. Uma requisição que a SCP da OU não cobre é negada, mesmo que a identidade conceda.
+passos:
+  - { id: req, rotulo: "requisição", col: 0, row: 0 }
+  - { id: q1, rotulo: "algum Deny explícito?", col: 0, row: 1 }
+  - { id: q2, rotulo: "os cortes permitem?", col: 0, row: 2, papel: destaque }
+  - { id: q3, rotulo: "alguém concede?", col: 0, row: 3 }
+  - { id: nega1, rotulo: "negação explícita", col: 1, row: 1 }
+  - { id: nega2, rotulo: "negação implícita", col: 1, row: 2 }
+  - { id: allow, rotulo: "Allow", col: 1, row: 3 }
+  - { id: nega3, rotulo: "negação implícita", col: 0, row: 4 }
+arestas:
+  - { de: req, para: q1 }
+  - { de: q1, para: nega1, rotulo: "sim", tipo: falha }
+  - { de: q1, para: q2, rotulo: "não" }
+  - { de: q2, para: nega2, rotulo: "falta um Allow", tipo: falha }
+  - { de: q2, para: q3, rotulo: "sim" }
+  - { de: q3, para: allow, rotulo: "identidade ou recurso" }
+  - { de: q3, para: nega3, rotulo: "ninguém", tipo: falha }
+animacao:
+  - legenda: "A ordem da avaliação: negação explícita, depois os cortes, depois quem concede"
+  - legenda: "Um papel da produção pede uma ação; nenhuma política tem Deny explícito para ela"
+    estados: { req: ativo, q1: ativo }
+    fluxos: [ { de: req, para: q1 }, { de: q1, para: q2 } ]
+  - legenda: "Há uma SCP na OU, e ela não tem Allow para essa ação"
+    estados: { q2: falha }
+  - legenda: "Negação implícita, mesmo que a política de identidade conceda"
+    estados: { nega2: falha }
+    fluxos: [ { de: q2, para: nega2 } ]
+  - legenda: "Com todos os cortes permitindo, basta a identidade ou o recurso conceder, na mesma conta"
+    estados: { q2: ativo, nega2: inativo, q3: ativo, allow: ativo }
+    fluxos: [ { de: q2, para: q3 }, { de: q3, para: allow } ]

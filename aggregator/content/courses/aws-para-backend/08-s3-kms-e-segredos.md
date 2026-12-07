@@ -84,6 +84,10 @@ O objeto guardado não continha o texto em claro em nenhum *byte*. O contexto te
 - vira **condição na política** (`kms:EncryptionContext:servico`). Um papel autorizado a decifrar
   extratos não decifra, com a mesma chave, o que foi cifrado para outro serviço.
 
+```diagrama
+aws-kms-envelope
+```
+
 ## A chave com dono
 
 A **política de chave** é o primeiro filtro do KMS: sem ela permitir, nenhuma política de IAM basta. Uma

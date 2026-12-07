@@ -1,0 +1,21 @@
+id: aws-telemetria
+tipo: topologia
+titulo: "Telemetria na AWS: OTel até o Collector; o CloudTrail é outra coisa"
+descricao: >
+  O ledger-core instrumenta com OpenTelemetry e exporta por OTLP para o Collector do ADOT, que escolhe o
+  destino: os traces vão para o X-Ray por OTLP, com assinatura SigV4, alimentando o Application Signals, e as
+  métricas OTel vão para o CloudWatch. O CloudTrail fica à parte: registra chamadas de API à AWS, quem criou o
+  papel ou chamou Decrypt, e não o que a aplicação fez com o pagamento. Para servir de auditoria, a trilha é de
+  organização e multirregião, e grava numa conta de log separada, num bucket com Object Lock.
+nos:
+  - { id: lc, rotulo: "ledger-core (OTel)", col: 0, row: 0, icone: servico }
+  - { id: col, rotulo: "ADOT Collector", col: 1, row: 0, papel: destaque, icone: servico, conceito: adot }
+  - { id: xray, rotulo: "X-Ray", col: 2, row: 0, icone: banco }
+  - { id: cw, rotulo: "CloudWatch", col: 2, row: 1, icone: banco }
+  - { id: ct, rotulo: "CloudTrail (org)", col: 0, row: 2, icone: arquivo }
+  - { id: log, rotulo: "conta de log", col: 1, row: 2, icone: arquivo }
+arestas:
+  - { de: lc, para: col, rotulo: "OTLP" }
+  - { de: col, para: xray, rotulo: "traces" }
+  - { de: col, para: cw, rotulo: "métricas" }
+  - { de: ct, para: log, rotulo: "Object Lock" }

@@ -1,0 +1,35 @@
+id: aws-organizacao
+tipo: topologia
+titulo: "Organizations: as contas numa árvore de OUs, e a SCP corta o que vem abaixo"
+descricao: >
+  A conta é a fronteira mais forte da AWS, e o fin-platform tem dezenas delas, numa árvore de unidades
+  organizacionais. A OU de segurança guarda o log central e a auditoria; a de infraestrutura, a rede
+  compartilhada com a saída controlada; a de produção, uma conta por domínio, como o ledger e o Pix; a de não
+  produção, homologação e desenvolvimento; a de sandbox, a experimentação com orçamento. A SCP presa numa OU
+  limita qualquer identidade das contas abaixo, inclusive a raiz, e não concede nada. A conta de
+  gerenciamento, que nenhuma SCP limita, não roda carga de trabalho.
+nos:
+  - { id: mgmt, rotulo: "conta de gerenciamento", col: 0, row: 0, papel: externo, icone: plataforma }
+  - { id: org, rotulo: "Organization (raiz)", col: 0, row: 2, papel: destaque, icone: plataforma }
+  - { id: scp, rotulo: "SCP: só 2 regiões", col: 0, row: 4, icone: identidade }
+  - { id: ouseg, rotulo: "OU Segurança", col: 1, row: 0, icone: identidade }
+  - { id: ouinfra, rotulo: "OU Infraestrutura", col: 1, row: 1, icone: identidade }
+  - { id: ouprod, rotulo: "OU Produção", col: 1, row: 2, icone: identidade }
+  - { id: ounprod, rotulo: "OU Não produção", col: 1, row: 3, icone: identidade }
+  - { id: ousand, rotulo: "OU Sandbox", col: 1, row: 4, icone: identidade }
+  - { id: clog, rotulo: "log central, auditoria", col: 2, row: 0, icone: plataforma }
+  - { id: crede, rotulo: "rede compartilhada", col: 2, row: 1, icone: plataforma }
+  - { id: cprod, rotulo: "ledger, Pix", col: 2, row: 2, icone: plataforma }
+  - { id: cnprod, rotulo: "homologação, dev", col: 2, row: 3, icone: plataforma }
+arestas:
+  - { de: mgmt, para: org, rotulo: "nenhuma SCP a limita" }
+  - { de: org, para: ouseg }
+  - { de: org, para: ouinfra }
+  - { de: org, para: ouprod }
+  - { de: org, para: ounprod }
+  - { de: org, para: ousand }
+  - { de: scp, para: org, rotulo: "corta abaixo" }
+  - { de: ouseg, para: clog }
+  - { de: ouinfra, para: crede }
+  - { de: ouprod, para: cprod }
+  - { de: ounprod, para: cnprod }

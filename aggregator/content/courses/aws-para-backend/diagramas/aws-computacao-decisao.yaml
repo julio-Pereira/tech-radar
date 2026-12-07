@@ -1,0 +1,24 @@
+id: aws-computacao-decisao
+tipo: fluxo
+titulo: "Computação na AWS: a escolha é de quem opera o quê"
+descricao: >
+  Todas as opções rodam o mesmo código; muda quem opera o sistema operacional, o orquestrador, a escala e o
+  patch. Software que exige a máquina, como licença por núcleo, banco de terceiros ou GPU, fica no EC2. Evento
+  intermitente vai para o Lambda. Muitos serviços, com um time que já opera Kubernetes, vão para o EKS. Serviço
+  HTTP ou worker contínuo, com um time sem Kubernetes, fica no ECS com Fargate. A resposta depende do time, da
+  carga e do controle que o serviço precisa, nunca da moda.
+passos:
+  - { id: q1, rotulo: "exige a máquina?", col: 0, row: 0 }
+  - { id: ec2, rotulo: "EC2", col: 0, row: 1 }
+  - { id: q2, rotulo: "evento intermitente?", col: 1, row: 0 }
+  - { id: lambda, rotulo: "Lambda", col: 1, row: 1 }
+  - { id: q3, rotulo: "time opera Kubernetes?", col: 2, row: 0 }
+  - { id: eks, rotulo: "EKS", col: 2, row: 1 }
+  - { id: ecs, rotulo: "ECS no Fargate", col: 3, row: 0, papel: destaque }
+arestas:
+  - { de: q1, para: ec2, rotulo: "sim" }
+  - { de: q1, para: q2, rotulo: "não" }
+  - { de: q2, para: lambda, rotulo: "sim" }
+  - { de: q2, para: q3, rotulo: "não" }
+  - { de: q3, para: eks, rotulo: "sim" }
+  - { de: q3, para: ecs, rotulo: "não" }

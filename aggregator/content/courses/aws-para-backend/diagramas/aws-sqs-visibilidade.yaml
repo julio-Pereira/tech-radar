@@ -1,0 +1,38 @@
+id: aws-sqs-visibilidade
+tipo: sequencia
+titulo: "SQS: o que não é apagado no prazo reaparece, e o terceiro recebimento vai à DLQ"
+descricao: >
+  O consumidor recebe a mensagem, e ela fica invisível pelo visibility timeout. Quem pode demorar estende o
+  prazo com ChangeMessageVisibility e, ao terminar, apaga a mensagem. Se o consumidor falha e não apaga, a
+  mensagem reaparece quando o prazo acaba, e outro consumidor a recebe: é o retry do SQS e a fonte clássica de
+  duplicidade. Com a política de redrive, a mensagem recebida maxReceiveCount vezes, 3 no laboratório, vai para
+  a DLQ, e o redrive a devolve à fila depois que a causa é corrigida.
+participantes:
+  - { id: gw, rotulo: "pix-gateway", icone: servico }
+  - { id: sqs, rotulo: "fila SQS", papel: destaque, icone: fila }
+  - { id: lc, rotulo: "ledger-core", icone: servico }
+  - { id: dlq, rotulo: "DLQ", icone: fila }
+mensagens:
+  - { de: gw, para: sqs, rotulo: "SendMessage" }
+  - { de: lc, para: sqs, rotulo: "ReceiveMessage" }
+  - { de: sqs, para: lc, rotulo: "mensagem, invisível", tipo: reply, nota: "pelo visibility timeout" }
+  - { de: lc, para: sqs, rotulo: "ChangeMessageVisibility", nota: "quem pode demorar estende o prazo" }
+  - { de: lc, para: sqs, rotulo: "DeleteMessage", nota: "processou: apaga" }
+  - { de: lc, para: sqs, rotulo: "ReceiveMessage" }
+  - { de: lc, para: lc, rotulo: "falha e não apaga" }
+  - { de: sqs, para: sqs, rotulo: "o prazo acaba: reaparece", nota: "recebida de novo: 1, 2, 3 vezes" }
+  - { de: sqs, para: dlq, rotulo: "maxReceiveCount 3" }
+  - { de: dlq, para: sqs, rotulo: "redrive", nota: "StartMessageMoveTask, depois da correção" }
+animacao:
+  - legenda: "O pix-gateway envia a mensagem para a fila"
+    ate: 1
+  - legenda: "O ledger-core a recebe, e ela fica invisível pelo visibility timeout"
+    ate: 3
+  - legenda: "Quem pode demorar estende o prazo e, ao terminar, apaga a mensagem"
+    ate: 5
+  - legenda: "Outra mensagem: o consumidor falha e não apaga, e ela reaparece no fim do prazo"
+    ate: 8
+  - legenda: "Recebida maxReceiveCount vezes sem ser apagada, ela vai para a DLQ"
+    ate: 9
+  - legenda: "Corrigida a causa, o redrive a devolve para a fila de origem"
+    ate: 10

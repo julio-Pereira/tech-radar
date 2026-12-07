@@ -96,6 +96,10 @@ Para servir de auditoria, a trilha precisa de quatro coisas:
 - um *bucket* com **Object Lock** (marco 08);
 - a **validação de integridade** dos arquivos ligada.
 
+```diagrama
+aws-telemetria
+```
+
 ## As métricas que só a AWS tem
 
 | Métrica | Serviço | O que ela diz antes do cliente |

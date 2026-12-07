@@ -70,6 +70,10 @@ Uma estratégia de contas típica para o `fin-platform`:
 | Não produção | homologação e desenvolvimento | dado de produção nunca chega aqui |
 | *Sandbox* | experimentação, com orçamento | liberdade sem acesso ao resto |
 
+```diagrama
+aws-organizacao
+```
+
 ## Responsabilidade compartilhada
 
 A AWS cuida da segurança **da** nuvem (data centers, *hardware*, o *hypervisor*). O cliente cuida da

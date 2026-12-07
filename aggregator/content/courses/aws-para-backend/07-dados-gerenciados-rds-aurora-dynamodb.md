@@ -72,6 +72,10 @@ existiu, e o código precisa de *retry* com idempotência para a operação que 
 **RDS Proxy** fica entre a aplicação e o banco, segura as conexões dos clientes durante o *failover* e
 encurta o tempo que a aplicação vê. O dimensionamento do *pool* segue `concorrencia-e-recursos/07`.
 
+```diagrama
+aws-rds-failover
+```
+
 **Backup e PITR.** O RDS e o Aurora fazem *backup* automático, com **recuperação a um instante**
 (*point-in-time recovery*, PITR) dentro da janela de retenção. Restaurar cria uma **instância nova**, não
 volta a atual. O RPO, o RTO e o teste de restauração estão em `dados-distribuidos/12`. O cache gerenciado

@@ -1,0 +1,37 @@
+id: aws-estabilidade-estatica
+tipo: topologia
+titulo: "Estabilidade estática: a AZ cai, e nada precisa mudar"
+descricao: >
+  A capacidade é pré-provisionada para perder uma AZ: com três AZs, cada uma aguenta a metade do pico, e a perda
+  de uma deixa as outras duas com 100%. O banco tem o Multi-AZ já testado: a standby em outra AZ assume. Quando
+  a AZ cai, as tarefas e a primária dela caem juntas, a standby é promovida, e o load balancer segue mandando
+  para as duas AZs vivas. Nada escala, nada é criado, e o caminho de dados não chama o plano de controle, cuja
+  demanda explode justamente na falha.
+nos:
+  - { id: lb, rotulo: "load balancer", col: 1, row: 0, icone: gateway }
+  - { id: ta, rotulo: "tarefas AZ a", col: 0, row: 1, icone: servico }
+  - { id: tb, rotulo: "tarefas AZ b", col: 1, row: 1, icone: servico }
+  - { id: tc, rotulo: "tarefas AZ c", col: 2, row: 1, icone: servico }
+  - { id: pa, rotulo: "primária AZ a", col: 0, row: 2, icone: banco }
+  - { id: sb, rotulo: "standby AZ b", col: 1, row: 2, icone: banco }
+  - { id: cp, rotulo: "plano de controle", col: 2, row: 2, papel: externo, icone: plataforma }
+arestas:
+  - { de: lb, para: ta }
+  - { de: lb, para: tb }
+  - { de: lb, para: tc }
+  - { de: pa, para: sb, rotulo: "Multi-AZ" }
+animacao:
+  - legenda: "Três AZs, cada uma com capacidade para a metade do pico"
+
+  - legenda: "Em operação normal, o load balancer divide a carga pelas três"
+    estados: { ta: ativo, tb: ativo, tc: ativo }
+    fluxos: [ { de: lb, para: ta }, { de: lb, para: tb }, { de: lb, para: tc } ]
+  - legenda: "A AZ a cai: as tarefas e a primária dela caem juntas"
+    estados: { ta: falha, pa: falha }
+  - legenda: "O Multi-AZ, já testado, promove a standby da AZ b"
+    estados: { sb: destaque }
+    rotulos: { sb: "primária AZ b" }
+  - legenda: "As duas AZs vivas já aguentam 100% do pico: nada escala, nada é criado"
+    fluxos: [ { de: lb, para: tb }, { de: lb, para: tc } ]
+  - legenda: "O plano de controle, lento na falha, não está no caminho de dados"
+    estados: { cp: inativo }

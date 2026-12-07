@@ -48,6 +48,10 @@ Na prática:
 - o ***failover* já testado** (o Multi-AZ do RDS, marco 07), e não um *script* que roda pela primeira vez
   no incidente.
 
+```diagrama
+aws-estabilidade-estatica
+```
+
 ## O que falha junto
 
 - **Zonal:** sub-rede, instância, tarefa, volume EBS, NAT Gateway (um por AZ, marco 03).
