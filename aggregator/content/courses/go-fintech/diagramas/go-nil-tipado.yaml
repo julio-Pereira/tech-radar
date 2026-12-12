@@ -1,0 +1,22 @@
+id: go-nil-tipado
+tipo: topologia
+titulo: "O nil tipado: a interface só é nil quando o tipo e o valor são nil"
+descricao: >
+  Um valor de interface tem duas partes: o tipo dinâmico e o valor. Ele só é nil quando as duas são
+  nil. O return nil devolve uma interface sem tipo e sem valor, e err == nil é verdadeiro. Um ponteiro
+  nil de *NotFoundError devolvido como error produz uma interface com tipo e sem valor, e err == nil é
+  falso. A correção é devolver o nil literal no caminho de sucesso. O go vet não pega o caso; o
+  staticcheck pega (SA4023), no ponto da comparação.
+grupos:
+  - { id: literal, rotulo: "return nil", col: 0, row: 0, cols: 2, rows: 1 }
+  - { id: tipado, rotulo: "return nf (ponteiro nil)", col: 0, row: 1, cols: 2, rows: 1 }
+nos:
+  - { id: t1, rotulo: "tipo: nil", grupo: literal, col: 0, row: 0, icone: memoria }
+  - { id: v1, rotulo: "valor: nil", grupo: literal, col: 1, row: 0, icone: memoria }
+  - { id: r1, rotulo: "err == nil: true", col: 2, row: 0, icone: memoria }
+  - { id: t2, rotulo: "tipo: *NotFoundError", grupo: tipado, col: 0, row: 1, papel: destaque, icone: memoria, conceito: nil-tipado }
+  - { id: v2, rotulo: "valor: nil", grupo: tipado, col: 1, row: 1, icone: memoria }
+  - { id: r2, rotulo: "err == nil: false", col: 2, row: 1, papel: destaque, icone: memoria }
+arestas:
+  - { de: v1, para: r1 }
+  - { de: v2, para: r2 }

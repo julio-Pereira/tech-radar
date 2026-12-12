@@ -1,0 +1,32 @@
+id: go-hedge-vazamento
+tipo: sequencia
+titulo: "O hedge que vaza: a goroutine perdedora fica presa no envio, para sempre"
+descricao: >
+  O checkout chama o PSP primário numa goroutine. Se ele não responde em 50 ms, uma segunda goroutine
+  chama o PSP secundário, e a primeira resposta vence. Com o channel res sem buffer, a perdedora
+  termina, tenta entregar o resultado, e ninguém mais lê: ela fica parada no envio para sempre. É uma
+  goroutine presa por hedge disparado, até o OOM. A correção tem três peças: um buffer do tamanho do
+  número de chamadas, um context.WithCancel com defer cancel(), e o PSP respeitando o ctx.
+participantes:
+  - { id: checkout, rotulo: "checkout", icone: servico }
+  - { id: g1, rotulo: "goroutine: primário", icone: thread, conceito: vazamento-de-goroutine }
+  - { id: g2, rotulo: "goroutine: secundário", icone: thread }
+  - { id: res, rotulo: "res (sem buffer)", papel: destaque, icone: fila }
+mensagens:
+  - { de: checkout, para: g1, rotulo: "go chamar(primario)" }
+  - { de: checkout, para: checkout, rotulo: "50 ms sem resposta" }
+  - { de: checkout, para: g2, rotulo: "go chamar(secundario)" }
+  - { de: g2, para: res, rotulo: "res <- r" }
+  - { de: res, para: checkout, rotulo: "<-res: vence", tipo: reply }
+  - { de: g1, para: res, rotulo: "res <- r", nota: "ninguém lê: presa no envio para sempre" }
+animacao:
+  - legenda: "O checkout dispara a chamada ao PSP primário numa goroutine"
+    ate: 1
+  - legenda: "O primário não responde em 50 ms: o hedge dispara"
+    ate: 2
+  - legenda: "Uma segunda goroutine chama o PSP secundário"
+    ate: 3
+  - legenda: "A secundária entrega primeiro e vence: o checkout lê o resultado e volta"
+    ate: 5
+  - legenda: "A primária termina e tenta entregar: ninguém lê, e ela fica presa no envio"
+    ate: 6

@@ -38,6 +38,10 @@ O ataque que sobra é o de sempre: um módulo legítimo comprometido, ou um nome
 módulo popular. SBOM, SLSA e o desenho de cadeia de suprimentos estão em
 `seguranca-aplicacao/12`; aqui está o que é específico de Go.
 
+```diagrama
+go-cadeia-de-modulos
+```
+
 ## govulncheck: alcançabilidade, não lista de CVEs
 
 O **`govulncheck`** (do time do Go, `golang.org/x/vuln`) cruza as dependências com a base de

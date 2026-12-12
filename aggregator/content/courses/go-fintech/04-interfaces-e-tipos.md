@@ -69,6 +69,10 @@ concreto. O `go vet` não pega esse caso; o **staticcheck** pega (SA4023), e é 
 CI. Ele acusa no ponto da comparação (`this comparison is always true`), com a nota de que a função
 "never returns a nil interface value": sem um chamador que compare com `nil`, não há aviso.
 
+```diagrama
+go-nil-tipado
+```
+
 ## Embedding: promoção, não herança
 
 Embutir um tipo numa struct **promove** os métodos dele: `Service` com `Audit` embutido ganha

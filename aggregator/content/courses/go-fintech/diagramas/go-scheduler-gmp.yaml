@@ -1,0 +1,23 @@
+id: go-scheduler-gmp
+tipo: topologia
+titulo: "O scheduler: muitas goroutines sobre poucas threads, com um P por GOMAXPROCS"
+descricao: >
+  O runtime multiplexa muitas goroutines (G) sobre poucas threads do sistema (M), e a ponte são os
+  processadores lógicos (P), um por unidade de GOMAXPROCS. Cada P tem uma fila local de goroutines
+  prontas, e uma M precisa de um P para rodar código Go. Quando uma goroutine bloqueia num channel ou
+  mutex, ela sai da M sem bloquear a thread, e outra entra. Um P sem trabalho rouba metade da fila de
+  outro. Numa chamada de sistema bloqueante, a M fica presa com a goroutine, e o P vai para outra M.
+grupos:
+  - { id: p0, rotulo: "P0", col: 0, row: 0, cols: 2, rows: 1 }
+  - { id: p1, rotulo: "P1", col: 0, row: 1, cols: 2, rows: 1 }
+nos:
+  - { id: q0, rotulo: "fila local: G2 G3 G4", grupo: p0, col: 0, row: 0, icone: fila }
+  - { id: m0, rotulo: "M0 roda G1", grupo: p0, col: 1, row: 0, papel: destaque, icone: thread }
+  - { id: q1, rotulo: "fila local vazia", grupo: p1, col: 0, row: 1, icone: fila }
+  - { id: m1, rotulo: "M1 sem trabalho", grupo: p1, col: 1, row: 1, icone: thread }
+  - { id: bloq, rotulo: "G1 parada no channel", col: 2, row: 0, papel: externo, icone: thread }
+arestas:
+  - { de: q0, para: m0, rotulo: "próxima G" }
+  - { de: m0, para: bloq, rotulo: "bloqueia: sai da M" }
+  - { de: q0, para: q1, rotulo: "rouba metade", estilo: tracejada }
+  - { de: q1, para: m1 }

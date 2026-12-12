@@ -31,6 +31,10 @@ goroutines que rodam laços longos sem ceder (preempção assíncrona), para uma
 congelar as outras. É por isso que criar 100 mil goroutines é barato e bloquear numa delas não
 custa uma thread: o modelo é do runtime, não do sistema operacional.
 
+```diagrama
+go-scheduler-gmp
+```
+
 ## GOMAXPROCS e o contêiner
 
 `GOMAXPROCS` é quantos Ps existem: quantas goroutines rodam Go **ao mesmo tempo**. Até o Go 1.24, o
