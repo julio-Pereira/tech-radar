@@ -125,6 +125,10 @@ A correção tem três peças: um channel com **buffer do tamanho do número de 
 entrega e termina), um `context.WithCancel` com `defer cancel()` (a perdedora recebe o cancelamento e
 para de chamar o PSP), e o próprio PSP respeitando o `ctx`.
 
+```diagrama
+go-hedge-vazamento
+```
+
 ## Hands-on
 
 **Tutorial.** Reproduza o vazamento: o `HedgedBuggy` acima com um PSP falso lento e um rápido. Chame

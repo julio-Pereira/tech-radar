@@ -50,6 +50,10 @@ Três ferramentas controlam isso:
   50 MB na memória, porque o coletor de lixo vê o ponteiro para o array. Copie o pedaço que vai
   ficar.
 
+```diagrama
+go-slice-aliasing
+```
+
 ## Maps: sem ordem, sem trava
 
 Um `map` é uma tabela hash com três propriedades que caem em toda entrevista:

@@ -1,0 +1,37 @@
+id: go-slice-aliasing
+tipo: topologia
+titulo: "Um slice é três números: o append escreve no array dos outros enquanto cabe"
+descricao: >
+  Um slice é um cabeçalho de três campos: um ponteiro para um array, o len e o cap. Copiar um slice
+  copia os três números, não os elementos. Com a := []int{1, 2, 3, 4} e b := a[:2], os dois olham o
+  mesmo array: b tem len 2 e cap 4. O append(b, 99) cabe na capacidade, escreve em a[2], e a passa a
+  ser [1 2 99 4]. A expressão de três índices fixa a capacidade: num slice c := a[:2:2], com cap 2, o
+  append além do len precisa realocar, copia para um array novo, e o array de a fica intocado. Ela
+  protege contra append, mas não contra quem escreve em c[0]: para isso, só a cópia.
+nos:
+  - { id: a, rotulo: "a · len 4, cap 4", col: 0, row: 0, icone: memoria }
+  - { id: b, rotulo: "b := a[:2] · len 2, cap 4", col: 0, row: 1, icone: memoria }
+  - { id: c, rotulo: "c := a[:2:2] · cap 2", col: 0, row: 2, icone: memoria }
+  - { id: arr, rotulo: "array: [1 2 3 4]", col: 1, row: 0, papel: destaque, icone: memoria }
+  - { id: novo, rotulo: "array novo (cópia)", col: 1, row: 2, icone: memoria }
+arestas:
+  - { de: a, para: arr, rotulo: "ptr" }
+  - { de: b, para: arr }
+  - { de: c, para: arr }
+  - { de: c, para: novo, rotulo: "append realoca", estilo: tracejada }
+animacao:
+  - legenda: "a é um cabeçalho: ponteiro, len 4 e cap 4, sobre o array"
+  - legenda: "b := a[:2] copia só os três números: mesma memória, len 2, cap 4"
+    estados: { b: ativo, arr: ativo }
+    fluxos: [ { de: b, para: arr } ]
+  - legenda: "append(b, 99) cabe na capacidade: escreve em a[2], e a vê [1 2 99 4]"
+    estados: { arr: destaque }
+    rotulos: { arr: "array: [1 2 99 4]" }
+    fluxos: [ { de: b, para: arr } ]
+    anotacao: "o bug aparece com dado de produção"
+  - legenda: "c := a[:2:2] fixa o cap em 2: o append além do len precisa realocar"
+    estados: { c: ativo, arr: ativo }
+    fluxos: [ { de: c, para: arr } ]
+  - legenda: "O append em c copia para um array novo: o array de a fica intocado"
+    estados: { novo: novo }
+    fluxos: [ { de: c, para: novo } ]

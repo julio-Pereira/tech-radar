@@ -1,0 +1,21 @@
+id: go-cadeia-de-modulos
+tipo: topologia
+titulo: "go.sum, checksum database e proxy: integridade, a mesma versão para todos e cópia"
+descricao: >
+  O go.sum guarda o hash de cada versão de módulo usada, e o build falha se o conteúdo baixado não
+  bate: garante integridade, não confiança, porque a primeira vez podia já ser maliciosa. O
+  sum.golang.org é um log público, só de acréscimo: na primeira vez que alguém baixa uma versão, o hash
+  é conferido contra ele, e todo mundo recebe o mesmo código para v1.2.3. O proxy.golang.org é um cache
+  das versões publicadas, que continua servindo o módulo mesmo se o repositório original sumir. Nenhum
+  dos três diz se o código é seguro.
+nos:
+  - { id: build, rotulo: "go build", col: 0, row: 1, papel: destaque, icone: job }
+  - { id: gosum, rotulo: "go.sum: hash local", col: 1, row: 0, icone: arquivo }
+  - { id: proxy, rotulo: "proxy.golang.org", col: 1, row: 1, icone: cache }
+  - { id: sumdb, rotulo: "sum.golang.org", col: 1, row: 2, icone: banco }
+  - { id: repo, rotulo: "repositório original", col: 2, row: 1, papel: externo, icone: plataforma }
+arestas:
+  - { de: build, para: gosum, rotulo: "confere sempre" }
+  - { de: build, para: proxy, rotulo: "baixa a versão" }
+  - { de: build, para: sumdb, rotulo: "1ª vez: confere" }
+  - { de: proxy, para: repo, rotulo: "guarda cópia", estilo: tracejada }

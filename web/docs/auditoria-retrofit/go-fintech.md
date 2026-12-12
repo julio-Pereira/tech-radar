@@ -10,6 +10,8 @@ trilha.
 
 A trilha tem 4 arquivos, todos citados por marcos, e nenhum walkthrough. Já estava abaixo do
 mínimo de diagramas (4 contra 8), mas criar diagramas é autoria e fica fora deste plano.
+**Atualização (12/dez/2026):** a trilha ganhou 5 diagramas, e chegou a 9
+([`auditoria-diagramas-trilhas-novas/go-fintech.md`](../auditoria-diagramas-trilhas-novas/go-fintech.md)).
 
 | | Antes | Depois |
 |---|---|---|
