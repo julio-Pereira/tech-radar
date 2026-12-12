@@ -1,0 +1,23 @@
+id: jj-vazamento-ate-a-raiz
+tipo: topologia
+titulo: "O vazamento se prova pelo caminho até a raiz: o ThreadLocal sem remove()"
+descricao: >
+  O evento OldObjectSample do JFR, com path-to-gc-roots=true, grava a cadeia de referências que mantém
+  vivo cada objeto antigo. Na fixture, um ThreadLocal acumula o contexto de cada requisição num pool de
+  4 threads, sem remove(). O jfr view memory-leaks-by-site aponta Incidentes.atender(int) como o lugar
+  da alocação. A raiz é Thread OopStorage, um handle global de thread, e a cadeia segue pelo campo
+  threadLocals da thread do pool, pela table do ThreadLocalMap e pela entrada até o value. A thread do
+  pool não morre, e o valor fica preso a ela. Com o dump tirado depois do fim do pool, a raiz vem N/A.
+nos:
+  - { id: raiz, rotulo: "Thread OopStorage (raiz)", col: 0, row: 0, icone: memoria }
+  - { id: thread, rotulo: "pool-1-thread-3", col: 1, row: 0, icone: thread }
+  - { id: mapa, rotulo: "ThreadLocalMap", col: 2, row: 0, icone: memoria }
+  - { id: entrada, rotulo: "ThreadLocalMap$Entry", col: 2, row: 1, icone: memoria }
+  - { id: valor, rotulo: "value: o contexto", col: 1, row: 1, papel: destaque, icone: memoria }
+  - { id: sitio, rotulo: "Incidentes.atender(int)", col: 0, row: 1, papel: externo, icone: arquivo }
+arestas:
+  - { de: raiz, para: thread }
+  - { de: thread, para: mapa, rotulo: "threadLocals" }
+  - { de: mapa, para: entrada, rotulo: "table" }
+  - { de: entrada, para: valor, rotulo: "value" }
+  - { de: sitio, para: valor, rotulo: "alocou", estilo: tracejada }

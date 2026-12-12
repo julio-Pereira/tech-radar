@@ -1,0 +1,35 @@
+id: jj-stream-vertical
+tipo: sequencia
+titulo: "A ordem do stream é vertical: cada elemento atravessa o pipeline antes do próximo"
+descricao: >
+  Num Stream.of("a", "bb", "ccc", "dddd") com peek, filter(s -> s.length() > 1), map(toUpperCase) e
+  findFirst(), cada elemento atravessa o pipeline inteiro antes do próximo começar. O "a" passa pelo
+  peek e é barrado no filter. O "bb" passa pelo peek, pelo filter e pelo map, e o findFirst termina
+  tudo ali: a saída é p:a p:bb -> BB. Os dois últimos elementos nem são lidos. É o curto-circuito.
+  Um sorted no meio desfaria a ordem vertical e guardaria tudo na memória.
+participantes:
+  - { id: fonte, rotulo: "Stream.of(a … dddd)", icone: memoria }
+  - { id: peek, rotulo: "peek", icone: servico }
+  - { id: filter, rotulo: "filter(length > 1)", icone: servico }
+  - { id: map, rotulo: "map(toUpperCase)", icone: servico }
+  - { id: find, rotulo: "findFirst()", papel: destaque, icone: servico }
+mensagens:
+  - { de: fonte, para: peek, rotulo: "\"a\"", nota: "imprime p:a" }
+  - { de: peek, para: filter, rotulo: "\"a\"" }
+  - { de: filter, para: filter, rotulo: "barrado: length 1" }
+  - { de: fonte, para: peek, rotulo: "\"bb\"", nota: "imprime p:bb" }
+  - { de: peek, para: filter, rotulo: "\"bb\"" }
+  - { de: filter, para: map, rotulo: "\"bb\"" }
+  - { de: map, para: find, rotulo: "\"BB\"" }
+  - { de: find, para: fonte, rotulo: "para: já tem a resposta", tipo: reply, nota: "ccc e dddd nem são lidos" }
+animacao:
+  - legenda: "O \"a\" sai da fonte e passa pelo peek, que imprime p:a"
+    ate: 2
+  - legenda: "O filter barra o \"a\": o próximo elemento só começa agora"
+    ate: 3
+  - legenda: "O \"bb\" passa pelo peek, pelo filter e pelo map, um elemento de cada vez"
+    ate: 6
+  - legenda: "O findFirst recebe \"BB\": a saída é p:a p:bb -> BB"
+    ate: 7
+  - legenda: "Curto-circuito: com a resposta, o findFirst para, e ccc e dddd nem são lidos"
+    ate: 8

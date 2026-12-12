@@ -189,6 +189,10 @@ tamanho do heap. Com ~112 MiB de memória direta, o contêiner morreu com `exit=
 o heap nunca passou de 60%. Com `-XX:MaxDirectMemorySize=32m`, a mesma aplicação recebe um
 `OutOfMemoryError` legível, antes do kernel agir.
 
+```diagrama
+jj-memoria-no-conteiner
+```
+
 ## Hipótese geracional e os coletores
 
 A maioria dos objetos morre jovem: o pedido HTTP, os objetos de uma validação, os intermediários de

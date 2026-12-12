@@ -1,0 +1,26 @@
+id: jj-memoria-no-conteiner
+tipo: topologia
+titulo: "O limite do contêiner conta tudo, não só o heap: OOMKilled não é OutOfMemoryError"
+descricao: >
+  O -Xmx limita o heap, mas o limite do contêiner vale para o processo inteiro: heap, metaspace,
+  pilhas das threads, code cache do JIT, memória direta e o que o GC e as bibliotecas nativas usam.
+  Quando uma região da JVM esgota, ela lança OutOfMemoryError, que aparece no log e diz qual região.
+  Quando a soma passa do limite, quem age é o kernel: OOMKilled, código 137, sem exceção nem stack
+  trace. No caso reproduzido, 256 MiB de contêiner e 192 MiB de heap: a memória direta, que por
+  padrão pode ir até o tamanho do heap, levou o processo ao OOMKilled com o heap em 60%. Com
+  -XX:MaxDirectMemorySize=32m, a mesma aplicação recebe um OutOfMemoryError legível.
+grupos:
+  - { id: conteiner, rotulo: "limite do contêiner: 256 MiB", col: 0, row: 0, cols: 3, rows: 2 }
+nos:
+  - { id: meta, rotulo: "metaspace", grupo: conteiner, col: 0, row: 0, icone: memoria }
+  - { id: pilhas, rotulo: "pilhas das threads", grupo: conteiner, col: 1, row: 0, icone: thread }
+  - { id: heap, rotulo: "heap: -Xmx 192 MiB", grupo: conteiner, col: 2, row: 0, icone: memoria }
+  - { id: code, rotulo: "code cache (JIT)", grupo: conteiner, col: 0, row: 1, icone: memoria }
+  - { id: nativo, rotulo: "GC e nativo (JNI)", grupo: conteiner, col: 1, row: 1, icone: memoria }
+  - { id: direta, rotulo: "memória direta", grupo: conteiner, col: 2, row: 1, papel: destaque, icone: memoria }
+  - { id: oome, rotulo: "OutOfMemoryError", col: 3, row: 0, icone: telemetria }
+  - { id: kernel, rotulo: "OOMKilled: exit 137", col: 3, row: 1, papel: externo, icone: plataforma, conceito: oomkilled }
+arestas:
+  - { de: heap, para: oome }
+  - { de: direta, para: kernel }
+  - { de: direta, para: oome, rotulo: "MaxDirectMemorySize", estilo: tracejada }

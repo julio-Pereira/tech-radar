@@ -49,3 +49,18 @@ esquema existente, e o player continua congelado (nota no README).
 
 O que cada PR entregou de fato (diagramas, animados, catraca, `cmd/cobertura` antes e depois)
 fica no arquivo da trilha, e não aqui, para que os seis PRs não conflitem neste arquivo.
+
+## Extensão: `java-e-jvm` e `go-fintech`
+
+Fechadas as seis trilhas, só duas do catálogo ficaram abaixo do mínimo, e as duas estavam fora do
+plano. O retrofit de visuais as deixou assim porque o congelamento não criava diagramas. O Julio
+pediu a mesma rodada para elas (12/dez/2026), com as mesmas regras.
+
+| Ordem | Trilha | Marcos | Mínimo (⌈marcos/2⌉) | Antes |
+|---|---|---:|---:|---:|
+| 1 | `java-e-jvm` | 11 | 6 | 1 |
+| 2 | `go-fintech` | 16 | 8 | 4 |
+
+As duas já estavam na catraca (`cobertura_completa: true`). O plano não tem proposta para elas: a
+re-auditoria de cada uma diz quais marcos ganharam diagrama e por quê. Um PR por trilha, nessa
+ordem, com o arquivo da trilha nesta pasta. Este arquivo só muda no PR da `java-e-jvm`.

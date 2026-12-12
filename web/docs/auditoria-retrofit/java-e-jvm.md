@@ -20,6 +20,8 @@ Divergências do plano com o código:
 
 - **A trilha está abaixo do mínimo de diagramas.** O `cmd/cobertura` marca 1 diagrama ⚠ para um
   mínimo de 6. Isso é anterior ao retrofit e fica como está: o congelamento não cria diagramas novos.
+  **Atualização (12/dez/2026):** a trilha ganhou 6 diagramas, e chegou a 7
+  ([`auditoria-diagramas-trilhas-novas/java-e-jvm.md`](../auditoria-diagramas-trilhas-novas/java-e-jvm.md)).
 - **Com 1 diagrama, a trilha fica em 100% de "animar", acima do teto de 50%.** A triagem foi revista
   como o plano pede, e a animação se mantém. A proporção é efeito de n = 1, e a lição do marco
   ("o que o GC enxerga") é uma sequência: frame, referência, raízes, alcançável e lixo.

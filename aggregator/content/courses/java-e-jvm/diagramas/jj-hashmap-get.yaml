@@ -1,0 +1,29 @@
+id: jj-hashmap-get
+tipo: fluxo
+titulo: "O get do HashMap: o hashCode escolhe o bucket, e um hash ruim põe tudo no mesmo"
+descricao: >
+  Para achar uma chave, o HashMap pega o hashCode(), espalha os bits altos sobre os baixos com
+  h ^ (h >>> 16) e usa os bits baixos como índice, porque a tabela tem sempre uma potência de 2
+  de buckets. Chaves no mesmo bucket ficam numa lista; com mais de 8 entradas, e a tabela com pelo
+  menos 64 posições, a lista vira uma árvore rubro-negra. Um hashCode constante põe todas as chaves
+  no mesmo bucket: com chave Comparable, a árvore segura o get em ~200 ns; sem Comparable, a busca
+  degenera, e o get mediu ~74.000 ns, contra ~8 ns com o hashCode do record.
+passos:
+  - { id: get, rotulo: "get(chave)", col: 0, row: 0 }
+  - { id: espalha, rotulo: "hashCode, h ^ (h >>> 16)", col: 1, row: 0 }
+  - { id: indice, rotulo: "índice: (n − 1) & h", col: 2, row: 0 }
+  - { id: bucket, rotulo: "bucket", col: 3, row: 0, papel: destaque }
+  - { id: lista, rotulo: "lista: até 8", col: 2, row: 1 }
+  - { id: arvore, rotulo: "árvore rubro-negra", col: 3, row: 1 }
+  - { id: constante, rotulo: "hashCode constante", col: 1, row: 2 }
+  - { id: mesmo, rotulo: "todas num só bucket", col: 2, row: 2 }
+  - { id: linear, rotulo: "sem Comparable: ~74 µs", col: 3, row: 2 }
+arestas:
+  - { de: get, para: espalha }
+  - { de: espalha, para: indice }
+  - { de: indice, para: bucket }
+  - { de: bucket, para: lista, rotulo: "até 8 entradas" }
+  - { de: bucket, para: arvore, rotulo: "> 8, tabela ≥ 64" }
+  - { de: constante, para: mesmo, tipo: falha }
+  - { de: mesmo, para: arvore, rotulo: "Comparable: ~200 ns" }
+  - { de: mesmo, para: linear, tipo: falha }

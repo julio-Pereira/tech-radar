@@ -76,6 +76,10 @@ erro real se perdia. Hoje, `getSuppressed()` guarda as duas. Com `-Xlint:all`, u
 nunca usado no corpo gera o aviso `[try]`. Nomeie-o `_` (Java 22) quando ele existe só para ser
 fechado.
 
+```diagrama
+jj-try-with-resources
+```
+
 ## O `finally` que engole a exceção
 
 ```java

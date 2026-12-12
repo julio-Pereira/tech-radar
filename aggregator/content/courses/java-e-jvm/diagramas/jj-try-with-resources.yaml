@@ -1,0 +1,34 @@
+id: jj-try-with-resources
+tipo: sequencia
+titulo: "try-with-resources: fecha na ordem inversa, e a exceção do corpo é a que propaga"
+descricao: >
+  O try abre a conexão e depois o arquivo. O corpo lança "erro no corpo". Os recursos são fechados
+  na ordem inversa da abertura, aconteça o que acontecer: primeiro o arquivo, depois a conexão. Os
+  dois close() também falham, e as duas falhas ficam suprimidas dentro da exceção do corpo, que é a
+  que propaga. getSuppressed() guarda as duas. Antes do Java 7, com try/finally à mão, a exceção do
+  close() substituía a do corpo, e o erro real se perdia.
+participantes:
+  - { id: chamador, rotulo: "quem chamou", icone: servico }
+  - { id: corpo, rotulo: "corpo do try", papel: destaque, icone: thread }
+  - { id: arquivo, rotulo: "Recurso(\"arquivo\")", icone: arquivo }
+  - { id: conexao, rotulo: "Recurso(\"conexao\")", icone: banco }
+mensagens:
+  - { de: corpo, para: conexao, rotulo: "abre conexao" }
+  - { de: corpo, para: arquivo, rotulo: "abre arquivo" }
+  - { de: corpo, para: corpo, rotulo: "throw: erro no corpo" }
+  - { de: corpo, para: arquivo, rotulo: "close()" }
+  - { de: arquivo, para: corpo, rotulo: "falha ao fechar arquivo", tipo: reply, nota: "fica suprimida" }
+  - { de: corpo, para: conexao, rotulo: "close()" }
+  - { de: conexao, para: corpo, rotulo: "falha ao fechar conexao", tipo: reply, nota: "fica suprimida" }
+  - { de: corpo, para: chamador, rotulo: "erro no corpo, 2 suprimidas", nota: "getSuppressed() guarda as duas" }
+animacao:
+  - legenda: "O try abre a conexão e depois o arquivo"
+    ate: 2
+  - legenda: "O corpo lança: erro no corpo"
+    ate: 3
+  - legenda: "Fecha na ordem inversa: o arquivo primeiro; o close() falha, e a falha fica suprimida"
+    ate: 5
+  - legenda: "Depois a conexão: o close() também falha, e também fica suprimida"
+    ate: 7
+  - legenda: "Propaga a exceção do corpo, com as duas falhas em getSuppressed()"
+    ate: 8
