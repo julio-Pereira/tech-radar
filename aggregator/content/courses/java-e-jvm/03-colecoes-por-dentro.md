@@ -61,6 +61,10 @@ revisão independente, buscando outras chaves, mediu de ~9 a ~36 µs. É por iss
 detalhe: um hash que devolve uma constante, ou que ignora o campo que varia, transforma o mapa numa
 busca linear.
 
+```diagrama
+jj-hashmap-get
+```
+
 ## Ordem: `LinkedHashMap`, `TreeMap` e as coleções sequenciadas
 
 - **`LinkedHashMap`** mantém uma lista duplamente ligada pelas entradas. Por padrão, na ordem de

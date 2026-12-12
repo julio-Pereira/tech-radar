@@ -1,0 +1,21 @@
+id: jj-camadas-do-jit
+tipo: estados
+titulo: "As camadas do JIT: o C2 aposta no perfil, e a aposta errada desotimiza"
+descricao: >
+  A JVM começa interpretando o bytecode, no nível 0. Um método que roda muito é compilado pelo C1 no
+  nível 3, que instrumenta o código para coletar perfil: quais tipos chegam em cada chamada, quais
+  ramos são tomados. Com o perfil, o C2 compila no nível 4 e otimiza agressivamente: inlining, escape
+  analysis, eliminação de código morto. O perfil é uma aposta. Quando chega um tipo que o código
+  compilado não esperava, a JVM desotimiza (made not entrant: uncommon trap), volta a interpretar, e o
+  método é recompilado com o perfil novo. Um laço longo já em execução é trocado no meio pelo OSR.
+estados:
+  - { id: interp, rotulo: "nível 0: interpretado", col: 0, row: 0, natureza: neutro }
+  - { id: c1, rotulo: "nível 3: C1 com perfil", col: 1, row: 0, natureza: neutro }
+  - { id: c2, rotulo: "nível 4: C2 otimizado", col: 2, row: 0, papel: destaque, natureza: sucesso }
+  - { id: deopt, rotulo: "desotimizado", col: 1, row: 1, natureza: falha }
+inicial: interp
+transicoes:
+  - { de: interp, para: c1, evento: "método quente" }
+  - { de: c1, para: c2, evento: "perfil coletado" }
+  - { de: c2, para: deopt, evento: "tipo inesperado" }
+  - { de: deopt, para: interp, evento: "volta a interpretar" }

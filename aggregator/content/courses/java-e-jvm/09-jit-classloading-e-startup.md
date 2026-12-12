@@ -43,6 +43,10 @@ volta-se a interpretar, e o método é recompilado com o perfil novo. Um laço l
 é trocado por código compilado no meio da execução: é o **OSR** (*on-stack replacement*), marcado com
 `%` no log.
 
+```diagrama
+jj-camadas-do-jit
+```
+
 ## Por que o *benchmark* ingênuo mente
 
 ```java

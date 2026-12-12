@@ -76,6 +76,10 @@ de o pool ser encerrado, a raiz veio `N/A`: as threads que seguravam o valor já
 o processo morreu de `OutOfMemoryError`, a gravação com `dumponexit=true` ficou **vazia**. Tire o *dump*
 com o processo vivo, pelo `jcmd`, antes da memória acabar.
 
+```diagrama
+jj-vazamento-ate-a-raiz
+```
+
 ## Alocação excessiva
 
 O `allocation-by-site` mostra o método do topo da pilha, que muitas vezes é interno do JDK: na

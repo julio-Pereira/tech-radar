@@ -41,6 +41,10 @@ Operações **stateless** (`filter`, `map`) processam um elemento sem olhar os o
 (`sorted`, `distinct`) precisam ver todos, ou parte deles, antes de passar adiante: um `sorted` no
 meio do *pipeline* desfaz a ordem vertical e guarda tudo na memória.
 
+```diagrama
+jj-stream-vertical
+```
+
 ## `Collectors`: agrupar, e a chave duplicada
 
 - `groupingBy(classificador, coletorAbaixo)`: `groupingBy(Lancamento::conta, summingLong(...))` é o
