@@ -6,9 +6,9 @@ Parte da [auditoria dos diagramas nas trilhas novas](../AUDITORIA-diagramas-tril
 a re-auditoria, a triagem, os ícones, as fontes, as divergências e os pedidos ao player desta
 trilha.
 
-**Revisão do Julio: recomendada e pendente.** É a trilha do stack do Julio, e o plano pede a
-revisão dele antes do merge. Esta linha muda para "feita em <data>", ou "dispensada", quando ele
-decidir.
+**Revisão do Julio: feita antes do merge do #251 (07 dez 2026).** É a trilha do stack do
+Julio, e o plano pede a revisão dele. Ele a fez e mergeou o PR; a revisão não ficou registrada
+como *review* no GitHub, e o registro é este.
 
 ## Re-auditoria
 
@@ -22,7 +22,7 @@ do Private Endpoint, o peek-lock, o replay do Durable e o failover do Postgres s
 | Marcos com diagrama | 0 de 11 | 10 de 11 |
 | Diagramas (mínimo 6) | 0 ⚠ | 10 |
 | Animados | 0 | 5 (50%) |
-| Ícones | — | 100% (48/48) |
+| Ícones | — | 100% (47/47) |
 | Natureza | — | — (sem diagrama de estados) |
 | Catraca | não | 🔒 `cobertura_completa: true` |
 
